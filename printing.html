@@ -58,7 +58,11 @@ https://templatemo.com/tm-560-astro-motion
                       <a class="nav-link" href="printing.html" data-no="5">Printing</a>
                       <div class="circle"></div>
                     </li>
-                    <li class="nav-item">
+                                        <li class="nav-item">
+                      <a class="nav-link" href="workspace.html" data-no="7">Workspace</a>
+                      <div class="circle"></div>
+                    </li>
+<li class="nav-item">
                       <a class="nav-link" href="About Us.html" data-no="6">About Us</a>
                       <div class="circle"></div>
                     </li>
@@ -267,6 +271,50 @@ https://templatemo.com/tm-560-astro-motion
                     </div>
                   </a>
                 </div>
+
+                <!-- Row 5: New items -->
+                <div class="col-xl-2 col-md-4 col-6 mb-4">
+                  <div class="service-card">
+                    <img src="img/Printing/Thumbnail/thumbnail VOUCHER COUPON.jpg" alt="Voucher & Coupon" class="img-fluid service-img">
+                    <p class="service-label">Voucher & Coupon</p>
+                  </div>
+                </div>
+                <div class="col-xl-2 col-md-4 col-6 mb-4">
+                  <div class="service-card">
+                    <img src="img/Printing/Thumbnail/thumbnail SEWA STAND.png" alt="Sewa Stand" class="img-fluid service-img">
+                    <p class="service-label">Sewa Stand</p>
+                  </div>
+                </div>
+                <div class="col-xl-2 col-md-4 col-6 mb-4">
+                  <div class="service-card">
+                    <img src="img/Printing/Thumbnail/thumbnail POSTER.png" alt="Poster" class="img-fluid service-img">
+                    <p class="service-label">Poster</p>
+                  </div>
+                </div>
+                <div class="col-xl-2 col-md-4 col-6 mb-4">
+                  <div class="service-card">
+                    <img src="img/Printing/Thumbnail/thumbnail PLAN PRINTING.png" alt="Plan Printing" class="img-fluid service-img">
+                    <p class="service-label">Plan Printing</p>
+                  </div>
+                </div>
+                <div class="col-xl-2 col-md-4 col-6 mb-4">
+                  <div class="service-card">
+                    <img src="img/Printing/Thumbnail/thumbnail MIRROR STICKER.png" alt="Custom Mirror Sticker" class="img-fluid service-img">
+                    <p class="service-label">Custom Mirror Sticker</p>
+                  </div>
+                </div>
+                <div class="col-xl-2 col-md-4 col-6 mb-4">
+                  <div class="service-card">
+                    <img src="img/Printing/Thumbnail/thumbnail GLOSSY PAPER NEW.png" alt="Glossy Paper" class="img-fluid service-img">
+                    <p class="service-label">Glossy Paper</p>
+                  </div>
+                </div>
+                <div class="col-xl-2 col-md-4 col-6 mb-4">
+                  <div class="service-card">
+                    <img src="img/Printing/Thumbnail/thumbnail CUSTOM DIECUT.png" alt="Custom Diecut" class="img-fluid service-img">
+                    <p class="service-label">Custom Diecut</p>
+                  </div>
+                </div>
               </div>
 
               <!--<div class="col-lg-12 hero-text">
@@ -399,12 +447,12 @@ https://templatemo.com/tm-560-astro-motion
 <script src="js/slick.js"></script>
 <script src="js/templatemo-script.js"></script>
 
-<!-- Include Firebase SDKs (using v10+ modular CDN compatibility layer for simplicity) -->
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
+<!-- Firebase (v12 modular SDK) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+  import { getDatabase, ref, onValue }
+    from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
 
-<script>
-  // 1. Paste YOUR Firebase Config from Step 2 here
   const firebaseConfig = {
     apiKey: "AIzaSyC6Laa9uAGqUPYPVaAKLeapG-8Ug-Qbh6A",
     authDomain: "order-tracking-c30b6.firebaseapp.com",
@@ -415,11 +463,12 @@ https://templatemo.com/tm-560-astro-motion
     appId: "1:1080839508794:web:1109c20b6bbe4d8d823603"
   };
 
-  // 2. Initialize Firebase
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
 
-  // 3. Listen for changes in Realtime Database
-  database.ref('orders').on('value', (snapshot) => {
+  // Listen for changes in Realtime Database
+  onValue(ref(database, 'orders'), (snapshot) => {
     const orderListContainer = document.getElementById('orderTrackingList');
     orderListContainer.innerHTML = ''; // Clear container
 

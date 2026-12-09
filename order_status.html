@@ -11,12 +11,6 @@
     <link rel="stylesheet" href="css/slick.css" type="text/css" /> 
     <link rel="stylesheet" href="css/templatemo-style.css">
 
-      <link rel="stylesheet" href="https://jsdelivr.net">
-  
-    <!-- Include Firebase SDKs -->
-    <script src="https://gstatic.com"></script>
-    <script src="https://gstatic.com"></script>
-
   <style>
     .border-dashed {
       border-style: dashed !important;
@@ -63,7 +57,11 @@
                       <a class="nav-link" href="printing.html" data-no="5">Printing</a>
                       <div class="circle"></div>
                     </li>
-                    <li class="nav-item selected">
+                                        <li class="nav-item">
+                      <a class="nav-link" href="workspace.html" data-no="7">Workspace</a>
+                      <div class="circle"></div>
+                    </li>
+<li class="nav-item selected">
                       <a class="nav-link" href="About Us.html" data-no="6">About Us</a>
                       <div class="circle"></div>
                     </li>
@@ -163,15 +161,10 @@
 
 
 <script type="module">
-    // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
   import { getDatabase, ref, onValue, push, set, update, remove }
-  from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+    from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   const firebaseConfig = {
     apiKey: "AIzaSyC6Laa9uAGqUPYPVaAKLeapG-8Ug-Qbh6A",
     authDomain: "order-tracking-c30b6.firebaseapp.com",
@@ -179,137 +172,135 @@
     projectId: "order-tracking-c30b6",
     storageBucket: "order-tracking-c30b6.firebasestorage.app",
     messagingSenderId: "1080839508794",
-    appId: "1:1080839508794:web:1109c20b6bbe4d8d823603",
-    measurementId: "G-40K22S0FC4"
+    appId: "1:1080839508794:web:1109c20b6bbe4d8d823603"
   };
 
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>
-<script>
+  const database = getDatabase(app);
+  const ordersRef = ref(database, 'orders');
 
-    // Variable to track which item ID we just added, so we can focus on it
-    let newlyAddedOrderId = null;
+  // Variable to track which item ID we just added, so we can focus on it
+  let newlyAddedOrderId = null;
 
-    // 3. Listen to Firebase and Render the List Dynamically
-      const ordersRef = ref(database, 'orders').on('value', (snapshot) => {
-      const staffOrderList = document.getElementById('staffOrderList');
-      
-      // Save info about what the staff is currently doing so the re-render doesn't interrupt typing
-      const activeElement = document.activeElement;
-      const activeId = activeElement ? activeElement.id : null;
-      const selectionStart = activeElement ? activeElement.selectionStart : null;
+  // 3. Listen to Firebase and Render the List Dynamically
+  onValue(ordersRef, (snapshot) => {
+    const staffOrderList = document.getElementById('staffOrderList');
 
-      staffOrderList.innerHTML = '';
+    // Save info about what the staff is currently doing so the re-render doesn't interrupt typing
+    const activeElement = document.activeElement;
+    const activeId = activeElement ? activeElement.id : null;
+    const selectionStart = activeElement ? activeElement.selectionStart : null;
 
-      // If database is empty
-      if (!snapshot.exists()) {
-        staffOrderList.innerHTML = '<div class="text-center text-muted py-3">No active orders. Click the button below to add one.</div>';
-      }
+    staffOrderList.innerHTML = '';
 
-      snapshot.forEach((childSnapshot) => {
-        const orderId = childSnapshot.key;
-        const orderData = childSnapshot.val();
+    // If database is empty
+    if (!snapshot.exists()) {
+      staffOrderList.innerHTML = '<div class="text-center text-muted py-3">No active orders. Click the button below to add one.</div>';
+    }
 
-        // Check if the current order is marked as ready or making to apply colors
-        const isReady = orderData.status === 'ready';
+    snapshot.forEach((childSnapshot) => {
+      const orderId = childSnapshot.key;
+      const orderData = childSnapshot.val();
 
-       const rowHtml = `
-          <div class="order-management-row d-flex flex-wrap justify-content-between align-items-center pb-3 border-bottom gap-2" id="row-${orderId}">
-            <!-- Input Text Box for Customer ID -->
-            <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 300px;">
-              <span class="text-muted fw-bold text-nowrap">Customer ID :</span>
-              <input type="text" id="input-${orderId}" class="form-control form-control-sm fw-semibold text-dark cust-input" 
-                     value="${orderData.customerID || ''}" placeholder="e.g. cust 0001">
-            </div>
-            
-            <!-- Controls for changing status and updating/deleting -->
-            <div class="d-flex align-items-center gap-3">
-              <div class="d-flex align-items-center gap-2">
-                <span class="text-muted fw-bold text-nowrap">Status:</span>
-                <select id="select-${orderId}" class="form-select form-select-sm fw-semibold status-select rounded-pill px-3 ${isReady ? 'bg-success-subtle text-success-emphasis border-success-subtle' : 'bg-warning-subtle text-warning-emphasis border-warning-subtle'}" onchange="changeSelectColor(this)">
-                  <option value="making" ${orderData.status === 'making' ? 'selected' : ''}>In the Making</option>
-                  <option value="ready" ${isReady ? 'selected' : ''}>Ready to Pickup</option>
-                </select>
-              </div>
-              
-              <!-- Update Button to push data to Firebase -->
-              <button class="btn btn-sm btn-dark px-3 rounded-pill" onclick="updateOrder('${orderId}')">
-                <i class="bi bi-pencil-square me-1"></i> Update
-              </button>
+      // Check if the current order is marked as ready or making to apply colors
+      const isReady = orderData.status === 'ready';
 
-              <!-- Delete Button -->
-              <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="deleteOrder('${orderId}')">✕</button>
-            </div>
+      const rowHtml = `
+        <div class="order-management-row d-flex flex-wrap justify-content-between align-items-center pb-3 border-bottom gap-2" id="row-${orderId}">
+          <!-- Input Text Box for Customer ID -->
+          <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 300px;">
+            <span class="text-muted fw-bold text-nowrap">Customer ID :</span>
+            <input type="text" id="input-${orderId}" class="form-control form-control-sm fw-semibold text-dark cust-input"
+                   value="${orderData.customerID || ''}" placeholder="e.g. cust 0001">
           </div>
-        `;
-        staffOrderList.insertAdjacentHTML('beforeend', rowHtml);
-      });
 
-      // Fix: If a brand-new row was added, instantly put the cursor in it
-      if (newlyAddedOrderId) {
-        const newInp = document.getElementById(`input-${newlyAddedOrderId}`);
-        if (newInp) {
-          newInp.focus();
-          newlyAddedOrderId = null; // reset tracker
-          return;
-        }
-      }
+          <!-- Controls for changing status and updating/deleting -->
+          <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="text-muted fw-bold text-nowrap">Status:</span>
+              <select id="select-${orderId}" class="form-select form-select-sm fw-semibold status-select rounded-pill px-3 ${isReady ? 'bg-success-subtle text-success-emphasis border-success-subtle' : 'bg-warning-subtle text-warning-emphasis border-warning-subtle'}" onchange="changeSelectColor(this)">
+                <option value="making" ${orderData.status === 'making' ? 'selected' : ''}>In the Making</option>
+                <option value="ready" ${isReady ? 'selected' : ''}>Ready to Pickup</option>
+              </select>
+            </div>
 
-      // Fix: Keep cursor position stable if staff was already editing an existing text field
-      if (activeId) {
-        const currentActiveEl = document.getElementById(activeId);
-        if (currentActiveEl) {
-          currentActiveEl.focus();
-          if (selectionStart !== null && currentActiveEl.setSelectionRange) {
-            currentActiveEl.setSelectionRange(selectionStart, selectionStart);
-          }
-        }
-      }
+            <!-- Update Button to push data to Firebase -->
+            <button class="btn btn-sm btn-dark px-3 rounded-pill" onclick="updateOrder('${orderId}')">
+              <i class="bi bi-pencil-square me-1"></i> Update
+            </button>
+
+            <!-- Delete Button -->
+            <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="deleteOrder('${orderId}')">✕</button>
+          </div>
+        </div>
+      `;
+      staffOrderList.insertAdjacentHTML('beforeend', rowHtml);
     });
 
-    // 4. Action: Add New Blank Order Row
-    document.getElementById('addNewOrderBtn').addEventListener('click', () => {
-      const newOrderRef = database.ref('orders').push();
-      newlyAddedOrderId = newOrderRef.key; // Grab the unique key assigned by Firebase
-      
-      newOrderRef.set({
-        customerID: "", // Keeps the input entirely blank
-        status: "making"  // Starts off as 'In the Making'
-      });
+    // Fix: If a brand-new row was added, instantly put the cursor in it
+    if (newlyAddedOrderId) {
+      const newInp = document.getElementById(`input-${newlyAddedOrderId}`);
+      if (newInp) {
+        newInp.focus();
+        newlyAddedOrderId = null; // reset tracker
+        return;
+      }
+    }
+
+    // Fix: Keep cursor position stable if staff was already editing an existing text field
+    if (activeId) {
+      const currentActiveEl = document.getElementById(activeId);
+      if (currentActiveEl) {
+        currentActiveEl.focus();
+        if (selectionStart !== null && currentActiveEl.setSelectionRange) {
+          currentActiveEl.setSelectionRange(selectionStart, selectionStart);
+        }
+      }
+    }
+  });
+
+  // 4. Action: Add New Blank Order Row
+  document.getElementById('addNewOrderBtn').addEventListener('click', () => {
+    const newOrderRef = push(ordersRef);
+    newlyAddedOrderId = newOrderRef.key; // Grab the unique key assigned by Firebase
+
+    set(newOrderRef, {
+      customerID: "", // Keeps the input entirely blank
+      status: "making"  // Starts off as 'In the Making'
     });
+  });
 
-    // 5. Action: Update Details to Firebase
-    function updateOrder(orderId) {
-      const nameInput = document.getElementById(`input-${orderId}`).value;
-      const statusSelect = document.getElementById(`select-${orderId}`).value;
+  // 5. Action: Update Details to Firebase
+  window.updateOrder = function (orderId) {
+    const nameInput = document.getElementById(`input-${orderId}`).value;
+    const statusSelect = document.getElementById(`select-${orderId}`).value;
 
-      database.ref('orders/' + orderId).update({
-        customerID: nameInput,
-        status: statusSelect
-      }).then(() => {
-        alert("Order updated successfully!");
-      }).catch((error) => {
-        console.error("Firebase update failed: ", error);
-      });
+    update(ref(database, 'orders/' + orderId), {
+      customerID: nameInput,
+      status: statusSelect
+    }).then(() => {
+      alert("Order updated successfully!");
+    }).catch((error) => {
+      console.error("Firebase update failed: ", error);
+    });
+  };
+
+  // 6. Action: Delete Row Completely
+  window.deleteOrder = function (orderId) {
+    if (confirm("Are you sure you want to remove this order?")) {
+      remove(ref(database, 'orders/' + orderId));
     }
+  };
 
-    // 6. Action: Delete Row Completely
-    function deleteOrder(orderId) {
-      if (confirm("Are you sure you want to remove this order?")) {
-        database.ref('orders/' + orderId).remove();
-      }
+  // Utility: Change the background color pill immediately when staff selects a different option
+  window.changeSelectColor = function (selectElement) {
+    if (selectElement.value === 'ready') {
+      selectElement.className = "form-select form-select-sm fw-semibold status-select rounded-pill px-3 bg-success-subtle text-success-emphasis border-success-subtle";
+    } else {
+      selectElement.className = "form-select form-select-sm fw-semibold status-select rounded-pill px-3 bg-warning-subtle text-warning-emphasis border-warning-subtle";
     }
-
-    // Utility: Change the background color pill immediately when staff selects a different option
-    function changeSelectColor(selectElement) {
-      if (selectElement.value === 'ready') {
-        selectElement.className = "form-select form-select-sm fw-semibold status-select rounded-pill px-3 bg-success-subtle text-success-emphasis border-success-subtle";
-      } else {
-        selectElement.className = "form-select form-select-sm fw-semibold status-select rounded-pill px-3 bg-warning-subtle text-warning-emphasis border-warning-subtle";
-      }
-    }
+  };
 </script>
 
 </body>
