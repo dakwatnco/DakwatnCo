@@ -30,6 +30,7 @@ https://templatemo.com/tm-560-astro-motion
   #ciOutroText h2{font-size:clamp(24px,4vw,40px);margin:0 0 14px;text-shadow:0 4px 24px rgba(0,0,0,.5);}
   #ciOutroText p{font-size:clamp(14px,2.2vw,18px);opacity:.85;margin:0 0 20px;line-height:1.5;}
   #cloudScrollHint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:6;font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.7;}
+  .cd-slider-nav{transition:opacity .3s ease; will-change:opacity;}
 </style>
 </head>
 
@@ -412,6 +413,7 @@ for (i = 0; i < acc.length; i++) {
   var intro = document.getElementById('cloudIntro');
   if (!intro) return;
   var hint = document.getElementById('cloudScrollHint');
+  var siteNav = document.querySelector('.cd-slider-nav');
 
   var layers = [
     { el: document.getElementById('cloudBack'),   base:[-80,-30],  speed:[30, 55]  },
@@ -471,6 +473,15 @@ for (i = 0; i < acc.length; i++) {
     }
 
     if (hint) hint.style.opacity = String(Math.max(0, 1 - progress * 6));
+
+    // Hide the site nav (logo + menu) while the cloud intro is playing,
+    // fade it back in only once the intro has nearly finished.
+    if (siteNav) {
+      var navOpacity = progress < 0.92 ? 0 : (progress - 0.92) / 0.08;
+      navOpacity = Math.max(0, Math.min(1, navOpacity));
+      siteNav.style.opacity = String(navOpacity);
+      siteNav.style.pointerEvents = navOpacity < 0.5 ? 'none' : 'auto';
+    }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
