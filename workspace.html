@@ -96,7 +96,24 @@
                         <label class="form-label-header fw-bold">Nama / No. Telefon</label>
                         <input type="text" id="customerNameInput" class="form-control" placeholder="cth: Aiman 0123456789">
                       </div>
-                      <button class="btn btn-dark btn-lg rounded-pill px-5 fw-bold" id="checkInBtn">Check In</button>
+
+                      <div class="text-start mb-3 p-3" style="background:#f6f6f6; border-radius:12px;">
+                        <p class="fw-bold mb-2" style="font-size:14px;">PERATURAN</p>
+                        <ul class="mb-0" style="font-size:14px; padding-left:18px;">
+                          <li>1 nombor telefon = 1 sesi aktif sahaja</li>
+                          <li>Tiada makanan &amp; minuman luar dibenarkan</li>
+                          <li>Sebarang kerosakan adalah tanggungjawab pelanggan</li>
+                        </ul>
+                      </div>
+
+                      <div class="form-check text-start mb-3">
+                        <input class="form-check-input" type="checkbox" id="agreeTnc">
+                        <label class="form-check-label" for="agreeTnc" style="font-size:14px;">
+                          I have read and agree to the terms &amp; conditions
+                        </label>
+                      </div>
+
+                      <button class="btn btn-dark btn-lg rounded-pill px-5 fw-bold" id="checkInBtn" disabled>Check In</button>
                     </div>
 
                     <!-- Shown while session is active -->
@@ -209,6 +226,11 @@
   const checkInBtn = document.getElementById('checkInBtn');
   const checkOutBtn = document.getElementById('checkOutBtn');
   const newCheckinBtn = document.getElementById('newCheckinBtn');
+  const agreeTnc = document.getElementById('agreeTnc');
+
+  agreeTnc.addEventListener('change', () => {
+    checkInBtn.disabled = !agreeTnc.checked;
+  });
 
   const activeCustomerName = document.getElementById('activeCustomerName');
   const timerDisplay = document.getElementById('timerDisplay');
@@ -224,6 +246,8 @@
     activeSession.classList.add('d-none');
     summarySection.classList.add('d-none');
     customerNameInput.value = '';
+    agreeTnc.checked = false;
+    checkInBtn.disabled = true;
   }
 
   function showActive() {
@@ -322,6 +346,10 @@
     const name = customerNameInput.value.trim();
     if (!name) {
       alert('Sila masukkan nama / no. telefon dahulu.');
+      return;
+    }
+    if (!agreeTnc.checked) {
+      alert('Sila baca dan bersetuju dengan terma & syarat dahulu.');
       return;
     }
 
