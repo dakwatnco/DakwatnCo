@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dakwat | Staff Attendance</title>
+    <link rel="icon" href="img/Logo Dakwat Small.webp" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/slick.css" type="text/css" />
+    <link rel="stylesheet" href="css/templatemo-style.css">
+
+  <style>
+    .timer-display {
+      font-family: 'BebasNeue', sans-serif;
+      font-size: 56px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .selfie-preview {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #eee;
+    }
+    .attendance-table th, .attendance-table td {
+      vertical-align: middle;
+      font-size: 14px;
+    }
+    .attendance-thumb {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <video autoplay muted loop id="bg-video">
+      <source src="video/gfp-astro-timelapse.mp4" type="video/mp4">
+  </video>
+
+  <div class="page-container">
+
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="cd-slider-nav">
+            <nav class="navbar navbar-expand-xl" id="tm-nav">
+              <img class="logo-top" src="img/OFFICIAL LOGO CHROME.png">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-supported-content" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbar-supported-content">
+                  <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                      <a class="nav-link" href="index.html" data-no="1">Home</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="3D.html" data-no="2">3D</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="photography.html" data-no="3">Photography</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="web&app.html" data-no="4">Website & App</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="printing.html" data-no="5">Printing</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="workspace.html" data-no="7">Workspace</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="About Us.html" data-no="6">About Us</a>
+                      <div class="circle"></div>
+                    </li>
+                  </ul>
+                </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid tm-content-container">
+
+      <div class="d-flex position-relative tm-border-bottom intro-container text-center">
+        <div class="row justify-content-center fade-slide-down">
+
+          <div class="col-lg-12 hero-text">
+            <div class="container">
+              <div class="row justify-content-center">
+                <div class="col-lg-7 hero-text">
+                  <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white text-center">
+
+                    <h1 class="fontbebas mb-1 text-dark" style="font-size: 36px;">Staff Clock In / Clock Out</h1>
+                    <p class="text-muted mb-4">Isi nama, ambil selfie untuk clock in / clock out.</p>
+
+                    <!-- Form shown before clock-in -->
+                    <div id="checkinForm">
+                      <div class="form-group mb-3 text-start">
+                        <label class="form-label-header fw-bold">Nama Staff</label>
+                        <input type="text" id="staffNameInput" class="form-control" placeholder="cth: Aiman">
+                      </div>
+                      <input type="file" accept="image/*" capture="user" id="selfieInputIn" class="d-none">
+                      <button class="btn btn-dark btn-lg rounded-pill px-5 fw-bold" id="clockInBtn">📷 Ambil Selfie & Clock In</button>
+                    </div>
+
+                    <!-- Shown while session is active -->
+                    <div id="activeSession" class="d-none">
+                      <p class="text-muted mb-1">Sedang bekerja:</p>
+                      <h4 class="fw-bold mb-3" id="activeStaffName">-</h4>
+
+                      <img id="clockInSelfiePreview" class="selfie-preview mb-3" src="" alt="Selfie clock in">
+
+                      <div class="timer-display text-dark mb-2" id="timerDisplay">00:00:00</div>
+                      <p class="text-muted mb-4" id="clockInTimeLabel">Clock-in pada -</p>
+
+                      <input type="file" accept="image/*" capture="user" id="selfieInputOut" class="d-none">
+                      <button class="btn btn-outline-danger btn-lg rounded-pill px-5 fw-bold" id="clockOutBtn">📷 Ambil Selfie & Clock Out</button>
+                    </div>
+
+                    <!-- Shown right after clocking out -->
+                    <div id="summarySection" class="d-none">
+                      <h4 class="fw-bold mb-2">Dah clock out ✓</h4>
+                      <p class="mb-1">Nama: <span id="summaryName" class="fw-semibold"></span></p>
+                      <p class="mb-3">Jam kerja sesi ini: <span id="summaryDuration" class="fw-semibold"></span></p>
+                      <button class="btn btn-dark rounded-pill px-4" id="newCheckinBtn">Clock In Baru</button>
+                    </div>
+
+                  </div>
+
+                  <!-- Today's attendance list -->
+                  <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white mt-4">
+                    <h4 class="fontbebas2 mb-3 text-dark">Kehadiran Hari Ini</h4>
+                    <div class="table-responsive">
+                      <table class="table attendance-table">
+                        <thead>
+                          <tr>
+                            <th>Selfie</th>
+                            <th>Nama</th>
+                            <th>Clock In</th>
+                            <th>Clock Out</th>
+                            <th>Jam Kerja</th>
+                          </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                          <tr><td colspan="5" class="text-center text-muted py-3">Memuatkan...</td></tr>
+                        </tbody>
+                        <tfoot id="attendanceTotals"></tfoot>
+                      </table>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Fullscreen selfie viewer -->
+  <div id="selfieModal" class="d-none" style="position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center;">
+    <img id="selfieModalImg" src="" style="max-width:90%; max-height:90%; border-radius:12px;">
+  </div>
+
+  <footer>
+    <div class="footer-nav">
+      <div class="row">
+        <div class="col-lg-2 l20">
+          <img class="logo-bottom" src="img/OFFICIAL LOGO CHROME.png"> <br>
+        </div>
+        <div class="col-lg-4 col-md-12 col-12 l20">
+          <h5><b>Dakwat Space Services (JR0183180-V)</b></h5>
+          <p style="font-size: medium;">No.38-2 , Jalan Dataran Suria 15/8, 2, Seksyen 15,<br> 42300 Puncak Alam, Selangor <br>
+          014 580 0098
+          </p>
+        </div>
+        <div class="col-lg-3 col-12 l20 m20">
+          <h5><b>NAVIGATION</b></h5>
+            <a href="index.html">Home</a><br>
+            <a href="web&app.html">Website & App</a><br>
+            <a href="3D.html">3D</a><br>
+            <a href="photography.html">Photography</a><br>
+            <a href="printing.html">Printing</a><br>
+        </div>
+        <div class="col-lg-3 col-12 l20 m20">
+          <h5><b>GET TO KNOW US</b></h5>
+            <a href="https://wa.me/60145800098">WhatsApp</a><br>
+            <a href="https://www.tiktok.com/@dakwatnco?_t=ZS-8yhL9Rgb68e&_r=1">Tik Tok</a><br>
+            <a href="https://www.instagram.com/dakwatnco?igsh=MTl2ZWFqaG5uYnRlbQ==">Instagram </a><br>
+            <a href="https://www.facebook.com/share/17CohqrQ2g/">Facebook</a>
+        </div>
+      </div>
+      <div class="row">
+        <center>
+        <div class="col-md-6 px-0" style="font-size: small;">
+          Copyright 2026 Dakwat Space Services. All rights reserved.
+        </div>
+        </center>
+      </div>
+    </div>
+    </footer>
+
+<!-- Preloader, https://ihatetomatoes.net/create-custom-preloading-screen/ -->
+<div id="loader-wrapper">
+  <div id="loader"></div>
+  <div class="loader-section section-left"></div>
+  <div class="loader-section section-right"></div>
+</div>
+
+<script src="js/jquery-3.5.1.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/slick.js"></script>
+<script src="js/templatemo-script.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+  import { getDatabase, ref, onValue, push, set, update }
+    from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC6Laa9uAGqUPYPVaAKLeapG-8Ug-Qbh6A",
+    authDomain: "order-tracking-c30b6.firebaseapp.com",
+    databaseURL: "https://order-tracking-c30b6-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "order-tracking-c30b6",
+    storageBucket: "order-tracking-c30b6.firebasestorage.app",
+    messagingSenderId: "1080839508794",
+    appId: "1:1080839508794:web:1109c20b6bbe4d8d823603"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+  const attendanceRef = ref(database, 'staff_attendance');
+
+  const STORAGE_KEY = "dakwat_staff_attendance_session_id";
+
+  const checkinForm = document.getElementById('checkinForm');
+  const activeSession = document.getElementById('activeSession');
+  const summarySection = document.getElementById('summarySection');
+
+  const staffNameInput = document.getElementById('staffNameInput');
+  const clockInBtn = document.getElementById('clockInBtn');
+  const clockOutBtn = document.getElementById('clockOutBtn');
+  const newCheckinBtn = document.getElementById('newCheckinBtn');
+  const selfieInputIn = document.getElementById('selfieInputIn');
+  const selfieInputOut = document.getElementById('selfieInputOut');
+
+  const activeStaffName = document.getElementById('activeStaffName');
+  const clockInSelfiePreview = document.getElementById('clockInSelfiePreview');
+  const timerDisplay = document.getElementById('timerDisplay');
+  const clockInTimeLabel = document.getElementById('clockInTimeLabel');
+  const summaryName = document.getElementById('summaryName');
+  const summaryDuration = document.getElementById('summaryDuration');
+
+  const attendanceTableBody = document.getElementById('attendanceTableBody');
+  const attendanceTotals = document.getElementById('attendanceTotals');
+  const selfieModal = document.getElementById('selfieModal');
+  const selfieModalImg = document.getElementById('selfieModalImg');
+
+  let timerInterval = null;
+
+  function todayStr() {
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function pad(n) {
+    return n.toString().padStart(2, '0');
+  }
+
+  function formatClock(ms) {
+    return new Date(ms).toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function formatDuration(ms) {
+    const totalMinutes = Math.max(0, Math.round(ms / 60000));
+    const h = Math.floor(totalMinutes / 60);
+    const m = totalMinutes % 60;
+    return `${h} jam ${m} minit`;
+  }
+
+  // Compress a selfie file down to a small base64 JPEG string before saving to the database
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxWidth = 480;
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.6));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function showForm() {
+    checkinForm.classList.remove('d-none');
+    activeSession.classList.add('d-none');
+    summarySection.classList.add('d-none');
+    staffNameInput.value = '';
+  }
+
+  function showActive() {
+    checkinForm.classList.add('d-none');
+    activeSession.classList.remove('d-none');
+    summarySection.classList.add('d-none');
+  }
+
+  function showSummary(name, durationMs) {
+    checkinForm.classList.add('d-none');
+    activeSession.classList.add('d-none');
+    summarySection.classList.remove('d-none');
+    summaryName.textContent = name || '-';
+    summaryDuration.textContent = formatDuration(durationMs);
+  }
+
+  function startTimer(clockInTime) {
+    if (timerInterval) clearInterval(timerInterval);
+    const tick = () => {
+      const elapsed = Date.now() - clockInTime;
+      const totalSeconds = Math.max(0, Math.floor(elapsed / 1000));
+      const h = Math.floor(totalSeconds / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+      timerDisplay.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+    };
+    tick();
+    timerInterval = setInterval(tick, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function watchSession(sessionId) {
+    const sessionRef = ref(database, 'staff_attendance/' + sessionId);
+    onValue(sessionRef, (snapshot) => {
+      const data = snapshot.val();
+
+      if (!data) {
+        localStorage.removeItem(STORAGE_KEY);
+        stopTimer();
+        showForm();
+        return;
+      }
+
+      if (data.status === 'done') {
+        stopTimer();
+        localStorage.removeItem(STORAGE_KEY);
+        showSummary(data.staffName, (data.clockOutTime || Date.now()) - data.clockInTime);
+        return;
+      }
+
+      activeStaffName.textContent = data.staffName || '-';
+      clockInSelfiePreview.src = data.clockInSelfie || '';
+      clockInTimeLabel.textContent = 'Clock-in pada ' + new Date(data.clockInTime).toLocaleString('ms-MY');
+      startTimer(data.clockInTime);
+      showActive();
+
+      clockOutBtn.onclick = () => {
+        selfieInputOut.click();
+      };
+
+      selfieInputOut.onchange = async () => {
+        const file = selfieInputOut.files[0];
+        if (!file) return;
+        clockOutBtn.disabled = true;
+        clockOutBtn.textContent = 'Memproses...';
+        try {
+          const selfieBase64 = await compressImage(file);
+          const clockOutTime = Date.now();
+          await update(sessionRef, {
+            status: 'done',
+            clockOutTime: clockOutTime,
+            clockOutSelfie: selfieBase64
+          });
+          stopTimer();
+          localStorage.removeItem(STORAGE_KEY);
+          showSummary(data.staffName, clockOutTime - data.clockInTime);
+        } catch (err) {
+          console.error('Clock-out failed:', err);
+          alert('Clock out gagal, cuba lagi.');
+        } finally {
+          clockOutBtn.disabled = false;
+          clockOutBtn.textContent = '📷 Ambil Selfie & Clock Out';
+          selfieInputOut.value = '';
+        }
+      };
+    });
+  }
+
+  // Clock-in action
+  clockInBtn.addEventListener('click', () => {
+    const name = staffNameInput.value.trim();
+    if (!name) {
+      alert('Sila masukkan nama staff dahulu.');
+      return;
+    }
+    selfieInputIn.click();
+  });
+
+  selfieInputIn.addEventListener('change', async () => {
+    const file = selfieInputIn.files[0];
+    if (!file) return;
+    const name = staffNameInput.value.trim();
+    if (!name) return;
+
+    clockInBtn.disabled = true;
+    clockInBtn.textContent = 'Memproses...';
+    try {
+      const selfieBase64 = await compressImage(file);
+      const newRef = push(attendanceRef);
+      const clockInTime = Date.now();
+
+      await set(newRef, {
+        staffName: name,
+        date: todayStr(),
+        clockInTime: clockInTime,
+        clockInSelfie: selfieBase64,
+        clockOutTime: null,
+        clockOutSelfie: null,
+        status: 'in'
+      });
+
+      localStorage.setItem(STORAGE_KEY, newRef.key);
+      watchSession(newRef.key);
+    } catch (err) {
+      console.error('Clock-in failed:', err);
+      alert('Clock in gagal, cuba lagi.');
+    } finally {
+      clockInBtn.disabled = false;
+      clockInBtn.textContent = '📷 Ambil Selfie & Clock In';
+      selfieInputIn.value = '';
+    }
+  });
+
+  newCheckinBtn.addEventListener('click', () => {
+    showForm();
+  });
+
+  // Resume an existing active session on this device, if any
+  const existingSessionId = localStorage.getItem(STORAGE_KEY);
+  if (existingSessionId) {
+    watchSession(existingSessionId);
+  } else {
+    showForm();
+  }
+
+  // --- Today's attendance table ---
+  onValue(attendanceRef, (snapshot) => {
+    const today = todayStr();
+    const records = [];
+    snapshot.forEach((child) => {
+      const val = child.val();
+      if (val && val.date === today) {
+        records.push(val);
+      }
+    });
+
+    attendanceTableBody.innerHTML = '';
+
+    if (records.length === 0) {
+      attendanceTableBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">Tiada kehadiran lagi hari ini.</td></tr>';
+      attendanceTotals.innerHTML = '';
+      return;
+    }
+
+    // Sort by clock-in time, most recent first
+    records.sort((a, b) => b.clockInTime - a.clockInTime);
+
+    const totalsByName = {};
+
+    records.forEach((r) => {
+      const outTime = r.clockOutTime || Date.now();
+      const durationMs = outTime - r.clockInTime;
+      totalsByName[r.staffName] = (totalsByName[r.staffName] || 0) + durationMs;
+
+      const rowHtml = `
+        <tr>
+          <td><img src="${r.clockInSelfie || ''}" class="attendance-thumb" onclick="window.__showSelfie('${(r.clockInSelfie || '').replace(/'/g, "\\'")}')"></td>
+          <td class="fw-semibold">${r.staffName}</td>
+          <td>${formatClock(r.clockInTime)}</td>
+          <td>${r.clockOutTime ? formatClock(r.clockOutTime) : '<span class="text-warning fw-semibold">Sedang bekerja</span>'}</td>
+          <td>${formatDuration(durationMs)}</td>
+        </tr>
+      `;
+      attendanceTableBody.insertAdjacentHTML('beforeend', rowHtml);
+    });
+
+    let totalsHtml = '<tr><td colspan="5" class="pt-3"><strong>Jumlah Jam Hari Ini:</strong></td></tr>';
+    Object.keys(totalsByName).forEach((name) => {
+      totalsHtml += `<tr><td colspan="4" class="text-end">${name}</td><td class="fw-bold">${formatDuration(totalsByName[name])}</td></tr>`;
+    });
+    attendanceTotals.innerHTML = totalsHtml;
+  });
+
+  window.__showSelfie = function (src) {
+    if (!src) return;
+    selfieModalImg.src = src;
+    selfieModal.classList.remove('d-none');
+    selfieModal.style.display = 'flex';
+  };
+
+  selfieModal.addEventListener('click', () => {
+    selfieModal.classList.add('d-none');
+    selfieModal.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
