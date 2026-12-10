@@ -64,11 +64,7 @@
                       <a class="nav-link" href="workspace.html" data-no="7">Workspace</a>
                       <div class="circle"></div>
                     </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="order_tracking.html" data-no="8">Track Order</a>
-                      <div class="circle"></div>
-                    </li>
-                    <li class="nav-item">
+                                        <li class="nav-item">
                       <a class="nav-link" href="About Us.html" data-no="6">About Us</a>
                       <div class="circle"></div>
                     </li>
@@ -117,6 +113,29 @@
                         </label>
                       </div>
 
+                      <!-- Usage option: shown only after the general TnC is ticked -->
+                      <div id="usageSelect" class="text-start mb-3 d-none">
+                        <p class="form-label-header fw-bold mb-2">Pilihan Penggunaan</p>
+                        <div class="d-flex gap-2">
+                          <button type="button" class="btn btn-outline-dark rounded-pill flex-fill fw-bold usage-btn" data-usage="workspace">Workspace</button>
+                          <button type="button" class="btn btn-outline-dark rounded-pill flex-fill fw-bold usage-btn" data-usage="pc">PC</button>
+                        </div>
+                      </div>
+
+                      <!-- Usage-specific TnC: content swaps based on the option chosen above -->
+                      <div id="usageTncBlock" class="text-start mb-3 p-3 d-none" style="background:#f6f6f6; border-radius:12px;">
+                        <p class="fw-bold mb-2" id="usageTncTitle" style="font-size:14px;"></p>
+                        <ul class="mb-2" id="usageTncList" style="font-size:14px; padding-left:18px;"></ul>
+                        <p class="mb-0 fw-bold text-dark" id="usageTncRate" style="font-size:13px;"></p>
+                      </div>
+
+                      <div class="form-check text-start mb-3 d-none" id="agreeUsageTncWrap">
+                        <input class="form-check-input" type="checkbox" id="agreeUsageTnc">
+                        <label class="form-check-label" for="agreeUsageTnc" style="font-size:14px;" id="agreeUsageTncLabel">
+                          I have read and agree to the additional terms
+                        </label>
+                      </div>
+
                       <button class="btn btn-dark btn-lg rounded-pill px-5 fw-bold" id="checkInBtn" disabled>Check In</button>
                     </div>
 
@@ -126,7 +145,8 @@
                       <h4 class="fw-bold mb-3" id="activeCustomerName">-</h4>
 
                       <div class="timer-display text-dark mb-2" id="timerDisplay">00:00:00</div>
-                      <p class="text-muted mb-4" id="checkInTimeLabel">Check-in pada -</p>
+                      <p class="text-muted mb-1" id="checkInTimeLabel">Check-in pada -</p>
+                      <p class="text-muted mb-4 d-none" id="pcCostLine">Anggaran bayaran: <span class="fw-bold text-dark" id="pcCostValue">RM0.00</span></p>
 
                       <button class="btn btn-outline-danger btn-lg rounded-pill px-5 fw-bold" id="checkOutBtn">Check Out</button>
                     </div>
@@ -135,7 +155,8 @@
                     <div id="summarySection" class="d-none">
                       <h4 class="fw-bold mb-2">Anda dah check out ✓</h4>
                       <p class="mb-1">Nama: <span id="summaryName" class="fw-semibold"></span></p>
-                      <p class="mb-3">Jumlah masa: <span id="summaryDuration" class="fw-semibold"></span></p>
+                      <p class="mb-1">Jumlah masa: <span id="summaryDuration" class="fw-semibold"></span></p>
+                      <p class="mb-3 d-none" id="summaryCostLine">Jumlah bayaran: <span id="summaryCost" class="fw-semibold"></span></p>
                       <button class="btn btn-dark rounded-pill px-4" id="newCheckinBtn">Check In Baru</button>
                     </div>
 
@@ -232,18 +253,103 @@
   const newCheckinBtn = document.getElementById('newCheckinBtn');
   const agreeTnc = document.getElementById('agreeTnc');
 
+  const usageSelect = document.getElementById('usageSelect');
+  const usageBtns = document.querySelectorAll('.usage-btn');
+  const usageTncBlock = document.getElementById('usageTncBlock');
+  const usageTncTitle = document.getElementById('usageTncTitle');
+  const usageTncList = document.getElementById('usageTncList');
+  const usageTncRate = document.getElementById('usageTncRate');
+  const agreeUsageTncWrap = document.getElementById('agreeUsageTncWrap');
+  const agreeUsageTnc = document.getElementById('agreeUsageTnc');
+  const agreeUsageTncLabel = document.getElementById('agreeUsageTncLabel');
+
+  const PC_RATE = 2.50; // RM per 30 minutes block, rounded up
+  const USAGE_TNC = {
+    pc: {
+      title: 'TERMA & SYARAT PENGGUNAAN PC',
+      items: [
+        'PC hanya dibenarkan untuk tujuan kerja atau pembelajaran. Dilarang bermain game atau melayari laman web yang tidak sesuai.',
+        'Sebarang cetakan tanpa pengetahuan atau kebenaran staf tetap akan dikenakan bayaran.',
+        'Sebarang kerosakan pada PC atau peralatan akibat kecuaian pengguna adalah tanggungjawab pelanggan.'
+      ],
+      rate: 'Kadar: RM2.50 / 30 minit (genap ke atas — cth: 31 minit dikira RM5.00)'
+    },
+    workspace: {
+      title: 'TERMA & SYARAT TAMBAHAN WORKSPACE',
+      items: [
+        'Sila jaga ketenteraman dan elakkan bunyi bising yang boleh mengganggu pelanggan lain.',
+        'Pelanggan hendaklah duduk di tempat yang telah ditetapkan oleh pihak pengurusan.'
+      ],
+      rate: ''
+    }
+  };
+
+  let selectedUsage = null;
+
+  function calcPcCost(elapsedMs) {
+    const minutes = Math.max(0, elapsedMs / 60000);
+    const blocks = Math.ceil(minutes / 30) || (minutes > 0 ? 1 : 0);
+    return (blocks * PC_RATE);
+  }
+
+  function formatRM(amount) {
+    return 'RM' + amount.toFixed(2);
+  }
+
+  function updateCheckInEnabled() {
+    const usageOk = selectedUsage ? agreeUsageTnc.checked : false;
+    checkInBtn.disabled = !(agreeTnc.checked && selectedUsage && usageOk);
+  }
+
   agreeTnc.addEventListener('change', () => {
-    checkInBtn.disabled = !agreeTnc.checked;
+    if (agreeTnc.checked) {
+      usageSelect.classList.remove('d-none');
+    } else {
+      usageSelect.classList.add('d-none');
+      usageTncBlock.classList.add('d-none');
+      agreeUsageTncWrap.classList.add('d-none');
+      selectedUsage = null;
+      usageBtns.forEach(b => b.classList.remove('btn-dark', 'text-white'));
+      agreeUsageTnc.checked = false;
+    }
+    updateCheckInEnabled();
   });
+
+  usageBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedUsage = btn.getAttribute('data-usage');
+      usageBtns.forEach(b => b.classList.remove('btn-dark', 'text-white'));
+      btn.classList.add('btn-dark', 'text-white');
+
+      const tnc = USAGE_TNC[selectedUsage];
+      usageTncTitle.textContent = tnc.title;
+      usageTncList.innerHTML = tnc.items.map(i => '<li>' + i + '</li>').join('');
+      usageTncRate.textContent = tnc.rate;
+      usageTncRate.classList.toggle('d-none', !tnc.rate);
+      agreeUsageTncLabel.textContent = 'I have read and agree to the additional ' + (selectedUsage === 'pc' ? 'PC' : 'Workspace') + ' terms';
+
+      usageTncBlock.classList.remove('d-none');
+      agreeUsageTncWrap.classList.remove('d-none');
+      agreeUsageTnc.checked = false;
+      updateCheckInEnabled();
+    });
+  });
+
+  agreeUsageTnc.addEventListener('change', updateCheckInEnabled);
 
   const activeCustomerName = document.getElementById('activeCustomerName');
   const timerDisplay = document.getElementById('timerDisplay');
   const checkInTimeLabel = document.getElementById('checkInTimeLabel');
+  const pcCostLine = document.getElementById('pcCostLine');
+  const pcCostValue = document.getElementById('pcCostValue');
   const summaryName = document.getElementById('summaryName');
   const summaryDuration = document.getElementById('summaryDuration');
+  const summaryCostLine = document.getElementById('summaryCostLine');
+  const summaryCost = document.getElementById('summaryCost');
 
   let timerInterval = null;
   let sessionRefUnsub = null;
+  let activeUsageType = null;
 
   function showForm() {
     checkinForm.classList.remove('d-none');
@@ -251,6 +357,12 @@
     summarySection.classList.add('d-none');
     customerNameInput.value = '';
     agreeTnc.checked = false;
+    usageSelect.classList.add('d-none');
+    usageTncBlock.classList.add('d-none');
+    agreeUsageTncWrap.classList.add('d-none');
+    agreeUsageTnc.checked = false;
+    selectedUsage = null;
+    usageBtns.forEach(b => b.classList.remove('btn-dark', 'text-white'));
     checkInBtn.disabled = true;
   }
 
@@ -260,12 +372,18 @@
     summarySection.classList.add('d-none');
   }
 
-  function showSummary(name, durationMs) {
+  function showSummary(name, durationMs, usageType) {
     checkinForm.classList.add('d-none');
     activeSession.classList.add('d-none');
     summarySection.classList.remove('d-none');
     summaryName.textContent = name || '-';
     summaryDuration.textContent = formatDuration(durationMs);
+    if (usageType === 'pc') {
+      summaryCostLine.classList.remove('d-none');
+      summaryCost.textContent = formatRM(calcPcCost(durationMs));
+    } else {
+      summaryCostLine.classList.add('d-none');
+    }
   }
 
   function formatDuration(ms) {
@@ -280,7 +398,7 @@
     return n.toString().padStart(2, '0');
   }
 
-  function startTimer(checkInTime) {
+  function startTimer(checkInTime, usageType) {
     if (timerInterval) clearInterval(timerInterval);
     const tick = () => {
       const elapsed = Date.now() - checkInTime;
@@ -289,6 +407,12 @@
       const m = Math.floor((totalSeconds % 3600) / 60);
       const s = totalSeconds % 60;
       timerDisplay.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+      if (usageType === 'pc') {
+        pcCostLine.classList.remove('d-none');
+        pcCostValue.textContent = formatRM(calcPcCost(elapsed));
+      } else {
+        pcCostLine.classList.add('d-none');
+      }
     };
     tick();
     timerInterval = setInterval(tick, 1000);
@@ -318,14 +442,15 @@
         // Already checked out (e.g. from another tab)
         stopTimer();
         localStorage.removeItem(STORAGE_KEY);
-        showSummary(data.customerID, (data.checkOutTime || Date.now()) - data.checkInTime);
+        showSummary(data.customerID, (data.checkOutTime || Date.now()) - data.checkInTime, data.usageType);
         return;
       }
 
       // Active session
+      activeUsageType = data.usageType || null;
       activeCustomerName.textContent = data.customerID || '-';
       checkInTimeLabel.textContent = 'Check-in pada ' + new Date(data.checkInTime).toLocaleString('ms-MY');
-      startTimer(data.checkInTime);
+      startTimer(data.checkInTime, activeUsageType);
       showActive();
 
       checkOutBtn.onclick = () => {
@@ -336,7 +461,7 @@
         }).then(() => {
           stopTimer();
           localStorage.removeItem(STORAGE_KEY);
-          showSummary(data.customerID, checkOutTime - data.checkInTime);
+          showSummary(data.customerID, checkOutTime - data.checkInTime, data.usageType);
         }).catch((err) => {
           console.error('Check-out failed:', err);
           alert('Check out gagal, cuba lagi.');
@@ -356,6 +481,14 @@
       alert('Sila baca dan bersetuju dengan terma & syarat dahulu.');
       return;
     }
+    if (!selectedUsage) {
+      alert('Sila pilih sama ada Workspace atau PC dahulu.');
+      return;
+    }
+    if (!agreeUsageTnc.checked) {
+      alert('Sila baca dan bersetuju dengan terma & syarat tambahan dahulu.');
+      return;
+    }
 
     const sessionsRef = ref(database, 'workspace_sessions');
     const newRef = push(sessionsRef);
@@ -363,6 +496,7 @@
 
     set(newRef, {
       customerID: name,
+      usageType: selectedUsage,
       checkInTime: checkInTime,
       checkOutTime: null,
       status: 'active'
