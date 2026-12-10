@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dakwat | Workspace Check-In</title>
+    <link rel="icon" href="img/Logo Dakwat Small.webp" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/slick.css" type="text/css" />
+    <link rel="stylesheet" href="css/templatemo-style.css">
+
+  <style>
+    .timer-display {
+      font-family: 'BebasNeue', sans-serif;
+      font-size: 64px;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <video autoplay muted loop id="bg-video">
+      <source src="video/gfp-astro-timelapse.mp4" type="video/mp4">
+  </video>
+
+  <div class="page-container">
+
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="cd-slider-nav">
+            <nav class="navbar navbar-expand-xl" id="tm-nav">
+              <img class="logo-top" src="img/OFFICIAL LOGO CHROME.png">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-supported-content" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbar-supported-content">
+                  <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                      <a class="nav-link" href="index.html" data-no="1">Home</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="3D.html" data-no="2">3D</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="photography.html" data-no="3">Photography</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="web&app.html" data-no="4">Website & App</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="printing.html" data-no="5">Printing</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item selected">
+                      <a class="nav-link" href="workspace.html" data-no="7">Workspace</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="About Us.html" data-no="6">About Us</a>
+                      <div class="circle"></div>
+                    </li>
+                  </ul>
+                </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid tm-content-container">
+
+      <div class="d-flex position-relative tm-border-bottom intro-container text-center">
+        <div class="row justify-content-center fade-slide-down">
+
+          <div class="col-lg-12 hero-text">
+            <div class="container">
+              <div class="row justify-content-center">
+                <div class="col-lg-7 hero-text">
+                  <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white text-center">
+
+                    <h1 class="fontbebas mb-1 text-dark" style="font-size: 38px;">Workspace Check-In</h1>
+                    <p class="text-muted mb-4">Check in bila anda mula guna workspace, check out bila selesai.</p>
+
+                    <!-- Form shown before check-in -->
+                    <div id="checkinForm">
+                      <div class="form-group mb-3 text-start">
+                        <label class="form-label-header fw-bold">Nama / No. Telefon</label>
+                        <input type="text" id="customerNameInput" class="form-control" placeholder="cth: Aiman 0123456789">
+                      </div>
+
+                      <div class="text-start mb-3 p-3" style="background:#f6f6f6; border-radius:12px;">
+                        <p class="fw-bold mb-2" style="font-size:14px;">PERATURAN</p>
+                        <ul class="mb-0" style="font-size:14px; padding-left:18px;">
+                          <li>1 nombor telefon = 1 sesi aktif sahaja</li>
+                          <li>Tiada makanan &amp; minuman luar dibenarkan</li>
+                          <li>Sebarang kerosakan adalah tanggungjawab pelanggan</li>
+                        </ul>
+                      </div>
+
+                      <div class="form-check text-start mb-3">
+                        <input class="form-check-input" type="checkbox" id="agreeTnc">
+                        <label class="form-check-label" for="agreeTnc" style="font-size:14px;">
+                          I have read and agree to the terms &amp; conditions
+                        </label>
+                      </div>
+
+                      <button class="btn btn-dark btn-lg rounded-pill px-5 fw-bold" id="checkInBtn" disabled>Check In</button>
+                    </div>
+
+                    <!-- Shown while session is active -->
+                    <div id="activeSession" class="d-none">
+                      <p class="text-muted mb-1">Sedang check-in sebagai</p>
+                      <h4 class="fw-bold mb-3" id="activeCustomerName">-</h4>
+
+                      <div class="timer-display text-dark mb-2" id="timerDisplay">00:00:00</div>
+                      <p class="text-muted mb-4" id="checkInTimeLabel">Check-in pada -</p>
+
+                      <button class="btn btn-outline-danger btn-lg rounded-pill px-5 fw-bold" id="checkOutBtn">Check Out</button>
+                    </div>
+
+                    <!-- Shown right after checking out -->
+                    <div id="summarySection" class="d-none">
+                      <h4 class="fw-bold mb-2">Anda dah check out ✓</h4>
+                      <p class="mb-1">Nama: <span id="summaryName" class="fw-semibold"></span></p>
+                      <p class="mb-3">Jumlah masa: <span id="summaryDuration" class="fw-semibold"></span></p>
+                      <button class="btn btn-dark rounded-pill px-4" id="newCheckinBtn">Check In Baru</button>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-nav">
+      <div class="row">
+        <div class="col-lg-2 l20">
+          <img class="logo-bottom" src="img/OFFICIAL LOGO CHROME.png"> <br>
+        </div>
+        <div class="col-lg-4 col-md-12 col-12 l20">
+          <h5><b>Dakwat Space Services (JR0183180-V)</b></h5>
+          <p style="font-size: medium;">No.38-2 , Jalan Dataran Suria 15/8, 2, Seksyen 15,<br> 42300 Puncak Alam, Selangor <br>
+          014 580 0098
+          </p>
+        </div>
+        <div class="col-lg-3 col-12 l20 m20">
+          <h5><b>NAVIGATION</b></h5>
+            <a href="index.html">Home</a><br>
+            <a href="web&app.html">Website & App</a><br>
+            <a href="3D.html">3D</a><br>
+            <a href="photography.html">Photography</a><br>
+            <a href="printing.html">Printing</a><br>
+        </div>
+        <div class="col-lg-3 col-12 l20 m20">
+          <h5><b>GET TO KNOW US</b></h5>
+            <a href="https://wa.me/60145800098">WhatsApp</a><br>
+            <a href="https://www.tiktok.com/@dakwatnco?_t=ZS-8yhL9Rgb68e&_r=1">Tik Tok</a><br>
+            <a href="https://www.instagram.com/dakwatnco?igsh=MTl2ZWFqaG5uYnRlbQ==">Instagram </a><br>
+            <a href="https://www.facebook.com/share/17CohqrQ2g/">Facebook</a>
+        </div>
+      </div>
+      <div class="row">
+        <center>
+        <div class="col-md-6 px-0" style="font-size: small;">
+          Copyright 2026 Dakwat Space Services. All rights reserved.
+        </div>
+        </center>
+      </div>
+    </div>
+    </footer>
+
+<!-- Preloader, https://ihatetomatoes.net/create-custom-preloading-screen/ -->
+<div id="loader-wrapper">
+  <div id="loader"></div>
+  <div class="loader-section section-left"></div>
+  <div class="loader-section section-right"></div>
+</div>
+
+<script src="js/jquery-3.5.1.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/slick.js"></script>
+<script src="js/templatemo-script.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+  import { getDatabase, ref, onValue, push, set, update, off }
+    from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC6Laa9uAGqUPYPVaAKLeapG-8Ug-Qbh6A",
+    authDomain: "order-tracking-c30b6.firebaseapp.com",
+    databaseURL: "https://order-tracking-c30b6-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "order-tracking-c30b6",
+    storageBucket: "order-tracking-c30b6.firebasestorage.app",
+    messagingSenderId: "1080839508794",
+    appId: "1:1080839508794:web:1109c20b6bbe4d8d823603"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+
+  const STORAGE_KEY = "dakwat_workspace_session_id";
+
+  const checkinForm = document.getElementById('checkinForm');
+  const activeSession = document.getElementById('activeSession');
+  const summarySection = document.getElementById('summarySection');
+
+  const customerNameInput = document.getElementById('customerNameInput');
+  const checkInBtn = document.getElementById('checkInBtn');
+  const checkOutBtn = document.getElementById('checkOutBtn');
+  const newCheckinBtn = document.getElementById('newCheckinBtn');
+  const agreeTnc = document.getElementById('agreeTnc');
+
+  agreeTnc.addEventListener('change', () => {
+    checkInBtn.disabled = !agreeTnc.checked;
+  });
+
+  const activeCustomerName = document.getElementById('activeCustomerName');
+  const timerDisplay = document.getElementById('timerDisplay');
+  const checkInTimeLabel = document.getElementById('checkInTimeLabel');
+  const summaryName = document.getElementById('summaryName');
+  const summaryDuration = document.getElementById('summaryDuration');
+
+  let timerInterval = null;
+  let sessionRefUnsub = null;
+
+  function showForm() {
+    checkinForm.classList.remove('d-none');
+    activeSession.classList.add('d-none');
+    summarySection.classList.add('d-none');
+    customerNameInput.value = '';
+    agreeTnc.checked = false;
+    checkInBtn.disabled = true;
+  }
+
+  function showActive() {
+    checkinForm.classList.add('d-none');
+    activeSession.classList.remove('d-none');
+    summarySection.classList.add('d-none');
+  }
+
+  function showSummary(name, durationMs) {
+    checkinForm.classList.add('d-none');
+    activeSession.classList.add('d-none');
+    summarySection.classList.remove('d-none');
+    summaryName.textContent = name || '-';
+    summaryDuration.textContent = formatDuration(durationMs);
+  }
+
+  function formatDuration(ms) {
+    const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    return `${h} jam ${m} minit ${s} saat`;
+  }
+
+  function pad(n) {
+    return n.toString().padStart(2, '0');
+  }
+
+  function startTimer(checkInTime) {
+    if (timerInterval) clearInterval(timerInterval);
+    const tick = () => {
+      const elapsed = Date.now() - checkInTime;
+      const totalSeconds = Math.max(0, Math.floor(elapsed / 1000));
+      const h = Math.floor(totalSeconds / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+      timerDisplay.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+    };
+    tick();
+    timerInterval = setInterval(tick, 1000);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function watchSession(sessionId) {
+    const sessionRef = ref(database, 'workspace_sessions/' + sessionId);
+    sessionRefUnsub = onValue(sessionRef, (snapshot) => {
+      const data = snapshot.val();
+
+      if (!data) {
+        // Session doesn't exist (deleted), reset
+        localStorage.removeItem(STORAGE_KEY);
+        stopTimer();
+        showForm();
+        return;
+      }
+
+      if (data.status === 'done') {
+        // Already checked out (e.g. from another tab)
+        stopTimer();
+        localStorage.removeItem(STORAGE_KEY);
+        showSummary(data.customerID, (data.checkOutTime || Date.now()) - data.checkInTime);
+        return;
+      }
+
+      // Active session
+      activeCustomerName.textContent = data.customerID || '-';
+      checkInTimeLabel.textContent = 'Check-in pada ' + new Date(data.checkInTime).toLocaleString('ms-MY');
+      startTimer(data.checkInTime);
+      showActive();
+
+      checkOutBtn.onclick = () => {
+        const checkOutTime = Date.now();
+        update(sessionRef, {
+          status: 'done',
+          checkOutTime: checkOutTime
+        }).then(() => {
+          stopTimer();
+          localStorage.removeItem(STORAGE_KEY);
+          showSummary(data.customerID, checkOutTime - data.checkInTime);
+        }).catch((err) => {
+          console.error('Check-out failed:', err);
+          alert('Check out gagal, cuba lagi.');
+        });
+      };
+    });
+  }
+
+  // Check-in action
+  checkInBtn.addEventListener('click', () => {
+    const name = customerNameInput.value.trim();
+    if (!name) {
+      alert('Sila masukkan nama / no. telefon dahulu.');
+      return;
+    }
+    if (!agreeTnc.checked) {
+      alert('Sila baca dan bersetuju dengan terma & syarat dahulu.');
+      return;
+    }
+
+    const sessionsRef = ref(database, 'workspace_sessions');
+    const newRef = push(sessionsRef);
+    const checkInTime = Date.now();
+
+    set(newRef, {
+      customerID: name,
+      checkInTime: checkInTime,
+      checkOutTime: null,
+      status: 'active'
+    }).then(() => {
+      localStorage.setItem(STORAGE_KEY, newRef.key);
+      watchSession(newRef.key);
+    }).catch((err) => {
+      console.error('Check-in failed:', err);
+      alert('Check in gagal, cuba lagi.');
+    });
+  });
+
+  newCheckinBtn.addEventListener('click', () => {
+    showForm();
+  });
+
+  // On page load, resume an existing session on this device, if any
+  const existingSessionId = localStorage.getItem(STORAGE_KEY);
+  if (existingSessionId) {
+    watchSession(existingSessionId);
+  } else {
+    showForm();
+  }
+</script>
+
+</body>
+</html>
