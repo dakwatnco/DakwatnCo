@@ -10,6 +10,21 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ---- Text alignment & tidiness fixes (site-wide, no structure change) ---- */
+img {
+  vertical-align: middle; /* removes the stray gap/misalignment under inline images */
+}
+
+h1, h2, h3, h4,
+.fontbebas, .fontbebas2 {
+  text-wrap: balance; /* avoids a lonely single word wrapping onto its own line */
+  max-width: 100%;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 /* ---- Glass cards (order-config-card is reused across printing/workspace/
    tracking/staff pages) ---- */
 .order-config-card {
@@ -88,6 +103,77 @@ button:focus-visible {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* ---- "Where Ideas Happen" orbit decoration ---- */
+.gfx-orbit-wrap {
+  position: relative;
+}
+
+.gfx-orbit-deco {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none; /* never blocks clicks on the carousel beneath it */
+  z-index: 0;
+}
+
+.gfx-orbit-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.gfx-orbit-ring-1 { width: 360px; height: 360px; animation: gfx-spin 28s linear infinite; }
+.gfx-orbit-ring-2 { width: 560px; height: 560px; animation: gfx-spin 44s linear infinite reverse; }
+
+.gfx-orbit-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.gfx-orbit-dot-1 {
+  background: radial-gradient(circle, rgba(120, 200, 255, 0.95), rgba(120, 200, 255, 0));
+  box-shadow: 0 0 14px 4px rgba(120, 200, 255, 0.45);
+  animation: gfx-orbit-a 28s linear infinite;
+}
+
+.gfx-orbit-dot-2 {
+  width: 7px;
+  height: 7px;
+  background: radial-gradient(circle, rgba(255, 205, 130, 0.95), rgba(255, 205, 130, 0));
+  box-shadow: 0 0 12px 3px rgba(255, 205, 130, 0.45);
+  animation: gfx-orbit-b 44s linear infinite;
+}
+
+@keyframes gfx-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes gfx-orbit-a {
+  from { transform: rotate(0deg) translateX(180px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(180px) rotate(-360deg); }
+}
+
+@keyframes gfx-orbit-b {
+  from { transform: rotate(360deg) translateX(280px) rotate(-360deg); }
+  to   { transform: rotate(0deg) translateX(280px) rotate(0deg); }
+}
+
+@media (max-width: 768px) {
+  .gfx-orbit-ring-2,
+  .gfx-orbit-dot-2 { display: none; } /* keep it light/uncluttered on small screens */
+  .gfx-orbit-ring-1 { width: 240px; height: 240px; }
+}
+
 /* ---- Scroll-reveal utility (applied by js/glass-enhance.js) ---- */
 .gfx-reveal {
   opacity: 0;
@@ -109,6 +195,10 @@ button:focus-visible {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+  .gfx-orbit-ring,
+  .gfx-orbit-dot {
+    animation: none !important;
   }
   .order-config-card,
   .service-img,
