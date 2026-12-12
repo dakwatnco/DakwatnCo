@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dakwat | Track Order</title>
+    <link rel="icon" href="img/Logo Dakwat Small.webp" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/slick.css" type="text/css" />
+    <link rel="stylesheet" href="css/templatemo-style.css">
+<link rel="stylesheet" href="css/glass-theme.css">
+<!--
+
+TemplateMo 560 Astro Motion
+
+https://templatemo.com/tm-560-astro-motion
+
+-->
+</head>
+
+<body>
+
+  <video autoplay muted loop id="bg-video">
+      <source src="video/gfp-astro-timelapse.mp4" type="video/mp4">
+  </video>
+
+  <div class="page-container">
+
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="cd-slider-nav">
+            <nav class="navbar navbar-expand-xl" id="tm-nav">
+              <img class="logo-top" src="img/OFFICIAL LOGO CHROME.png">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-supported-content" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbar-supported-content">
+                  <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                      <a class="nav-link" href="index.html" data-no="1">Home</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="3D.html" data-no="2">3D</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="photography.html" data-no="3">Photography</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="web&app.html" data-no="4">Website & App</a>
+                      <div class="circle"></div>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="printing.html" data-no="5">Printing</a>
+                      <div class="circle"></div>
+                    </li>
+                                        <li class="nav-item">
+                      <a class="nav-link" href="workspace.html" data-no="7">Workspace</a>
+                      <div class="circle"></div>
+                    </li>
+<li class="nav-item selected">
+                      <a class="nav-link" aria-current="page" href="order_tracking.html" data-no="8">Track Order</a>
+                      <div class="circle"></div>
+                    </li>
+<li class="nav-item">
+                      <a class="nav-link" href="About Us.html" data-no="6">About Us</a>
+                      <div class="circle"></div>
+                    </li>
+                  </ul>
+                </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid tm-content-container">
+        <div class="container-fluid my-5 px-1">
+          <div class="row justify-content-center">
+            <div class="col-lg-7">
+
+              <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white text-center mb-4">
+                <h1 class="fontbebas mb-1 text-dark" style="font-size: 38px;">Track Your Order</h1>
+                <p class="text-muted mb-0">Taip Customer ID anda untuk semak status order.</p>
+              </div>
+
+              <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white">
+                <div class="form-group mb-4">
+                  <label class="form-label-header fw-bold">Customer ID</label>
+                  <input type="text" id="searchCustomerId" class="form-control" placeholder="cth: cust 0001">
+                </div>
+
+                <h5 class="fw-bold text-dark mb-3">Live Order Status</h5>
+
+                <!-- This container will be dynamically filled by Firebase -->
+                <div id="orderTrackingList" class="d-flex flex-column gap-3">
+                  <div class="text-center text-muted py-3">Loading live orders...</div>
+                </div>
+                <div id="noMatchMsg" class="text-center text-muted py-3 d-none">Tiada order dijumpai untuk Customer ID tersebut.</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-nav">
+      <div class="row">
+        <div class="col-lg-2 l20">
+          <img class="logo-bottom" src="img/OFFICIAL LOGO CHROME.png"> <br>
+        </div>
+        <div class="col-lg-4 col-md-12 col-12 l20">
+          <h5><b>Dakwat Space Services (JR0183180-V)</b></h5>
+          <p style="font-size: medium;">No.38-2 , Jalan Dataran Suria 15/8, 2, Seksyen 15,<br> 42300 Puncak Alam, Selangor <br>
+          014 580 0098
+          </p>
+        </div>
+        <div class="col-lg-3 col-12 l20 m20">
+          <h5><b>NAVIGATION</b></h5>
+            <a href="index.html">Home</a><br>
+            <a href="web&app.html">Website & App</a><br>
+            <a href="3D.html">3D</a><br>
+            <a href="photography.html">Photography</a><br>
+            <a href="printing.html">Printing</a><br>
+        </div>
+        <div class="col-lg-3 col-12 l20 m20">
+          <h5><b>GET TO KNOW US</b></h5>
+            <a href="https://wa.me/60145800098">WhatsApp</a><br>
+            <a href="https://www.tiktok.com/@dakwatnco?_t=ZS-8yhL9Rgb68e&_r=1">Tik Tok</a><br>
+            <a href="https://www.instagram.com/dakwatnco?igsh=MTl2ZWFqaG5uYnRlbQ==">Instagram </a><br>
+            <a href="https://www.facebook.com/share/17CohqrQ2g/">Facebook</a>
+        </div>
+      </div>
+      <div class="row">
+        <center>
+        <div class="col-md-6 px-0" style="font-size: small;">
+          Copyright 2026 Dakwat Space Services. All rights reserved.
+        </div>
+        </center>
+      </div>
+    </div>
+    </footer>
+
+<!-- Preloader, https://ihatetomatoes.net/create-custom-preloading-screen/ -->
+<div id="loader-wrapper">
+  <div id="loader"></div>
+  <div class="loader-section section-left"></div>
+  <div class="loader-section section-right"></div>
+</div>
+
+<script src="js/jquery-3.5.1.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/slick.js"></script>
+<script src="js/templatemo-script.js"></script>
+<script src="js/glass-enhance.js"></script>
+
+<!-- Firebase (v12 modular SDK) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+  import { getDatabase, ref, onValue }
+    from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC6Laa9uAGqUPYPVaAKLeapG-8Ug-Qbh6A",
+    authDomain: "order-tracking-c30b6.firebaseapp.com",
+    databaseURL: "https://order-tracking-c30b6-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "order-tracking-c30b6",
+    storageBucket: "order-tracking-c30b6.firebasestorage.app",
+    messagingSenderId: "1080839508794",
+    appId: "1:1080839508794:web:1109c20b6bbe4d8d823603"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+
+  let allOrders = [];
+  const orderListContainer = document.getElementById('orderTrackingList');
+  const noMatchMsg = document.getElementById('noMatchMsg');
+  const searchInput = document.getElementById('searchCustomerId');
+
+  function renderOrders() {
+    const query = (searchInput.value || '').trim().toLowerCase();
+    const filtered = query
+      ? allOrders.filter(o => (o.customerID || '').toLowerCase().includes(query))
+      : allOrders;
+
+    orderListContainer.innerHTML = '';
+
+    if (allOrders.length === 0) {
+      orderListContainer.innerHTML = '<div class="text-center text-muted py-3">No active orders right now.</div>';
+      noMatchMsg.classList.add('d-none');
+      return;
+    }
+
+    if (filtered.length === 0) {
+      noMatchMsg.classList.remove('d-none');
+      return;
+    }
+    noMatchMsg.classList.add('d-none');
+
+    filtered.forEach((order) => {
+      const isReady = order.status === 'ready';
+      const orderHtml = `
+        <div class="order-row d-flex justify-content-between align-items-center pb-3 border-bottom">
+          <div class="d-flex align-items-center gap-2">
+            <span class="text-muted fw-bold">Customer ID :</span>
+            <span class="fw-semibold text-dark">${order.customerID || 'Unnamed'}</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="text-muted fw-bold">Status:</span>
+            <span class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill ${isReady ? 'bg-success-subtle text-success-emphasis border border-success-subtle' : 'bg-warning-subtle text-warning-emphasis border border-warning-subtle'}">
+              ${!isReady ? '<span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true" style="width: 0.7rem; height: 0.7rem;"></span>' : ''}
+              <span class="fw-semibold">${isReady ? 'Ready to Pickup' : 'In the Making'}</span>
+            </span>
+          </div>
+        </div>
+      `;
+      orderListContainer.insertAdjacentHTML('beforeend', orderHtml);
+    });
+  }
+
+  onValue(ref(database, 'orders'), (snapshot) => {
+    const orders = [];
+    snapshot.forEach((childSnapshot) => {
+      orders.push({
+        id: childSnapshot.key,
+        ...childSnapshot.val()
+      });
+    });
+
+    orders.sort((a, b) => {
+      if (a.status === 'ready' && b.status !== 'ready') return -1;
+      if (a.status !== 'ready' && b.status === 'ready') return 1;
+      return 0;
+    });
+
+    allOrders = orders;
+    renderOrders();
+  });
+
+  searchInput.addEventListener('input', renderOrders);
+</script>
+
+</body>
+</html>
