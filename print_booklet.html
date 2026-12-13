@@ -82,7 +82,12 @@ https://templatemo.com/tm-560-astro-motion
                 <!-- 1. LEFT COLUMN: Product Categories Menu List -->
                 <div class="col-lg-3 mb-4">
                     <div class="category-menu-card p-3 shadow-sm">
-                        <h4 class="fontbebas2 text-dark border-bottom pb-2">Product Categories</h4>
+                        <h4 class="fontbebas2 text-dark mb-0 d-flex justify-content-between align-items-center" style="cursor:pointer;" data-bs-toggle="collapse" data-bs-target="#categoryMenuList" aria-expanded="false" aria-controls="categoryMenuList">
+                            Product Categories
+                            <i class="fas fa-chevron-down small text-muted"></i>
+                        </h4>
+                        <div class="collapse" id="categoryMenuList">
+                        <hr class="mt-2 mb-2">
                         <ul class="nav flex-column category-vertical-links">
                             <li class="nav-item">
                                 <a class="nav-link text-dark d-flex justify-content-between align-items-center" href="print_sticker.html">
@@ -175,18 +180,20 @@ https://templatemo.com/tm-560-astro-motion
                                 </a>
                             </li>
                         </ul>
+                        </div>
                     </div>
                 </div>
 
                 <div class="col-lg-4 mb-4">
                     <div class="product-preview-container " style="top: 20px;">
                         <img src="img/Printing/Content/BOOKLET/Front.jpg" id="mainPreview" alt="Booklet Preview" class="img-fluid main-preview-img mb-3 w-100">
-                        <div class="d-flex thumb-gallery">
+                        <div class="d-flex flex-wrap thumb-gallery">
                             <img src="img/Printing/Content/BOOKLET/Front.jpg" class="img-thumbnail active-thumb">
                             <img src="img/Printing/Content/BOOKLET/1.jpg" class="img-thumbnail">
                             <img src="img/Printing/Content/BOOKLET/2.jpg" class="img-thumbnail">
                             <img src="img/Printing/Content/BOOKLET/3.jpg" class="img-thumbnail">
                             <img src="img/Printing/Content/BOOKLET/4.jpg" class="img-thumbnail">
+                            <img src="img/Printing/Content/BOOKLET/5.webp" class="img-thumbnail">
                         </div>
                     </div>
                 </div>
@@ -232,6 +239,10 @@ https://templatemo.com/tm-560-astro-motion
                                     <span class="fw-bold text-secondary text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;">Total:</span>
                                     <span class="text-danger fw-bolder fs-3">RM <span id="dynamic-total-price">18.00</span></span>
                                 </div>
+                            </div>
+
+                            <div class="mb-4 p-3 rounded-2" style="background: rgba(220,53,69,0.08); border-left: 3px solid #dc3545; font-size: 13px; color:#444;">
+                                <span class="fw-bold text-danger">Sila send dalam format PDF.</span>
                             </div>
 
                             <button type="submit" class="box btn hover text-dark w-100 fw-bold py-3 text-uppercase shadow-sm">
@@ -361,6 +372,31 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("change", calculateBookletPrice);
 
     calculateBookletPrice();
+
+    // On submit: build order details and open WhatsApp with them pre-filled
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const sizeSelect = form.elements["size"];
+        const orientationSelect = form.elements["orientation"];
+        const materialSelect = form.elements["material"];
+        const materialLabel = materialSelect.options[materialSelect.selectedIndex].text;
+        const pages = form.elements["quantity"].value;
+        const priceDisplay = document.getElementById("dynamic-total-price");
+        const total = priceDisplay ? priceDisplay.textContent : "0.00";
+
+        let message = "Hi Dakwat Space, I would like to order:\n";
+        message += "Product: Booklet\n";
+        message += "Size: " + sizeSelect.value + "\n";
+        message += "Orientation: " + orientationSelect.value + "\n";
+        message += "Material: " + materialLabel + "\n";
+        message += "Pages: " + pages + "\n";
+        message += "(Sila send dalam format PDF)\n";
+        message += "Total: RM " + total;
+
+        const waUrl = "https://wa.me/60145800098?text=" + encodeURIComponent(message);
+        window.open(waUrl, "_blank");
+    });
 });
 
 </script>
