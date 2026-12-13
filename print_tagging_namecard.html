@@ -82,7 +82,12 @@ https://templatemo.com/tm-560-astro-motion
                 <!-- 1. LEFT COLUMN: Product Categories Menu List -->
                 <div class="col-lg-3 mb-4">
                     <div class="category-menu-card p-3 shadow-sm">
-                        <h4 class="fontbebas2 text-dark border-bottom pb-2">Product Categories</h4>
+                        <h4 class="fontbebas2 text-dark mb-0 d-flex justify-content-between align-items-center" style="cursor:pointer;" data-bs-toggle="collapse" data-bs-target="#categoryMenuList" aria-expanded="false" aria-controls="categoryMenuList">
+                            Product Categories
+                            <i class="fas fa-chevron-down small text-muted"></i>
+                        </h4>
+                        <div class="collapse" id="categoryMenuList">
+                        <hr class="mt-2 mb-2">
                         <ul class="nav flex-column category-vertical-links">
                             <li class="nav-item">
                                 <a class="nav-link text-dark d-flex justify-content-between align-items-center" href="print_sticker.html">
@@ -175,14 +180,16 @@ https://templatemo.com/tm-560-astro-motion
                                 </a>
                             </li>
                         </ul>
+                        </div>
                     </div>
                 </div>
 
                 <div class="col-lg-4 mb-4">
                     <div class="product-preview-container" style="top: 20px;">
-                        <img src="img/Printing/Content/TAGGING LANYARD/Front.jpg" id="mainPreview" alt="Tagging Lanyard Preview" class="img-fluid main-preview-img mb-3 w-100">
-                        <div class="d-flex thumb-gallery">
-                            <img src="img/Printing/Content/TAGGING LANYARD/Front.jpg" class="img-thumbnail active-thumb">
+                        <img src="img/Printing/Content/TAGGING LANYARD/0.webp" id="mainPreview" alt="Tagging Lanyard Preview" class="img-fluid main-preview-img mb-3 w-100">
+                        <div class="d-flex flex-wrap thumb-gallery">
+                            <img src="img/Printing/Content/TAGGING LANYARD/0.webp" class="img-thumbnail active-thumb">
+                            <img src="img/Printing/Content/TAGGING LANYARD/Front.jpg" class="img-thumbnail">
                             <img src="img/Printing/Content/TAGGING LANYARD/1.jpg" class="img-thumbnail">
                             <img src="img/Printing/Content/TAGGING LANYARD/2.jpg" class="img-thumbnail">
                         </div>
@@ -199,6 +206,7 @@ https://templatemo.com/tm-560-astro-motion
                             <div class="form-group mb-4">
                                 <label class="form-label-header">Size Tagging</label>
                                 <select class="form-select custom-dropdown bg-white" name="size">
+                                    <option value="A7">A7</option>
                                     <option value="A6">A6</option>
                                 </select>
                             </div>
@@ -213,6 +221,15 @@ https://templatemo.com/tm-560-astro-motion
                                     <span class="fw-bold text-secondary text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;">Total:</span>
                                     <span class="text-danger fw-bolder fs-3">RM <span id="dynamic-total-price">0.00</span></span>
                                 </div>
+                            </div>
+
+                            <div class="mb-4 p-3 rounded-2" style="background: rgba(220,53,69,0.08); border-left: 3px solid #dc3545; font-size: 13px; color:#444;">
+                                <span class="fw-bold text-danger d-block mb-1">SAIZ CETAKAN</span>
+                                Saiz cetakan akan mengikut nisbah (ratio) design asal yang diberikan oleh customer.
+                                <span class="fw-bold text-danger d-block mt-2 mb-1">TEMPOH SIAP</span>
+                                Standard order: Dalam masa 24 jam.
+                                <span class="fw-bold text-danger d-block mt-2 mb-1">RUSH ORDER</span>
+                                Sekiranya perlukan tempoh siap lebih cepat daripada 24 jam, caj tambahan untuk urgent order akan dikenakan.
                             </div>
 
                             <button type="submit" class="box btn hover text-dark w-100 fw-bold py-3 text-uppercase shadow-sm">
@@ -284,41 +301,53 @@ document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("print-calculator-form");
     if (!form) return;
 
+    // Price per piece (RM), by size and quantity bracket
+    const taggingPricing = {
+        A7: { highRate: 1.00, lowRate: 2.00 }, // 20pcs ke atas / bawah 20pcs
+        A6: { highRate: 1.20, lowRate: 2.50 }
+    };
+
+    const priceDisplay = document.getElementById("dynamic-total-price");
+
     function calculateNamecardTaggingPrice() {
-        const sizeChoice = form.elements["size"]?.value;
+        const sizeChoice = form.elements["size"]?.value || "A7";
         const quantity = parseInt(form.elements["quantity"].value) || 0;
 
-        const warningBox = document.getElementById("size-warning-box");
-        const priceDisplay = document.getElementById("dynamic-total-price");
-
-        // Clear warning display if quantity requirement is met
-        if (warningBox) warningBox.style.display = "none";
-
-        // Safety fallback check for empty or zero inputs
-        if (!sizeChoice || quantity <= 0) {
-            if (priceDisplay && priceDisplay.closest(".fs-3")) {
-                priceDisplay.closest(".fs-3").innerHTML = `RM <span id="dynamic-total-price">0.00</span>`;
-            }
+        if (quantity <= 0) {
+            if (priceDisplay) priceDisplay.textContent = "0.00";
             return;
         }
 
-        // 2. CHOOSE BASE PRICE PER PIECE ACCORDING TO QUANTITY
-        // 20 or more = RM0.80/pc | Less than 20 = RM1.40/pc
-        let pricePerPiece = (quantity >= 20) ? 0.80 : 1.40;
-
-        // 3. COMPUTE GRAND TOTAL
+        const rates = taggingPricing[sizeChoice];
+        const pricePerPiece = (quantity >= 20) ? rates.highRate : rates.lowRate;
         const grandTotal = pricePerPiece * quantity;
 
-        // Output final layout string update safely matching banner/sticker design structure
-        if (priceDisplay && priceDisplay.closest(".fs-3")) {
-            priceDisplay.closest(".fs-3").innerHTML = `RM <span id="dynamic-total-price">${grandTotal.toFixed(2)}</span>`;
-        }
+        if (priceDisplay) priceDisplay.textContent = grandTotal.toFixed(2);
     }
 
     form.addEventListener("input", calculateNamecardTaggingPrice);
     form.addEventListener("change", calculateNamecardTaggingPrice);
 
     calculateNamecardTaggingPrice();
+
+    // On submit: build order details and open WhatsApp with them pre-filled
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const sizeSelect = form.elements["size"];
+        const sizeLabel = sizeSelect.value;
+        const quantity = form.elements["quantity"].value;
+        const total = priceDisplay ? priceDisplay.textContent : "0.00";
+
+        let message = "Hi Dakwat Space, I would like to order:\n";
+        message += "Product: Tagging Lanyard\n";
+        message += "Size: " + sizeLabel + "\n";
+        message += "Quantity: " + quantity + " pcs\n";
+        message += "Total: RM " + total;
+
+        const waUrl = "https://wa.me/60145800098?text=" + encodeURIComponent(message);
+        window.open(waUrl, "_blank");
+    });
 });
 </script>
 
