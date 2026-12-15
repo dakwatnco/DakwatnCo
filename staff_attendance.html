@@ -119,6 +119,47 @@
       vertical-align: middle;
       border: 1px solid rgba(0,0,0,0.1);
     }
+
+    /* Mobile: stack each day's shifts as a readable vertical list instead of a
+       cramped proportional bar (avoids squished/distorted text on small screens) */
+    @media (max-width: 767px) {
+      .schedule-row {
+        flex-direction: column;
+        margin-bottom: 16px;
+      }
+      .schedule-day-label {
+        flex: 0 0 auto;
+        font-size: 14px;
+        margin-bottom: 6px;
+        padding-bottom: 4px;
+        border-bottom: 2px solid #333;
+      }
+      .schedule-day-row {
+        flex-direction: column;
+        height: auto;
+        border: none;
+        border-radius: 0;
+        gap: 4px;
+      }
+      .schedule-block {
+        flex: 0 0 auto !important;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 36px;
+        border-radius: 6px;
+        border-right: none;
+        padding: 8px 12px;
+        font-size: 13px;
+        white-space: normal;
+        text-overflow: clip;
+        overflow: visible;
+      }
+      .schedule-block .block-time {
+        font-size: 12px;
+      }
+    }
   </style>
 </head>
 
