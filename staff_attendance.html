@@ -37,6 +37,85 @@
       border-radius: 8px;
       cursor: pointer;
     }
+
+    /* Staff schedule table */
+    .schedule-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .schedule-table {
+      min-width: 820px;
+    }
+    .schedule-row {
+      display: flex;
+      align-items: stretch;
+      margin-bottom: 6px;
+    }
+    .schedule-row:last-child {
+      margin-bottom: 0;
+    }
+    .schedule-day-label {
+      flex: 0 0 76px;
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: #333;
+    }
+    .schedule-day-row {
+      display: flex;
+      flex: 1 1 auto;
+      height: 56px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #ddd;
+    }
+    .schedule-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.15;
+      padding: 2px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1a1a1a;
+      border-right: 1px solid rgba(255, 255, 255, 0.55);
+    }
+    .schedule-block:last-child {
+      border-right: none;
+    }
+    .schedule-block .block-time {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .block-madihah { background: #ec4fd1; }
+    .block-irdin   { background: #f6e639; }
+    .block-ami     { background: #9bcf8e; }
+    .block-aleeya  { background: #5fe3e8; }
+
+    .schedule-legend {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+    }
+    .legend-swatch {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 576px) {
+      .schedule-block { font-size: 10px; }
+      .schedule-block .block-time { font-size: 9px; }
+    }
   </style>
 </head>
 
@@ -104,6 +183,92 @@
             <div class="container">
               <div class="row justify-content-center">
                 <div class="col-lg-7 hero-text">
+
+                  <!-- Staff schedule -->
+                  <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white mb-4">
+                    <h4 class="fontbebas2 mb-1 text-dark">Jadual Dakwat Space Crew</h4>
+                    <p class="text-muted small mb-3">Isnin - Ahad, mengikut waktu shift</p>
+
+                    <div class="schedule-scroll">
+                      <div class="schedule-table">
+
+                        <div class="schedule-row">
+                          <div class="schedule-day-label">ISNIN</div>
+                          <div class="schedule-day-row">
+                            <div class="schedule-block block-aleeya" style="flex-grow:2;"><span>Aleeya</span><span class="block-time">00:00-02:00</span></div>
+                            <div class="schedule-block block-irdin" style="flex-grow:7;"><span>Irdin</span><span class="block-time">02:00-09:00</span></div>
+                            <div class="schedule-block block-madihah" style="flex-grow:10;"><span>Madihah</span><span class="block-time">09:00-19:00</span></div>
+                            <div class="schedule-block block-aleeya" style="flex-grow:5;"><span>Aleeya</span><span class="block-time">19:00-24:00</span></div>
+                          </div>
+                        </div>
+
+                        <div class="schedule-row">
+                          <div class="schedule-day-label">SELASA</div>
+                          <div class="schedule-day-row">
+                            <div class="schedule-block block-aleeya" style="flex-grow:3;"><span>Aleeya</span><span class="block-time">00:00-03:00</span></div>
+                            <div class="schedule-block block-ami" style="flex-grow:6;"><span>Ami</span><span class="block-time">03:00-09:00</span></div>
+                            <div class="schedule-block block-madihah" style="flex-grow:5;"><span>Madihah</span><span class="block-time">09:00-14:00</span></div>
+                            <div class="schedule-block block-irdin" style="flex-grow:7;"><span>Irdin</span><span class="block-time">14:00-21:00</span></div>
+                            <div class="schedule-block block-aleeya" style="flex-grow:3;"><span>Aleeya</span><span class="block-time">21:00-24:00</span></div>
+                          </div>
+                        </div>
+
+                        <div class="schedule-row">
+                          <div class="schedule-day-label">RABU</div>
+                          <div class="schedule-day-row">
+                            <div class="schedule-block block-aleeya" style="flex-grow:3;"><span>Aleeya</span><span class="block-time">00:00-03:00</span></div>
+                            <div class="schedule-block block-ami" style="flex-grow:6;"><span>Ami</span><span class="block-time">03:00-09:00</span></div>
+                            <div class="schedule-block block-madihah" style="flex-grow:9;"><span>Madihah</span><span class="block-time">09:00-18:00</span></div>
+                            <div class="schedule-block block-irdin" style="flex-grow:6;"><span>Irdin</span><span class="block-time">18:00-24:00</span></div>
+                          </div>
+                        </div>
+
+                        <div class="schedule-row">
+                          <div class="schedule-day-label">KHAMIS</div>
+                          <div class="schedule-day-row">
+                            <div class="schedule-block block-aleeya" style="flex-grow:3;"><span>Aleeya</span><span class="block-time">00:00-03:00</span></div>
+                            <div class="schedule-block block-ami" style="flex-grow:6;"><span>Ami</span><span class="block-time">03:00-09:00</span></div>
+                            <div class="schedule-block block-madihah" style="flex-grow:9;"><span>Madihah</span><span class="block-time">09:00-18:00</span></div>
+                            <div class="schedule-block block-irdin" style="flex-grow:6;"><span>Irdin</span><span class="block-time">18:00-24:00</span></div>
+                          </div>
+                        </div>
+
+                        <div class="schedule-row">
+                          <div class="schedule-day-label">JUMAAT</div>
+                          <div class="schedule-day-row">
+                            <div class="schedule-block block-aleeya" style="flex-grow:2;"><span>Aleeya</span><span class="block-time">00:00-02:00</span></div>
+                            <div class="schedule-block block-ami" style="flex-grow:7;"><span>Ami</span><span class="block-time">02:00-09:00</span></div>
+                            <div class="schedule-block block-madihah" style="flex-grow:9;"><span>Madihah</span><span class="block-time">09:00-18:00</span></div>
+                            <div class="schedule-block block-irdin" style="flex-grow:6;"><span>Irdin</span><span class="block-time">18:00-24:00</span></div>
+                          </div>
+                        </div>
+
+                        <div class="schedule-row">
+                          <div class="schedule-day-label">SABTU</div>
+                          <div class="schedule-day-row">
+                            <div class="schedule-block block-ami" style="flex-grow:14;"><span>Ami</span><span class="block-time">00:00-14:00</span></div>
+                            <div class="schedule-block block-aleeya" style="flex-grow:10;"><span>Aleeya</span><span class="block-time">14:00-24:00</span></div>
+                          </div>
+                        </div>
+
+                        <div class="schedule-row">
+                          <div class="schedule-day-label">AHAD</div>
+                          <div class="schedule-day-row">
+                            <div class="schedule-block block-aleeya" style="flex-grow:24;"><span>Aleeya</span><span class="block-time">00:00-24:00</span></div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+
+                    <div class="schedule-legend d-flex flex-wrap gap-3 justify-content-center mt-3">
+                      <span><span class="legend-swatch block-madihah"></span>Madihah</span>
+                      <span><span class="legend-swatch block-irdin"></span>Irdin</span>
+                      <span><span class="legend-swatch block-ami"></span>Ami</span>
+                      <span><span class="legend-swatch block-aleeya"></span>Aleeya</span>
+                    </div>
+                  </div>
+
                   <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white text-center">
 
                     <h1 class="fontbebas mb-1 text-dark" style="font-size: 36px;">Staff Clock In / Clock Out</h1>
@@ -143,25 +308,60 @@
 
                   </div>
 
-                  <!-- Today's attendance list -->
+                  <!-- This month's attendance list (auto-resets every 1st of a new month) -->
                   <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white mt-4">
-                    <h4 class="fontbebas2 mb-3 text-dark">Kehadiran Hari Ini</h4>
+                    <h4 class="fontbebas2 mb-1 text-dark">Kehadiran Bulan Ini</h4>
+                    <p class="text-muted small mb-3">Senarai akan reset automatik setiap 1hb bulan baru</p>
                     <div class="table-responsive">
                       <table class="table attendance-table">
                         <thead>
                           <tr>
                             <th>Selfie</th>
                             <th>Nama</th>
+                            <th>Tarikh</th>
                             <th>Clock In</th>
                             <th>Clock Out</th>
                             <th>Jam Kerja</th>
                           </tr>
                         </thead>
                         <tbody id="attendanceTableBody">
-                          <tr><td colspan="5" class="text-center text-muted py-3">Memuatkan...</td></tr>
+                          <tr><td colspan="6" class="text-center text-muted py-3">Memuatkan...</td></tr>
                         </tbody>
                         <tfoot id="attendanceTotals"></tfoot>
                       </table>
+                    </div>
+                  </div>
+
+                  <!-- Apply Leave / Request Leave -->
+                  <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white mt-4 text-start">
+                    <h4 class="fontbebas2 mb-3 text-dark text-center">Apply Leave / Request Leave</h4>
+
+                    <form id="leaveForm">
+                      <div class="form-group mb-3">
+                        <label class="form-label-header fw-bold">Nama</label>
+                        <input type="text" name="Nama" id="leaveNameInput" class="form-control" placeholder="cth: Aiman" required>
+                      </div>
+
+                      <div class="form-group mb-3">
+                        <label class="form-label-header fw-bold">Tarikh</label>
+                        <input type="date" name="Tarikh" id="leaveDateInput" class="form-control" required>
+                      </div>
+
+                      <div class="form-group mb-4">
+                        <label class="form-label-header fw-bold">Leave</label>
+                        <select name="Jenis_Leave" id="leaveTypeInput" class="form-select" required>
+                          <option value="" selected disabled>Pilih jenis leave</option>
+                          <option value="MC">MC</option>
+                          <option value="Emergency">Emergency</option>
+                          <option value="Personal">Personal</option>
+                        </select>
+                      </div>
+
+                      <button type="submit" class="btn btn-dark btn-lg rounded-pill px-5 fw-bold w-100" id="leaveSubmitBtn">Hantar Permohonan Leave</button>
+                    </form>
+
+                    <div id="leaveSentMsg" class="d-none alert alert-success mt-3 mb-0 text-center">
+                      Permohonan leave dah dihantar! Terima kasih.
                     </div>
                   </div>
 
@@ -482,13 +682,28 @@
     showForm();
   }
 
-  // --- Today's attendance table ---
+  // Returns "YYYY-MM" for the current month (used so the list auto-resets every 1st of a new month)
+  function currentMonthStr() {
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    return `${yyyy}-${mm}`;
+  }
+
+  function formatDateLabel(dateStr) {
+    // dateStr is "YYYY-MM-DD" -> show as "DD/MM"
+    const parts = dateStr.split('-');
+    if (parts.length !== 3) return dateStr;
+    return `${parts[2]}/${parts[1]}`;
+  }
+
+  // --- This month's attendance table (auto-resets on the 1st of every new month) ---
   onValue(attendanceRef, (snapshot) => {
-    const today = todayStr();
+    const thisMonth = currentMonthStr();
     const records = [];
     snapshot.forEach((child) => {
       const val = child.val();
-      if (val && val.date === today) {
+      if (val && typeof val.date === 'string' && val.date.startsWith(thisMonth)) {
         records.push(val);
       }
     });
@@ -496,12 +711,12 @@
     attendanceTableBody.innerHTML = '';
 
     if (records.length === 0) {
-      attendanceTableBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">Tiada kehadiran lagi hari ini.</td></tr>';
+      attendanceTableBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-3">Tiada kehadiran lagi bulan ini.</td></tr>';
       attendanceTotals.innerHTML = '';
       return;
     }
 
-    // Sort by clock-in time, most recent first
+    // Sort by date + clock-in time, most recent first
     records.sort((a, b) => b.clockInTime - a.clockInTime);
 
     const totalsByName = {};
@@ -515,6 +730,7 @@
         <tr>
           <td><img src="${r.clockInSelfie || ''}" class="attendance-thumb" onclick="window.__showSelfie('${(r.clockInSelfie || '').replace(/'/g, "\\'")}')"></td>
           <td class="fw-semibold">${r.staffName}</td>
+          <td>${formatDateLabel(r.date)}</td>
           <td>${formatClock(r.clockInTime)}</td>
           <td>${r.clockOutTime ? formatClock(r.clockOutTime) : '<span class="text-warning fw-semibold">Sedang bekerja</span>'}</td>
           <td>${formatDuration(durationMs)}</td>
@@ -523,9 +739,9 @@
       attendanceTableBody.insertAdjacentHTML('beforeend', rowHtml);
     });
 
-    let totalsHtml = '<tr><td colspan="5" class="pt-3"><strong>Jumlah Jam Hari Ini:</strong></td></tr>';
+    let totalsHtml = '<tr><td colspan="6" class="pt-3"><strong>Jumlah Jam Bulan Ini:</strong></td></tr>';
     Object.keys(totalsByName).forEach((name) => {
-      totalsHtml += `<tr><td colspan="4" class="text-end">${name}</td><td class="fw-bold">${formatDuration(totalsByName[name])}</td></tr>`;
+      totalsHtml += `<tr><td colspan="5" class="text-end">${name}</td><td class="fw-bold">${formatDuration(totalsByName[name])}</td></tr>`;
     });
     attendanceTotals.innerHTML = totalsHtml;
   });
@@ -540,6 +756,43 @@
   selfieModal.addEventListener('click', () => {
     selfieModal.classList.add('d-none');
     selfieModal.style.display = 'none';
+  });
+
+  // --- Apply Leave / Request Leave: auto-email via FormSubmit (no backend needed) ---
+  const leaveForm = document.getElementById('leaveForm');
+  const leaveSentMsg = document.getElementById('leaveSentMsg');
+  const leaveSubmitBtn = document.getElementById('leaveSubmitBtn');
+
+  leaveForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    leaveSubmitBtn.disabled = true;
+    leaveSubmitBtn.textContent = 'Menghantar...';
+
+    try {
+      const formData = new FormData(leaveForm);
+      const payload = {
+        _subject: 'Permohonan Leave Baru - Dakwat Space',
+        Nama: formData.get('Nama'),
+        Tarikh: formData.get('Tarikh'),
+        Jenis_Leave: formData.get('Jenis_Leave')
+      };
+
+      const res = await fetch('https://formsubmit.co/ajax/dakwatnco@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) throw new Error('FormSubmit request failed');
+
+      leaveForm.classList.add('d-none');
+      leaveSentMsg.classList.remove('d-none');
+    } catch (err) {
+      console.error('Leave request failed:', err);
+      alert('Maaf, permohonan gagal dihantar. Sila cuba lagi atau hubungi admin terus melalui WhatsApp.');
+      leaveSubmitBtn.disabled = false;
+      leaveSubmitBtn.textContent = 'Hantar Permohonan Leave';
+    }
   });
 </script>
 
