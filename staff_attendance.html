@@ -40,32 +40,34 @@
 
     /* Staff schedule table */
     .schedule-scroll {
-      overflow-x: auto;
-      padding-bottom: 4px;
+      width: 100%;
     }
     .schedule-table {
-      min-width: 820px;
+      width: 100%;
     }
     .schedule-row {
       display: flex;
       align-items: stretch;
       margin-bottom: 6px;
+      width: 100%;
     }
     .schedule-row:last-child {
       margin-bottom: 0;
     }
     .schedule-day-label {
-      flex: 0 0 76px;
+      flex: 0 0 44px;
       display: flex;
       align-items: center;
       font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.5px;
+      font-size: clamp(8px, 2.6vw, 13px);
+      letter-spacing: 0.2px;
       color: #333;
+      overflow: hidden;
     }
     .schedule-day-row {
       display: flex;
-      flex: 1 1 auto;
+      flex: 1 1 0;
+      min-width: 0;
       height: 56px;
       border-radius: 8px;
       overflow: hidden;
@@ -77,18 +79,24 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      line-height: 1.15;
-      padding: 2px 4px;
-      font-size: 11px;
+      line-height: 1.1;
+      padding: 1px 2px;
+      font-size: clamp(7px, 2.1vw, 11px);
       font-weight: 700;
       color: #1a1a1a;
       border-right: 1px solid rgba(255, 255, 255, 0.55);
+      flex-shrink: 1;
+      flex-basis: 0;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
     .schedule-block:last-child {
       border-right: none;
     }
     .schedule-block .block-time {
-      font-size: 10px;
+      font-size: clamp(6px, 1.8vw, 10px);
       font-weight: 600;
       opacity: 0.85;
     }
@@ -110,11 +118,6 @@
       margin-right: 6px;
       vertical-align: middle;
       border: 1px solid rgba(0,0,0,0.1);
-    }
-
-    @media (max-width: 576px) {
-      .schedule-block { font-size: 10px; }
-      .schedule-block .block-time { font-size: 9px; }
     }
   </style>
 </head>
@@ -254,7 +257,8 @@
                         <div class="schedule-row">
                           <div class="schedule-day-label">AHAD</div>
                           <div class="schedule-day-row">
-                            <div class="schedule-block block-aleeya" style="flex-grow:24;"><span>Aleeya</span><span class="block-time">00:00-24:00</span></div>
+                            <div class="schedule-block block-ami" style="flex-grow:17;"><span>Ami</span><span class="block-time">00:00-17:00</span></div>
+                            <div class="schedule-block block-aleeya" style="flex-grow:7;"><span>Aleeya</span><span class="block-time">17:00-24:00</span></div>
                           </div>
                         </div>
 
