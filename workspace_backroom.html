@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dakwat | Workspace Backroom (Staff)</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="img/Logo Dakwat Small.webp" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/templatemo-style.css">
+    <link rel="stylesheet" href="css/glass-theme.css">
+
+  <style>
+    body { background: #0b1220; min-height: 100vh; }
+    .backroom-wrap { max-width: 1100px; margin: 0 auto; padding: 30px 16px 60px; }
+
+    /* ---- PIN gate ---- */
+    #pinGate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #pinGate .pin-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 28px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    #pinInput {
+      letter-spacing: 10px;
+      font-size: 24px;
+      text-align: center;
+      font-weight: 700;
+    }
+    #pinError { font-size: 13px; color: #d9363e; min-height: 18px; }
+
+    /* ---- Header ---- */
+    .backroom-header { color: #fff; margin-bottom: 20px; }
+    .backroom-header a.back-link { color: #bcd0ff; font-size: 14px; text-decoration: none; }
+    .backroom-header a.back-link:hover { text-decoration: underline; }
+
+    /* ---- Summary chips ---- */
+    .summary-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .summary-chip {
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 18px;
+      flex: 1 1 140px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+    .summary-chip .chip-label { font-size: 12px; color: #777; font-weight: 600; text-transform: uppercase; }
+    .summary-chip .chip-value { font-size: 22px; font-weight: 800; color: #111; }
+    .summary-chip.chip-unpaid .chip-value { color: #d9363e; }
+    .summary-chip.chip-active .chip-value { color: #1f9254; }
+
+    /* ---- Filter tabs ---- */
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .filter-tab {
+      border: none;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-tab.active { background: #fff; color: #111; }
+
+    .search-row { margin-bottom: 18px; }
+
+    /* ---- Session cards ---- */
+    .session-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .session-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .session-name { font-weight: 800; font-size: 17px; color: #111; }
+    .usage-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .usage-badge.badge-pc { background: #fde68a; color: #7a5a00; }
+    .usage-badge.badge-workspace { background: #bfe6ff; color: #004b73; }
+    .session-meta { font-size: 13px; color: #555; margin-top: 6px; line-height: 1.6; }
+    .session-meta b { color: #222; }
+    .status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .status-pill.active { background: #d1fadf; color: #0a7d3c; }
+    .status-pill.done-unpaid { background: #ffe1e1; color: #c21818; }
+    .status-pill.done-paid { background: #dceeff; color: #0a5fa8; }
+
+    .session-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; flex-wrap: wrap; gap: 10px; }
+    .amount-text { font-weight: 800; font-size: 16px; color: #111; }
+    .btn-pay-toggle {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 20px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .btn-pay-toggle.mark-paid { background: #111; color: #fff; }
+    .btn-pay-toggle.mark-unpaid { background: #eee; color: #333; }
+
+    #emptyState { color: #cbd5e1; text-align: center; padding: 40px 10px; }
+    #loadingState { color: #cbd5e1; text-align: center; padding: 40px 10px; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== PIN GATE ===== -->
+  <div id="pinGate">
+    <div class="pin-card">
+      <img src="img/Logo Dakwat Small.webp" style="width:48px; margin-bottom:14px;">
+      <h4 class="fw-bold mb-1">Staff Access</h4>
+      <p class="text-muted mb-3" style="font-size:14px;">Masukkan PIN staff untuk akses backroom.</p>
+      <input type="password" inputmode="numeric" maxlength="6" id="pinInput" class="form-control mb-2" placeholder="••••">
+      <p id="pinError">&nbsp;</p>
+      <button class="btn btn-dark rounded-pill w-100 fw-bold" id="pinSubmitBtn">Masuk</button>
+    </div>
+  </div>
+
+  <!-- ===== BACKROOM CONTENT (hidden until PIN correct) ===== -->
+  <div class="backroom-wrap d-none" id="backroomContent">
+
+    <div class="backroom-header">
+      <a href="workspace.html" class="back-link">&larr; Kembali ke Workspace Check-In</a>
+      <h2 class="fw-bold mt-2 mb-0">Backroom — Workspace History</h2>
+      <p class="mb-0" style="color:#9fb3d9; font-size:14px;">Staff sahaja. Senarai semua sesi check-in/check-out &amp; status bayaran.</p>
+    </div>
+
+    <div class="summary-chips">
+      <div class="summary-chip chip-active">
+        <div class="chip-label">Sedang Aktif</div>
+        <div class="chip-value" id="chipActive">0</div>
+      </div>
+      <div class="summary-chip chip-unpaid">
+        <div class="chip-label">Belum Bayar</div>
+        <div class="chip-value" id="chipUnpaid">0</div>
+      </div>
+      <div class="summary-chip">
+        <div class="chip-label">Jumlah Belum Bayar</div>
+        <div class="chip-value" id="chipUnpaidAmount">RM0.00</div>
+      </div>
+      <div class="summary-chip">
+        <div class="chip-label">Jumlah Sesi</div>
+        <div class="chip-value" id="chipTotal">0</div>
+      </div>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">Semua</button>
+      <button class="filter-tab" data-filter="active">Sedang Aktif</button>
+      <button class="filter-tab" data-filter="unpaid">Belum Bayar</button>
+      <button class="filter-tab" data-filter="paid">Dah Bayar</button>
+      <button class="filter-tab" data-filter="today">Hari Ini</button>
+      <button class="filter-tab" data-filter="month">Bulan Ini</button>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="searchInput" class="form-control" placeholder="Cari nama / no. telefon...">
+    </div>
+
+    <div id="loadingState">Memuatkan data...</div>
+    <div id="emptyState" class="d-none">Tiada rekod dijumpai.</div>
+    <div id="sessionList"></div>
+
+  </div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+  import { getDatabase, ref, onValue, update }
+    from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC6Laa9uAGqUPYPVaAKLeapG-8Ug-Qbh6A",
+    authDomain: "order-tracking-c30b6.firebaseapp.com",
+    databaseURL: "https://order-tracking-c30b6-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "order-tracking-c30b6",
+    storageBucket: "order-tracking-c30b6.firebasestorage.app",
+    messagingSenderId: "1080839508794",
+    appId: "1:1080839508794:web:1109c20b6bbe4d8d823603"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+
+  // ---------------- PIN GATE ----------------
+  const STAFF_PIN = "4817"; // Tukar nombor ni jika perlu
+  const SESSION_KEY = "dakwat_backroom_unlocked";
+
+  const pinGate = document.getElementById('pinGate');
+  const backroomContent = document.getElementById('backroomContent');
+  const pinInput = document.getElementById('pinInput');
+  const pinSubmitBtn = document.getElementById('pinSubmitBtn');
+  const pinError = document.getElementById('pinError');
+
+  function unlock() {
+    sessionStorage.setItem(SESSION_KEY, '1');
+    pinGate.classList.add('d-none');
+    backroomContent.classList.remove('d-none');
+    initData();
+  }
+
+  function tryPin() {
+    if (pinInput.value.trim() === STAFF_PIN) {
+      unlock();
+    } else {
+      pinError.textContent = 'PIN salah, cuba lagi.';
+      pinInput.value = '';
+      pinInput.focus();
+    }
+  }
+
+  pinSubmitBtn.addEventListener('click', tryPin);
+  pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryPin(); });
+
+  if (sessionStorage.getItem(SESSION_KEY) === '1') {
+    unlock();
+  } else {
+    pinInput.focus();
+  }
+
+  // ---------------- DATA ----------------
+  const PC_RATE = 2.50;
+  function calcPcCost(elapsedMs) {
+    const minutes = Math.max(0, elapsedMs / 60000);
+    const blocks = Math.ceil(minutes / 30) || (minutes > 0 ? 1 : 0);
+    return (blocks * PC_RATE);
+  }
+  function formatRM(amount) { return 'RM' + amount.toFixed(2); }
+  function formatDuration(ms) {
+    const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    return `${h}j ${m}m`;
+  }
+  function formatDateTime(ts) {
+    if (!ts) return '-';
+    return new Date(ts).toLocaleString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+  function isToday(ts) {
+    const d = new Date(ts), now = new Date();
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+  }
+  function isThisMonth(ts) {
+    const d = new Date(ts), now = new Date();
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  }
+
+  let allSessions = [];
+  let currentFilter = 'all';
+  let searchTerm = '';
+
+  const sessionList = document.getElementById('sessionList');
+  const emptyState = document.getElementById('emptyState');
+  const loadingState = document.getElementById('loadingState');
+  const chipActive = document.getElementById('chipActive');
+  const chipUnpaid = document.getElementById('chipUnpaid');
+  const chipUnpaidAmount = document.getElementById('chipUnpaidAmount');
+  const chipTotal = document.getElementById('chipTotal');
+
+  function amountFor(s) {
+    if (s.usageType !== 'pc') return null;
+    const end = s.checkOutTime || Date.now();
+    return calcPcCost(end - s.checkInTime);
+  }
+
+  function render() {
+    let items = allSessions.slice();
+
+    if (currentFilter === 'active') items = items.filter(s => s.status !== 'done');
+    else if (currentFilter === 'unpaid') items = items.filter(s => s.status === 'done' && s.paid !== true);
+    else if (currentFilter === 'paid') items = items.filter(s => s.status === 'done' && s.paid === true);
+    else if (currentFilter === 'today') items = items.filter(s => isToday(s.checkInTime));
+    else if (currentFilter === 'month') items = items.filter(s => isThisMonth(s.checkInTime));
+
+    if (searchTerm) {
+      const t = searchTerm.toLowerCase();
+      items = items.filter(s => (s.customerID || '').toLowerCase().includes(t));
+    }
+
+    items.sort((a, b) => b.checkInTime - a.checkInTime);
+
+    sessionList.innerHTML = '';
+    emptyState.classList.toggle('d-none', items.length > 0);
+
+    items.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'session-card';
+
+      const amount = amountFor(s);
+      const badgeClass = s.usageType === 'pc' ? 'badge-pc' : 'badge-workspace';
+      const badgeText = s.usageType === 'pc' ? 'PC' : 'Workspace';
+
+      let statusHtml;
+      if (s.status !== 'done') {
+        statusHtml = '<span class="status-pill active">Sedang Aktif</span>';
+      } else if (s.paid === true) {
+        statusHtml = '<span class="status-pill done-paid">Dah Bayar</span>';
+      } else {
+        statusHtml = '<span class="status-pill done-unpaid">Belum Bayar</span>';
+      }
+
+      const amountHtml = amount !== null
+        ? `<span class="amount-text">${formatRM(amount)}</span>`
+        : `<span class="amount-text text-muted">-</span>`;
+
+      let payBtnHtml = '';
+      if (s.status === 'done') {
+        payBtnHtml = s.paid === true
+          ? `<button class="btn-pay-toggle mark-unpaid" data-id="${s.id}" data-action="unpaid">Tandai Belum Bayar</button>`
+          : `<button class="btn-pay-toggle mark-paid" data-id="${s.id}" data-action="paid">Tandai Dah Bayar</button>`;
+      }
+
+      card.innerHTML = `
+        <div class="session-top">
+          <div>
+            <span class="session-name">${s.customerID || '-'}</span>
+            <span class="usage-badge ${badgeClass}">${badgeText}</span>
+          </div>
+          ${statusHtml}
+        </div>
+        <div class="session-meta">
+          <div>Check-in: <b>${formatDateTime(s.checkInTime)}</b></div>
+          <div>Check-out: <b>${s.checkOutTime ? formatDateTime(s.checkOutTime) : '-'}</b></div>
+          <div>Jumlah masa: <b>${formatDuration((s.checkOutTime || Date.now()) - s.checkInTime)}</b></div>
+        </div>
+        <div class="session-bottom">
+          ${amountHtml}
+          ${payBtnHtml}
+        </div>
+      `;
+      sessionList.appendChild(card);
+    });
+
+    // Summary chips (based on full dataset, not filtered)
+    const activeCount = allSessions.filter(s => s.status !== 'done').length;
+    const doneSessions = allSessions.filter(s => s.status === 'done');
+    const unpaidSessions = doneSessions.filter(s => s.paid !== true);
+    const unpaidTotal = unpaidSessions.reduce((sum, s) => {
+      const a = amountFor(s);
+      return sum + (a || 0);
+    }, 0);
+
+    chipActive.textContent = activeCount;
+    chipUnpaid.textContent = unpaidSessions.length;
+    chipUnpaidAmount.textContent = formatRM(unpaidTotal);
+    chipTotal.textContent = allSessions.length;
+  }
+
+  sessionList.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn-pay-toggle');
+    if (!btn) return;
+    const id = btn.getAttribute('data-id');
+    const action = btn.getAttribute('data-action');
+    const sessionRef = ref(database, 'workspace_sessions/' + id);
+    btn.disabled = true;
+    update(sessionRef, {
+      paid: action === 'paid',
+      paidAt: action === 'paid' ? Date.now() : null
+    }).catch((err) => {
+      console.error('Update paid status failed:', err);
+      alert('Gagal kemaskini status bayaran, cuba lagi.');
+      btn.disabled = false;
+    });
+  });
+
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentFilter = tab.getAttribute('data-filter');
+      render();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    searchTerm = e.target.value.trim();
+    render();
+  });
+
+  function initData() {
+    const sessionsRef = ref(database, 'workspace_sessions');
+    onValue(sessionsRef, (snapshot) => {
+      const data = snapshot.val() || {};
+      allSessions = Object.keys(data).map(key => ({ id: key, ...data[key] }));
+      loadingState.classList.add('d-none');
+      render();
+    }, (err) => {
+      console.error('Failed to load sessions:', err);
+      loadingState.textContent = 'Gagal memuatkan data.';
+    });
+  }
+</script>
+
+</body>
+</html>
