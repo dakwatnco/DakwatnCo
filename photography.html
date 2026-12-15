@@ -52,21 +52,31 @@ https://templatemo.com/tm-560-astro-motion
     }
   }
 
-  /* Convocation auto-moving slider */
+  /* Convocation auto-moving slider: shows side photos peeking in, like the
+     wedding slider, with the active one centered and in focus */
   .convo-slider {
     width: 100%;
-    max-width: 420px;
-    margin: 0 auto 10px;
+    max-width: 1200px;
+    margin: 30px auto 10px;
   }
   .convo-slide {
-    padding: 0 8px;
+    padding: 0 6px;
   }
   .convo-slide img {
     width: 100%;
-    height: auto;
+    aspect-ratio: 1414 / 2000;
+    object-fit: cover;
+    object-position: center;
     display: block;
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    border-radius: 20px;
+    opacity: 0.5;
+    transform: scale(0.85);
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .convo-slider .slick-center img {
+    opacity: 1;
+    transform: scale(1);
   }
   .convo-slider .slick-prev,
   .convo-slider .slick-next {
@@ -74,17 +84,27 @@ https://templatemo.com/tm-560-astro-motion
   }
   .convo-slider .slick-prev:before,
   .convo-slider .slick-next:before {
-    font-size: 30px;
+    font-size: 35px;
     color: white;
   }
-  .convo-slider .slick-prev { left: -8px; }
-  .convo-slider .slick-next { right: -8px; }
 
-  /* Center everything on mobile (nav/content blocks that aren't already centered) */
-  @media (max-width: 768px) {
+  /* Wedding slider: let every photo keep the same portrait card shape as the
+     convocation gallery instead of being cropped by a fixed 500px height */
+  .slider-item img {
+    aspect-ratio: 1414 / 2000 !important;
+    height: auto !important;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Center everything on mobile / narrow tablet widths (matches where the
+     two-column rows below actually stack to one column) */
+  @media (max-width: 991px) {
     .hero-text,
     .video-photograph,
-    .video-photograph-1 {
+    .video-photograph-1,
+    .image-title,
+    .image-title-2 {
       text-align: center !important;
       float: none !important;
       padding: 0 !important;
@@ -92,6 +112,15 @@ https://templatemo.com/tm-560-astro-motion
     .row.align-items-center {
       justify-content: center;
       text-align: center;
+    }
+  }
+
+  /* 10 Camp YouTube video: keep it smaller than full width with a visible
+     side gap, matching the same 80px left/right gap used by the 3 photos below it */
+  @media (max-width: 992px) {
+    .video-container {
+      margin: 0 80px 20px !important;
+      max-width: none !important;
     }
   }
 </style>
@@ -471,13 +500,14 @@ $(document).ready(function(){
   // swipeable, and pauses while the customer is pressing/holding it.
   var $convoSlider = $('.convo-slider');
   $convoSlider.slick({
-    slidesToShow: 1,
+    centerMode: true,
+    centerPadding: '60px',
+    slidesToShow: 3,
     slidesToScroll: 1,
-    centerMode: false,
     infinite: true,
     autoplay: true,
     autoplaySpeed: 2200,
-    speed: 900,
+    speed: 600,
     cssEase: 'ease-in-out',
     swipe: true,
     draggable: true,
@@ -489,7 +519,16 @@ $(document).ready(function(){
     prevArrow:
       '<button class="custom-arrow prev-arrow">&#10094;</button>',
     nextArrow:
-      '<button class="custom-arrow next-arrow">&#10095;</button>'
+      '<button class="custom-arrow next-arrow">&#10095;</button>',
+    responsive: [
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 1,
+          centerPadding: '40px'
+        }
+      }
+    ]
   });
 
   // Hold-to-pause on touch devices: pause while pressed, resume shortly after release.
