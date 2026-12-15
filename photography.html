@@ -51,6 +51,49 @@ https://templatemo.com/tm-560-astro-motion
       line-height: 1.65;
     }
   }
+
+  /* Convocation auto-moving slider */
+  .convo-slider {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 10px;
+  }
+  .convo-slide {
+    padding: 0 8px;
+  }
+  .convo-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .convo-slider .slick-prev,
+  .convo-slider .slick-next {
+    z-index: 10;
+  }
+  .convo-slider .slick-prev:before,
+  .convo-slider .slick-next:before {
+    font-size: 30px;
+    color: white;
+  }
+  .convo-slider .slick-prev { left: -8px; }
+  .convo-slider .slick-next { right: -8px; }
+
+  /* Center everything on mobile (nav/content blocks that aren't already centered) */
+  @media (max-width: 768px) {
+    .hero-text,
+    .video-photograph,
+    .video-photograph-1 {
+      text-align: center !important;
+      float: none !important;
+      padding: 0 !important;
+    }
+    .row.align-items-center {
+      justify-content: center;
+      text-align: center;
+    }
+  }
 </style>
 </head>
 
@@ -130,8 +173,38 @@ https://templatemo.com/tm-560-astro-motion
             <div class="title"><h1 class="fontbebas">CONVOCATION</h1></div>
 
               <div class="col-12 d-flex justify-content-center">
-                <div style="width: 100%; max-width: 800px;">
-                  <iframe allowfullscreen allow="autoplay; fullscreen; clipboard-write" scrolling="no" style="width: 100%; height: 400px; border: 1px solid lightgray;" src="https://heyzine.com/flip-book/3e7a41d9ff.html"></iframe>
+                <div class="convo-slider">
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/1.webp" alt="Convocation photo 1"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/2.webp" alt="Convocation photo 2"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/3.webp" alt="Convocation photo 3"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/4.webp" alt="Convocation photo 4"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/5.webp" alt="Convocation photo 5"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/6.webp" alt="Convocation photo 6"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/7.webp" alt="Convocation photo 7"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/8.webp" alt="Convocation photo 8"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/9.webp" alt="Convocation photo 9"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/10.webp" alt="Convocation photo 10"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/11.webp" alt="Convocation photo 11"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/12.webp" alt="Convocation photo 12"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/13.webp" alt="Convocation photo 13"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/14.webp" alt="Convocation photo 14"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/15.webp" alt="Convocation photo 15"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/16.webp" alt="Convocation photo 16"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/17.webp" alt="Convocation photo 17"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/18.webp" alt="Convocation photo 18"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/19.webp" alt="Convocation photo 19"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/20.webp" alt="Convocation photo 20"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/21.webp" alt="Convocation photo 21"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/22.webp" alt="Convocation photo 22"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/23.webp" alt="Convocation photo 23"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/24.webp" alt="Convocation photo 24"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/25.webp" alt="Convocation photo 25"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/26.webp" alt="Convocation photo 26"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/27.webp" alt="Convocation photo 27"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/28.webp" alt="Convocation photo 28"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/29.webp" alt="Convocation photo 29"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/30.webp" alt="Convocation photo 30"></div>
+                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/31.webp" alt="Convocation photo 31"></div>
                 </div>
               </div>
 
@@ -392,6 +465,41 @@ $(document).ready(function(){
         }
       }
     ]
+  });
+
+  // Convocation gallery: auto-advances one photo at a time, loops forever,
+  // swipeable, and pauses while the customer is pressing/holding it.
+  var $convoSlider = $('.convo-slider');
+  $convoSlider.slick({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    centerMode: false,
+    infinite: true,
+    autoplay: true,
+    autoplaySpeed: 2200,
+    speed: 900,
+    cssEase: 'ease-in-out',
+    swipe: true,
+    draggable: true,
+    pauseOnHover: true,
+    pauseOnFocus: true,
+    arrows: true,
+    dots: false,
+    lazyLoad: 'ondemand',
+    prevArrow:
+      '<button class="custom-arrow prev-arrow">&#10094;</button>',
+    nextArrow:
+      '<button class="custom-arrow next-arrow">&#10095;</button>'
+  });
+
+  // Hold-to-pause on touch devices: pause while pressed, resume shortly after release.
+  $convoSlider.on('touchstart mousedown', function () {
+    $convoSlider.slick('slickPause');
+  });
+  $convoSlider.on('touchend mouseup', function () {
+    setTimeout(function () {
+      $convoSlider.slick('slickPlay');
+    }, 1200);
   });
 
 });
