@@ -348,25 +348,54 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     // Pricing matrix per batch (RM), straight from the Dakwat rate cards.
+    // Minimum-tier price is universal across all sizes (only the minimum qty label differs per size).
+    const MIN_TIER_RUSH  = { simili: 10.00, coated: 17.50, whitepp: 20.00, transparent: 25.00, holographic: 30.00, pvc: 35.00 };
+    const MIN_TIER_SAVER = { simili: 7.00,  coated: 8.00,  whitepp: 9.00,  transparent: 10.00, holographic: 12.00, pvc: 15.00 };
+
     const stickerPricing = {
         rush: {
             label: "Rush Order",
             tnc: "Order before 8pm, SIAP SAME DAY!",
             sizes: {
-                "3cm / 4cm": {
-                    50:  { simili: 10.00, coated: 17.50, whitepp: 20.00, transparent: 25.00, holographic: 30.00, pvc: 35.00 },
+                "3cm": {
+                    70:  MIN_TIER_RUSH,
                     100: { simili: 16.00, coated: 28.00, whitepp: 30.00, transparent: 35.00, holographic: 40.00, pvc: 45.00 },
                     500: { simili: 50.00, coated: 65.00, whitepp: 85.00, transparent: 90.00, holographic: 100.00, pvc: 110.00 }
                 },
-                "5cm / 6cm": {
-                    20:  { simili: 10.00, coated: 17.50, whitepp: 20.00, transparent: 25.00, holographic: 30.00, pvc: 35.00 },
+                "4cm": {
+                    40:  MIN_TIER_RUSH,
+                    100: { simili: 16.00, coated: 28.00, whitepp: 30.00, transparent: 35.00, holographic: 40.00, pvc: 45.00 },
+                    500: { simili: 50.00, coated: 65.00, whitepp: 85.00, transparent: 90.00, holographic: 100.00, pvc: 110.00 }
+                },
+                "5cm": {
+                    25:  MIN_TIER_RUSH,
                     100: { simili: 30.00, coated: 45.00, whitepp: 48.60, transparent: 55.00, holographic: 60.00, pvc: 65.00 },
                     500: { simili: 140.00, coated: 180.00, whitepp: 200.00, transparent: 205.00, holographic: 210.00, pvc: 215.00 }
                 },
-                "7cm / 8cm": {
-                    10:  { simili: 10.00, coated: 17.50, whitepp: 20.00, transparent: 25.00, holographic: 30.00, pvc: 35.00 },
+                "6cm": {
+                    20:  MIN_TIER_RUSH,
+                    100: { simili: 30.00, coated: 45.00, whitepp: 48.60, transparent: 55.00, holographic: 60.00, pvc: 65.00 },
+                    500: { simili: 140.00, coated: 180.00, whitepp: 200.00, transparent: 205.00, holographic: 210.00, pvc: 215.00 }
+                },
+                "7cm": {
+                    15:  MIN_TIER_RUSH,
                     100: { simili: 50.00, coated: 55.00, whitepp: 60.00, transparent: 65.00, holographic: 70.00, pvc: 75.00 },
                     500: { simili: 200.00, coated: 250.00, whitepp: 270.00, transparent: 280.00, holographic: 290.00, pvc: 300.00 }
+                },
+                "8cm": {
+                    10:  MIN_TIER_RUSH,
+                    100: { simili: 50.00, coated: 55.00, whitepp: 60.00, transparent: 65.00, holographic: 70.00, pvc: 75.00 },
+                    500: { simili: 200.00, coated: 250.00, whitepp: 270.00, transparent: 280.00, holographic: 290.00, pvc: 300.00 }
+                },
+                "9cm": {
+                    8:   MIN_TIER_RUSH,
+                    100: { simili: 60.00, coated: 65.00, whitepp: 70.00, transparent: 75.00, holographic: 80.00, pvc: 85.00 },
+                    500: { simili: 225.00, coated: 260.00, whitepp: 290.00, transparent: 300.00, holographic: 310.00, pvc: 320.00 }
+                },
+                "10cm": {
+                    5:   MIN_TIER_RUSH,
+                    100: { simili: 60.00, coated: 65.00, whitepp: 70.00, transparent: 75.00, holographic: 80.00, pvc: 85.00 },
+                    500: { simili: 225.00, coated: 260.00, whitepp: 290.00, transparent: 300.00, holographic: 310.00, pvc: 320.00 }
                 }
             }
         },
@@ -374,20 +403,45 @@ document.addEventListener("DOMContentLoaded", function () {
             label: "Saver Order",
             tnc: "Order will be ready within 72 hours",
             sizes: {
-                "3cm / 4cm": {
-                    50:  { simili: 7.00, coated: 8.00, whitepp: 9.00, transparent: 10.00, holographic: 12.00, pvc: 15.00 },
+                "3cm": {
+                    70:  MIN_TIER_SAVER,
                     100: { simili: 10.00, coated: 14.00, whitepp: 18.00, transparent: 20.00, holographic: 25.00, pvc: 25.00 },
                     500: { simili: 25.00, coated: 27.00, whitepp: 50.00, transparent: 55.00, holographic: 70.00, pvc: 75.00 }
                 },
-                "5cm / 6cm": {
-                    30:  { simili: 7.00, coated: 8.00, whitepp: 9.00, transparent: 10.00, holographic: 12.00, pvc: 15.00 },
+                "4cm": {
+                    40:  MIN_TIER_SAVER,
+                    100: { simili: 10.00, coated: 14.00, whitepp: 18.00, transparent: 20.00, holographic: 25.00, pvc: 25.00 },
+                    500: { simili: 25.00, coated: 27.00, whitepp: 50.00, transparent: 55.00, holographic: 70.00, pvc: 75.00 }
+                },
+                "5cm": {
+                    25:  MIN_TIER_SAVER,
                     100: { simili: 18.00, coated: 23.00, whitepp: 25.00, transparent: 30.00, holographic: 50.00, pvc: 55.00 },
                     500: { simili: 40.00, coated: 45.00, whitepp: 50.00, transparent: 55.00, holographic: 60.00, pvc: 65.00 }
                 },
-                "7cm / 8cm": {
-                    20:  { simili: 7.00, coated: 8.00, whitepp: 9.00, transparent: 10.00, holographic: 12.00, pvc: 15.00 },
+                "6cm": {
+                    20:  MIN_TIER_SAVER,
+                    100: { simili: 18.00, coated: 23.00, whitepp: 25.00, transparent: 30.00, holographic: 50.00, pvc: 55.00 },
+                    500: { simili: 40.00, coated: 45.00, whitepp: 50.00, transparent: 55.00, holographic: 60.00, pvc: 65.00 }
+                },
+                "7cm": {
+                    15:  MIN_TIER_SAVER,
                     100: { simili: 20.00, coated: 25.00, whitepp: 30.00, transparent: 35.00, holographic: 40.00, pvc: 45.00 },
                     500: { simili: 50.00, coated: 55.00, whitepp: 60.00, transparent: 65.00, holographic: 70.00, pvc: 75.00 }
+                },
+                "8cm": {
+                    10:  MIN_TIER_SAVER,
+                    100: { simili: 20.00, coated: 25.00, whitepp: 30.00, transparent: 35.00, holographic: 40.00, pvc: 45.00 },
+                    500: { simili: 50.00, coated: 55.00, whitepp: 60.00, transparent: 65.00, holographic: 70.00, pvc: 75.00 }
+                },
+                "9cm": {
+                    8:   MIN_TIER_SAVER,
+                    100: { simili: 30.00, coated: 35.00, whitepp: 40.00, transparent: 45.00, holographic: 50.00, pvc: 55.00 },
+                    500: { simili: 75.00, coated: 80.00, whitepp: 125.00, transparent: 130.00, holographic: 135.00, pvc: 140.00 }
+                },
+                "10cm": {
+                    5:   MIN_TIER_SAVER,
+                    100: { simili: 30.00, coated: 35.00, whitepp: 40.00, transparent: 45.00, holographic: 50.00, pvc: 55.00 },
+                    500: { simili: 75.00, coated: 80.00, whitepp: 125.00, transparent: 130.00, holographic: 135.00, pvc: 140.00 }
                 }
             }
         }
