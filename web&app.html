@@ -23,7 +23,7 @@
       .wa-page a { text-decoration:none; transition:all .2s ease; }
       .wa-wrap { max-width:1160px; margin:0 auto; padding-left:24px; padding-right:24px; }
       .wa-display { font-family:'WaBebas','Bebas Neue',sans-serif; font-weight:400; letter-spacing:1px; margin:0; }
-      .wa-eyebrow { font-size:13px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#F5B82E; }
+      .wa-eyebrow { font-size:13px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9FD8F5; }
       .wa-muted-sm { font-size:14px; color:#A9B1C6; }
       .wa-mt4 { margin-top:4px !important; }
 
@@ -39,12 +39,12 @@
       /* Buttons */
       .wa-btn-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
       .wa-btn { display:inline-flex; align-items:center; justify-content:center; font-weight:700; padding:14px 26px; border-radius:999px; min-height:48px; font-size:16px; }
-      .wa-btn-gold { background:#F5B82E; color:#0B1020 !important; }
-      .wa-btn-gold:hover { background:#FFD36B; }
-      .wa-btn-ghost { border:1.5px solid #3A4460; color:#F4F1EA !important; font-weight:600; }
-      .wa-btn-ghost:hover { border-color:#F5B82E; }
-      .wa-btn-outline { border:1.5px solid #F5B82E; color:#F5B82E !important; padding:14px; }
-      .wa-btn-outline:hover { background:#F5B82E; color:#0B1020 !important; }
+      .wa-btn-gold { background:linear-gradient(180deg,#ffffff,#c3e8fc); box-shadow:0 10px 25px rgba(105,102,183,.288), inset 0 2px 5px rgba(255,255,255,.8), inset 0 -3px 8px rgba(66,66,102,.6); color:#0B1020 !important; }
+      .wa-btn-gold:hover { background:linear-gradient(180deg,#e6e6e6,#9fd8f5); }
+      .wa-btn-ghost { border:1.5px solid rgba(195,232,252,.7); background:rgba(11,16,32,.35); color:#F4F1EA !important; font-weight:600; }
+      .wa-btn-ghost:hover { border-color:#9FD8F5; }
+      .wa-btn-outline { border:1.5px solid #9FD8F5; color:#C3E8FC !important; padding:14px; }
+      .wa-btn-outline:hover { background:linear-gradient(180deg,#ffffff,#c3e8fc); box-shadow:0 10px 25px rgba(105,102,183,.288), inset 0 2px 5px rgba(255,255,255,.8), inset 0 -3px 8px rgba(66,66,102,.6); border-color:transparent; color:#0B1020 !important; }
       .wa-btn-block { padding:14px; }
       .wa-btn-dark { background:#0B1020; color:#F4F1EA !important; padding:16px 30px; min-height:52px; }
       .wa-btn-dark:hover { background:#1A2340; }
@@ -69,12 +69,12 @@
 
       /* Package cards */
       .wa-card { background:rgba(15,22,40,.72); border:1px solid rgba(255,255,255,.14); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-radius:20px; padding:32px 28px; display:flex; flex-direction:column; gap:20px; position:relative; text-align:left; }
-      .wa-card-featured { background:rgba(26,35,64,.82); border:2px solid #F5B82E; }
-      .wa-badge { position:absolute; top:-14px; left:28px; background:#F5B82E; color:#0B1020; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:5px 12px; border-radius:999px; }
+      .wa-card-featured { background:rgba(26,35,64,.82); border:2px solid #9FD8F5; }
+      .wa-badge { position:absolute; top:-14px; left:28px; background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:5px 12px; border-radius:999px; }
       .wa-card-title { margin:0; font-size:20px; font-weight:700; font-family:'Poppins',sans-serif; }
       .wa-price { display:flex; align-items:baseline; gap:6px; }
-      .wa-price-rm { font-size:18px; font-weight:600; color:#F5B82E; }
-      .wa-price-num { font-family:'WaBebas','Bebas Neue',sans-serif; font-size:72px; line-height:.9; color:#F5B82E; }
+      .wa-price-rm { font-size:18px; font-weight:600; color:#9FD8F5; }
+      .wa-price-num { font-family:'WaBebas','Bebas Neue',sans-serif; font-size:72px; line-height:.9; color:#9FD8F5; }
       .wa-pill { display:inline-flex; align-self:flex-start; background:rgba(255,255,255,.1); color:#F4F1EA; font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; }
       .wa-pill-featured { background:rgba(255,255,255,.14); }
       .wa-list { margin:0; padding:0 0 0 20px; font-size:15px; color:#DDE1EA; display:flex; flex-direction:column; gap:6px; flex-grow:1; }
@@ -82,15 +82,15 @@
       /* Process */
       .wa-steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; text-align:left; }
       .wa-steps li { display:flex; flex-direction:column; gap:8px; }
-      .wa-step-num { font-family:'WaBebas','Bebas Neue',sans-serif; font-size:44px; line-height:1; color:#F5B82E; }
+      .wa-step-num { font-family:'WaBebas','Bebas Neue',sans-serif; font-size:44px; line-height:1; color:#9FD8F5; }
       .wa-step-title { font-weight:600; font-size:18px; }
 
       /* Portfolio */
       .wa-port { background:#000; border:1px solid rgba(255,255,255,.14); border-radius:20px; overflow:hidden; color:#F4F1EA !important; display:flex; flex-direction:column; text-align:left; }
-      .wa-port:hover { border-color:#F5B82E; transform:translateY(-4px); }
+      .wa-port:hover { border-color:#9FD8F5; transform:translateY(-4px); }
       .wa-port img { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
       .wa-port-body { padding:20px 24px 24px; background:rgba(15,22,40,.9); display:flex; flex-direction:column; gap:6px; flex-grow:1; }
-      .wa-port-tag { font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#F5B82E; }
+      .wa-port-tag { font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#9FD8F5; }
       .wa-port-name { font-size:20px; font-weight:700; }
       .wa-port-link { font-size:14px; color:#C9CFDD; }
 
@@ -103,7 +103,7 @@
       .wa-app-item .wa-inc-title { margin-bottom:4px; }
 
       /* Final CTA */
-      .wa-cta { background:#F5B82E; color:#0B1020; border-radius:24px; max-width:1160px; margin:0 auto 64px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+      .wa-cta { background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; border-radius:24px; max-width:1160px; margin:0 auto 64px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
       .wa-cta-inner { padding:56px 40px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px; text-align:left; }
       .wa-cta-text { flex:1 1 420px; min-width:0; }
       .wa-cta-sub { margin-top:10px !important; font-size:17px; font-weight:500; color:#0B1020 !important; }
@@ -213,19 +213,19 @@ https://templatemo.com/tm-560-astro-motion
       <section class="wa-band">
         <div class="wa-wrap wa-included">
           <div class="wa-inc">
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9FD8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             <div><div class="wa-inc-title">Percuma consultation</div><div class="wa-muted-sm">Bincang idea sebelum mula</div></div>
           </div>
           <div class="wa-inc">
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9FD8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
             <div><div class="wa-inc-title">Maintenance 30 hari</div><div class="wa-muted-sm">Percuma lepas website live</div></div>
           </div>
           <div class="wa-inc">
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"></path></svg>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9FD8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"></path></svg>
             <div><div class="wa-inc-title">Custom design</div><div class="wa-muted-sm">Ikut identiti brand anda</div></div>
           </div>
           <div class="wa-inc">
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9FD8F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
             <div><div class="wa-inc-title">Setup Google</div><div class="wa-muted-sm">Analytics, Search Console, Map Business Profile</div></div>
           </div>
         </div>
