@@ -208,12 +208,52 @@ https://templatemo.com/tm-560-astro-motion
                     <div class="order-config-card p-4 shadow-sm text-dark rounded-4">
                         <h1 class="fontbebas mb-1 text-dark" style="font-size: 38px;">Plan Printing</h1>
                         <hr>
-                        <p class="text-dark" style="font-size: 15px; line-height: 1.6;">
-                          Berminat dengan Plan Printing? WhatsApp kami terus untuk dapatkan harga, saiz, material dan tempoh siap mengikut keperluan anda.
-                        </p>
-                        <a href="https://wa.me/60145800098?text=Hi%20Dakwat%2C%20saya%20berminat%20untuk%20tempah%20Plan%20Printing" target="_blank" class="box btn hover text-dark w-100 fw-bold py-3 text-uppercase shadow-sm d-block text-center" style="text-decoration:none;">
-                            WhatsApp Untuk Tempah
-                        </a>
+
+                        <form id="print-calculator-form">
+
+                            <div class="form-group mb-3">
+                                <label class="form-label-header">Waktu Cetakan</label>
+                                <select class="form-select custom-dropdown bg-white" name="waktu" id="waktuSelect">
+                                    <option value="siang">Siang (7 pagi - 10 malam)</option>
+                                    <option value="malam">Malam (10 malam - 7 pagi)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label-header">Paper</label>
+                                <select class="form-select custom-dropdown bg-white" name="paper" id="paperSelect">
+                                    <option value="plain">Plain Paper 80gsm/100gsm</option>
+                                    <option value="tracing">Tracing Paper 90gsm</option>
+                                    <option value="linen">Linen Paper 180gsm</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label-header">Size</label>
+                                <select class="form-select custom-dropdown bg-white" name="size" id="sizeSelect">
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label-header">Quantity <span class="text-muted small fw-normal">(helai)</span></label>
+                                <input type="number" class="form-control bg-white" name="quantity" value="1" min="1">
+                            </div>
+
+                            <div class="mb-3 p-3 rounded-2" style="background: rgba(220,53,69,0.08); border-left: 3px solid #dc3545;">
+                                <span class="fw-bold text-danger" style="font-size:13px;">Pastikan saiz PDF sama dengan saiz cetakan yang dipilih.</span>
+                            </div>
+
+                            <div class="price-summary-box p-3 mb-4 border-start border-danger border-3 rounded-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold text-secondary text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;">Total:</span>
+                                    <span class="text-danger fw-bolder fs-3">RM <span id="dynamic-total-price">0.00</span></span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="box btn hover text-dark w-100 fw-bold py-3 text-uppercase shadow-sm">
+                                Order Here
+                            </button>
+                        </form>
                     </div>
                 </div>
 
@@ -273,6 +313,75 @@ https://templatemo.com/tm-560-astro-motion
 <script src="js/slick.js"></script>
 <script src="js/templatemo-script.js"></script>
 <script src="js/glass-enhance.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("print-calculator-form");
+    if (!form) return;
+
+    // Price per sheet (RM), straight from the Dakwat Plan Drawing Printing price list.
+    const planPricing = {
+        siang: { // 7 pagi - 10 malam
+            plain:   { A2: 3.00, A1: 4.00, A0: 7.00, "A0+": 12.00 },
+            tracing: { A1: 21.00 },
+            linen:   { A1: 33.50 }
+        },
+        malam: { // 10 malam - 7 pagi
+            plain:   { A2: 4.00, A1: 6.00, A0: 9.00, "A0+": 15.50 },
+            tracing: { A1: 27.00 },
+            linen:   { A1: 40.00 }
+        }
+    };
+
+    const waktuSelect = document.getElementById("waktuSelect");
+    const paperSelect = document.getElementById("paperSelect");
+    const sizeSelect = document.getElementById("sizeSelect");
+    const priceDisplay = document.getElementById("dynamic-total-price");
+
+    // Default the time slot to the current Malaysia time (customer can still change it).
+    const hourMY = parseInt(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Asia/Kuala_Lumpur" }).format(new Date()), 10);
+    waktuSelect.value = (hourMY >= 22 || hourMY < 7) ? "malam" : "siang";
+
+    function populateSizes() {
+        const sizes = Object.keys(planPricing[waktuSelect.value][paperSelect.value]);
+        const previous = sizeSelect.value;
+        sizeSelect.innerHTML = "";
+        sizes.forEach(function (size) {
+            const opt = document.createElement("option");
+            opt.value = size;
+            opt.textContent = size;
+            sizeSelect.appendChild(opt);
+        });
+        if (sizes.indexOf(previous) !== -1) sizeSelect.value = previous;
+    }
+
+    function calculatePrice() {
+        const qty = parseInt(form.elements["quantity"].value) || 0;
+        const price = planPricing[waktuSelect.value][paperSelect.value][sizeSelect.value];
+        priceDisplay.textContent = (qty > 0 && price) ? (price * qty).toFixed(2) : "0.00";
+    }
+
+    paperSelect.addEventListener("change", populateSizes);
+    form.addEventListener("input", calculatePrice);
+    form.addEventListener("change", calculatePrice);
+
+    populateSizes();
+    calculatePrice();
+
+    // On submit: build order details and open WhatsApp with them pre-filled
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        let message = "Hi Dakwat Space, I would like to order:\n";
+        message += "Product: Plan Printing\n";
+        message += "Waktu: " + waktuSelect.options[waktuSelect.selectedIndex].text + "\n";
+        message += "Paper: " + paperSelect.options[paperSelect.selectedIndex].text + "\n";
+        message += "Size: " + sizeSelect.value + "\n";
+        message += "Quantity: " + form.elements["quantity"].value + " helai\n";
+        message += "Total: RM " + priceDisplay.textContent;
+        window.open("https://wa.me/60145800098?text=" + encodeURIComponent(message), "_blank");
+    });
+});
+</script>
 
 <script>
   document.querySelectorAll('.thumb-gallery img').forEach(thumbnail => {
