@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Custom website untuk bisnes anda: Landing Page RM699, Corporate Website RM999, E-Commerce Website RM1499. Siap dalam 3 hari, mesra mobile.">
     <title>Dakwat | Website & App</title>
     <link rel="icon" href="img/Logo Dakwat Small.webp" type="image/x-icon" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -11,6 +12,117 @@
     <link rel="stylesheet" href="css/slick.css" type="text/css" /> 
     <link rel="stylesheet" href="css/templatemo-style.css">
 <link rel="stylesheet" href="css/glass-theme.css">
+    <style>
+      @font-face { font-family:'WaBebas'; src:url('webfonts/BebasNeue-Regular.otf') format('opentype'); font-weight:400; font-style:normal; font-display:swap; }
+      /* ===== Website & App page (scoped to .wa-page) ===== */
+      .wa-page { background:#0B1020; color:#F4F1EA; font-family:'Poppins',system-ui,sans-serif; font-size:16px; line-height:1.6; margin:0 -30px; padding:0; width:auto; max-width:none; }
+      .wa-page *, .wa-page *::before, .wa-page *::after { box-sizing:border-box; }
+      .wa-page p { color:inherit; margin:0; line-height:1.6; }
+      .wa-page h1, .wa-page h2, .wa-page h3 { color:inherit; }
+      .wa-page a { text-decoration:none; transition:all .2s ease; }
+      .wa-wrap { max-width:1160px; margin:0 auto; padding-left:24px; padding-right:24px; }
+      .wa-display { font-family:'WaBebas','Bebas Neue',sans-serif; font-weight:400; letter-spacing:1px; margin:0; }
+      .wa-eyebrow { font-size:13px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#F5B82E; }
+      .wa-muted-sm { font-size:14px; color:#A9B1C6; }
+      .wa-mt4 { margin-top:4px !important; }
+
+      /* Hero */
+      .wa-hero { padding-top:40px; padding-bottom:72px; display:flex; flex-wrap:wrap; align-items:center; gap:48px; }
+      .wa-hero-text { flex:1 1 440px; min-width:0; display:flex; flex-direction:column; gap:20px; text-align:left; }
+      .wa-h1 { font-size:clamp(48px,7vw,88px); line-height:.95; }
+      .wa-lead { font-size:18px; color:#C9CFDD !important; max-width:520px; }
+      .wa-hero-img { flex:1 1 460px; min-width:0; }
+      .wa-hero-img img { width:100%; height:auto; display:block; border-radius:20px; }
+
+      /* Buttons */
+      .wa-btn-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
+      .wa-btn { display:inline-flex; align-items:center; justify-content:center; font-weight:700; padding:14px 26px; border-radius:999px; min-height:48px; font-size:16px; }
+      .wa-btn-gold { background:#F5B82E; color:#0B1020 !important; }
+      .wa-btn-gold:hover { background:#FFD36B; }
+      .wa-btn-ghost { border:1.5px solid #3A4460; color:#F4F1EA !important; font-weight:600; }
+      .wa-btn-ghost:hover { border-color:#F5B82E; }
+      .wa-btn-outline { border:1.5px solid #F5B82E; color:#F5B82E !important; padding:14px; }
+      .wa-btn-outline:hover { background:#F5B82E; color:#0B1020 !important; }
+      .wa-btn-block { padding:14px; }
+      .wa-btn-dark { background:#0B1020; color:#F4F1EA !important; padding:16px 30px; min-height:52px; }
+      .wa-btn-dark:hover { background:#1A2340; }
+
+      /* Bands */
+      .wa-band { background:#121A2E; border-top:1px solid #1F2943; border-bottom:1px solid #1F2943; }
+      .wa-included { padding-top:28px; padding-bottom:28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+      .wa-inc { display:flex; gap:12px; align-items:flex-start; text-align:left; }
+      .wa-inc svg { flex:0 0 auto; }
+      .wa-inc-title { font-weight:600; font-size:16px; color:#F4F1EA; }
+
+      /* Sections */
+      .wa-section { padding-top:88px; padding-bottom:72px; }
+      .wa-section-sm { padding-top:72px; padding-bottom:72px; }
+      .wa-section-end { padding-bottom:88px; }
+      .wa-head { text-align:center; margin-bottom:48px; }
+      .wa-h2 { margin-top:8px; font-size:clamp(40px,5vw,60px); line-height:1; }
+      .wa-h2b { margin-bottom:36px; text-align:center; font-size:clamp(36px,4.5vw,52px); line-height:1; }
+      .wa-h2c { margin:8px 0 12px; font-size:clamp(34px,4vw,48px); line-height:1; }
+      .wa-h2d { font-size:clamp(40px,5vw,64px); line-height:.95; color:#0B1020; }
+      .wa-grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; align-items:stretch; }
+
+      /* Package cards */
+      .wa-card { background:#141B2E; border:1px solid #232D4A; border-radius:20px; padding:32px 28px; display:flex; flex-direction:column; gap:20px; position:relative; text-align:left; }
+      .wa-card-featured { background:#1A2340; border:2px solid #F5B82E; }
+      .wa-badge { position:absolute; top:-14px; left:28px; background:#F5B82E; color:#0B1020; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:5px 12px; border-radius:999px; }
+      .wa-card-title { margin:0; font-size:20px; font-weight:700; font-family:'Poppins',sans-serif; }
+      .wa-price { display:flex; align-items:baseline; gap:6px; }
+      .wa-price-rm { font-size:18px; font-weight:600; color:#F5B82E; }
+      .wa-price-num { font-family:'WaBebas','Bebas Neue',sans-serif; font-size:72px; line-height:.9; color:#F5B82E; }
+      .wa-pill { display:inline-flex; align-self:flex-start; background:#1E2740; color:#F4F1EA; font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; }
+      .wa-pill-featured { background:#26305A; }
+      .wa-list { margin:0; padding:0 0 0 20px; font-size:15px; color:#DDE1EA; display:flex; flex-direction:column; gap:6px; flex-grow:1; }
+
+      /* Process */
+      .wa-steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; text-align:left; }
+      .wa-steps li { display:flex; flex-direction:column; gap:8px; }
+      .wa-step-num { font-family:'WaBebas','Bebas Neue',sans-serif; font-size:44px; line-height:1; color:#F5B82E; }
+      .wa-step-title { font-weight:600; font-size:18px; }
+
+      /* Portfolio */
+      .wa-port { background:#000; border:1px solid #232D4A; border-radius:20px; overflow:hidden; color:#F4F1EA !important; display:flex; flex-direction:column; text-align:left; }
+      .wa-port:hover { border-color:#F5B82E; transform:translateY(-4px); }
+      .wa-port img { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
+      .wa-port-body { padding:20px 24px 24px; background:#141B2E; display:flex; flex-direction:column; gap:6px; flex-grow:1; }
+      .wa-port-tag { font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#F5B82E; }
+      .wa-port-name { font-size:20px; font-weight:700; }
+      .wa-port-link { font-size:14px; color:#C9CFDD; }
+
+      /* App proof */
+      .wa-app { background:#141B2E; border:1px solid #232D4A; border-radius:24px; padding:40px 32px; display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start; text-align:left; }
+      .wa-app-text { flex:1 1 320px; min-width:0; }
+      .wa-body-muted { color:#C9CFDD !important; }
+      .wa-app-grid { flex:2 1 480px; min-width:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+      .wa-app-item { background:#0F1628; border-radius:16px; padding:20px; }
+      .wa-app-item .wa-inc-title { margin-bottom:4px; }
+
+      /* Final CTA */
+      .wa-cta { background:#F5B82E; color:#0B1020; }
+      .wa-cta-inner { padding-top:64px; padding-bottom:64px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px; text-align:left; }
+      .wa-cta-text { flex:1 1 420px; min-width:0; }
+      .wa-cta-sub { margin-top:10px !important; font-size:17px; font-weight:500; color:#0B1020 !important; }
+
+      /* Entrance */
+      @keyframes waRise { from { opacity:0; transform:translateY(18px); } }
+      .wa-rise { animation:waRise .7s ease-out both; }
+      @media (prefers-reduced-motion: reduce) { .wa-rise { animation:none; } .wa-port:hover { transform:none; } }
+
+      /* Phones: page-container padding is 30px on every width, so the bleed stays -30px */
+      @media (max-width: 600px) {
+        .wa-hero { padding-top:24px; gap:32px; }
+        .wa-hero-text, .wa-hero-img { flex-basis:100%; }
+        .wa-grid-3 { grid-template-columns:1fr; }
+        .wa-app { padding:28px 20px; }
+        .wa-app-text, .wa-app-grid { flex-basis:100%; }
+        .wa-app-grid { grid-template-columns:1fr; }
+        .wa-btn-row .wa-btn { flex:1 1 100%; }
+        .wa-cta-inner .wa-btn-dark { width:100%; }
+      }
+    </style>
 <!--
     
 TemplateMo 560 Astro Motion
@@ -75,63 +187,193 @@ https://templatemo.com/tm-560-astro-motion
       </div>        
     </div>
 
-    <div class="container-fluid tm-content-container">
+    <div class="container-fluid tm-content-container wa-page">
 
-      <div class="d-flex position-relative tm-border-top intro-container text-center"></div>
-
-        <div class="tm-border-bottom text-center fade-slide-down">
-        
-          <div class="title"><h1 class="fontbebas">WEBSITE & APP</h1></div>
-
-          <img src="img/Website/Website Main.jpeg" class="full-width-img">
-
-          <div class="row text-center">
-            <div class="title"><h1 class="fontbebas">WEBSITE: DAIYA</h1></div>
-            <div class="col-lg-12">
-              <div class="section-heading">
-                <img src="img/Website/website daiya.webp" class="full-width-img">
-              </div>
-            </div>
-            <div class="col-lg-12" style="margin-top: 15px;">
-              <a href="https://daiyaskin.co/"><h3 class="fontbebas2 box btn" style="width: auto; display: inline-block; color: #3498db">
-                  Click Here for More
-              </h3></a>
-            </div>
+      <!-- Hero -->
+      <section class="wa-wrap wa-hero wa-rise">
+        <div class="wa-hero-text">
+          <span class="wa-eyebrow">Website &amp; App</span>
+          <h1 class="wa-display wa-h1">Website bisnes anda, siap dalam 3 hari.</h1>
+          <p class="wa-lead">Custom design ikut identiti brand anda, mesra mobile, dan terus dipasang Google Analytics, Search Console dan Google Business Profile.</p>
+          <div class="wa-btn-row">
+            <a href="https://wa.me/60123060098?text=Hi%20Dakwat%2C%20saya%20berminat%20nak%20buat%20website" target="_blank" rel="noopener" class="wa-btn wa-btn-gold">WhatsApp untuk mula</a>
+            <a href="#pakej" class="wa-btn wa-btn-ghost">Lihat pakej dari RM699</a>
           </div>
+        </div>
+        <div class="wa-hero-img">
+          <img src="img/Website/Website Main.jpeg" alt="Contoh website yang Dakwat bina">
+        </div>
+      </section>
 
-          <div class="row text-center">
-            <div class="title"><h1 class="fontbebas">WEBSITE: IPOH AWNING</h1></div>
-            <div class="col-lg-12">
-              <div class="section-heading">
-                <img src="img/Website/website ipoh awning.webp" class="full-width-img">
-              </div>
-            </div>
-            <div class="col-lg-12" style="margin-top: 15px;">
-              <a href="https://ipohawning.com/"><h3 class="fontbebas2 box btn" style="width: auto; display: inline-block; color: #3498db">
-                  Click Here for More
-              </h3></a>
-            </div>
+      <!-- Included strip -->
+      <section class="wa-band">
+        <div class="wa-wrap wa-included">
+          <div class="wa-inc">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <div><div class="wa-inc-title">Percuma consultation</div><div class="wa-muted-sm">Bincang idea sebelum mula</div></div>
           </div>
-
-          <div class="row text-center">
-            <div class="title"><h1 class="fontbebas">WEBSITE: 10 CAMP</h1></div>
-            <div class="col-lg-12">
-              <div class="section-heading">
-
-                <img src="img/Website/website 10camp.webp" class="full-width-img">
-                
-              </div>
-            </div>
-            <div class="col-lg-12" style="margin-top: 15px;">
-              <a href="https://10camp.com/"><h3 class="fontbebas2 box btn" style="width: auto; display: inline-block; color: #3498db">
-                  Click Here for More
-              </h3></a>
-            </div>
+          <div class="wa-inc">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <div><div class="wa-inc-title">Maintenance 30 hari</div><div class="wa-muted-sm">Percuma lepas website live</div></div>
           </div>
+          <div class="wa-inc">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8l5.5-.8z"></path></svg>
+            <div><div class="wa-inc-title">Custom design</div><div class="wa-muted-sm">Ikut identiti brand anda</div></div>
+          </div>
+          <div class="wa-inc">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B82E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
+            <div><div class="wa-inc-title">Setup Google</div><div class="wa-muted-sm">Analytics, Search Console, Map Business Profile</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Packages -->
+      <section id="pakej" class="wa-wrap wa-section">
+        <div class="wa-head">
+          <span class="wa-eyebrow">Pakej</span>
+          <h2 class="wa-display wa-h2">Pilih pakej ikut keperluan bisnes</h2>
+        </div>
+        <div class="wa-grid-3">
+
+          <article class="wa-card">
+            <div>
+              <h3 class="wa-card-title">Landing Page</h3>
+              <p class="wa-muted-sm wa-mt4">Satu page untuk promosi produk atau servis</p>
+            </div>
+            <div class="wa-price"><span class="wa-price-rm">RM</span><span class="wa-price-num">699</span></div>
+            <div class="wa-pill">Siap dalam 3 hari</div>
+            <ul class="wa-list">
+              <li>Satu page website</li>
+              <li>Google Analytics</li>
+              <li>Google Search Console</li>
+              <li>Google Map Business Profile</li>
+              <li>Percuma consultation</li>
+              <li>Percuma maintenance 30 hari</li>
+              <li>Percuma custom design ikut identiti brand</li>
+            </ul>
+            <a href="https://wa.me/60123060098?text=Hi%20Dakwat%2C%20saya%20berminat%20dengan%20pakej%20Landing%20Page%20RM699" target="_blank" rel="noopener" class="wa-btn wa-btn-outline">Pilih Landing Page</a>
+          </article>
+
+          <article class="wa-card wa-card-featured">
+            <span class="wa-badge">Paling popular</span>
+            <div>
+              <h3 class="wa-card-title">Corporate Website</h3>
+              <p class="wa-muted-sm wa-mt4">Website penuh untuk kenalkan syarikat anda</p>
+            </div>
+            <div class="wa-price"><span class="wa-price-rm">RM</span><span class="wa-price-num">999</span></div>
+            <div class="wa-pill wa-pill-featured">Siap dalam 7 hari</div>
+            <ul class="wa-list">
+              <li>Sehingga 5 page: Homepage, About Us, Services / Products, Portfolio, Contact Us</li>
+              <li>Google Analytics &amp; Search Console</li>
+              <li>Google Map Business Profile</li>
+              <li>2 kali minor amendment</li>
+              <li>Percuma consultation</li>
+              <li>Percuma maintenance 30 hari</li>
+              <li>Percuma custom design ikut identiti brand</li>
+            </ul>
+            <a href="https://wa.me/60123060098?text=Hi%20Dakwat%2C%20saya%20berminat%20dengan%20pakej%20Corporate%20Website%20RM999" target="_blank" rel="noopener" class="wa-btn wa-btn-gold wa-btn-block">Pilih Corporate</a>
+          </article>
+
+          <article class="wa-card">
+            <div>
+              <h3 class="wa-card-title">E-Commerce Website</h3>
+              <p class="wa-muted-sm wa-mt4">Kedai online untuk jual terus kepada pelanggan</p>
+            </div>
+            <div class="wa-price"><span class="wa-price-rm">RM</span><span class="wa-price-num">1499</span></div>
+            <div class="wa-pill">Online store sehingga 20 produk</div>
+            <ul class="wa-list">
+              <li>Sehingga 7 page, termasuk extra 2 page</li>
+              <li>Homepage, About Us, Services / Products, Contact Us</li>
+              <li>E-commerce / online store sehingga 20 produk</li>
+              <li>Google Analytics, Search Console &amp; Map Business Profile</li>
+              <li>2 kali minor amendment</li>
+              <li>Percuma consultation &amp; maintenance 30 hari</li>
+              <li>Percuma custom design ikut identiti brand</li>
+            </ul>
+            <a href="https://wa.me/60123060098?text=Hi%20Dakwat%2C%20saya%20berminat%20dengan%20pakej%20E-Commerce%20Website%20RM1499" target="_blank" rel="noopener" class="wa-btn wa-btn-outline">Pilih E-Commerce</a>
+          </article>
 
         </div>
-      </div>
+      </section>
+
+      <!-- Process -->
+      <section id="proses" class="wa-band">
+        <div class="wa-wrap wa-section-sm">
+          <h2 class="wa-display wa-h2b">Macam mana kami bina website anda</h2>
+          <ol class="wa-steps">
+            <li><span class="wa-step-num">01</span><span class="wa-step-title">Consultation</span><span class="wa-muted-sm">Kami dengar dulu apa bisnes anda perlukan, percuma.</span></li>
+            <li><span class="wa-step-num">02</span><span class="wa-step-title">Design</span><span class="wa-muted-sm">Design custom ikut warna, logo dan gaya brand anda.</span></li>
+            <li><span class="wa-step-num">03</span><span class="wa-step-title">Develop &amp; semak</span><span class="wa-muted-sm">Kami bina, anda semak, dan ada minor amendment ikut pakej.</span></li>
+            <li><span class="wa-step-num">04</span><span class="wa-step-title">Launch</span><span class="wa-muted-sm">Website live, Google disambung, maintenance 30 hari bermula.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Portfolio -->
+      <section id="portfolio" class="wa-wrap wa-section">
+        <div class="wa-head">
+          <span class="wa-eyebrow">Portfolio</span>
+          <h2 class="wa-display wa-h2">Website yang kami dah bina</h2>
+        </div>
+        <div class="wa-grid-3">
+          <a href="https://daiyaskin.co/" target="_blank" rel="noopener" class="wa-port">
+            <img src="img/Website/website daiya.webp" alt="Website Daiya" loading="lazy">
+            <div class="wa-port-body">
+              <span class="wa-port-tag">E-commerce · Skincare</span>
+              <span class="wa-port-name">Daiya</span>
+              <span class="wa-port-link">daiyaskin.co →</span>
+            </div>
+          </a>
+          <a href="https://ipohawning.com/" target="_blank" rel="noopener" class="wa-port">
+            <img src="img/Website/website ipoh awning.webp" alt="Website Ipoh Awning" loading="lazy">
+            <div class="wa-port-body">
+              <span class="wa-port-tag">Corporate · Servis</span>
+              <span class="wa-port-name">Ipoh Awning</span>
+              <span class="wa-port-link">ipohawning.com →</span>
+            </div>
+          </a>
+          <a href="https://10camp.com/" target="_blank" rel="noopener" class="wa-port">
+            <img src="img/Website/website 10camp.webp" alt="Website 10 Camp" loading="lazy">
+            <div class="wa-port-body">
+              <span class="wa-port-tag">E-commerce · Outdoor</span>
+              <span class="wa-port-name">10 Camp</span>
+              <span class="wa-port-link">10camp.com →</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Systems / App proof -->
+      <section class="wa-wrap wa-section-end">
+        <div class="wa-app">
+          <div class="wa-app-text">
+            <span class="wa-eyebrow">Web App</span>
+            <h2 class="wa-display wa-h2c">Bukan setakat website</h2>
+            <p class="wa-body-muted">Kami juga bina sistem dalaman. Semua yang di bawah ni kami guna sendiri setiap hari di Dakwat Space.</p>
+          </div>
+          <div class="wa-app-grid">
+            <div class="wa-app-item"><div class="wa-inc-title">Workspace check-in</div><div class="wa-muted-sm">Customer check-in &amp; out, kira bayaran PC secara automatik.</div></div>
+            <div class="wa-app-item"><div class="wa-inc-title">Staff attendance</div><div class="wa-muted-sm">Clock-in, jadual shift dan borang cuti terus ke email.</div></div>
+            <div class="wa-app-item"><div class="wa-inc-title">Backroom staff</div><div class="wa-muted-sm">History pelanggan dan status paid / unpaid, real-time.</div></div>
+            <div class="wa-app-item"><div class="wa-inc-title">Kalkulator harga</div><div class="wa-muted-sm">Harga printing dikira serta-merta, order terus ke WhatsApp.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="wa-cta">
+        <div class="wa-wrap wa-cta-inner">
+          <div class="wa-cta-text">
+            <h2 class="wa-display wa-h2d">Ada idea website? Jom bincang.</h2>
+            <p class="wa-cta-sub">Consultation percuma. WhatsApp +60 12-306 0098</p>
+          </div>
+          <a href="https://wa.me/60123060098?text=Hi%20Dakwat%2C%20saya%20nak%20bincang%20pasal%20website" target="_blank" rel="noopener" class="wa-btn wa-btn-dark">WhatsApp sekarang</a>
+        </div>
+      </section>
+
     </div>
+
+  </div>
 
   <footer>
     <div class="footer-nav">
