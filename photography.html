@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -19,109 +19,153 @@ TemplateMo 560 Astro Motion
 https://templatemo.com/tm-560-astro-motion
 
 -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
-  /* Scoped readability improvements for the Photography page only */
-  .ph-copy {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 0 20px;
-    color: #ffffff;
-    text-align: left;
-    line-height: 1.75;
-    font-size: clamp(15px, 1.5vw, 19px);
+  /* ===== Photography page (scoped to .ph-page) ===== */
+  @font-face { font-family:'PhBebas'; src:url('webfonts/BebasNeue-Regular.otf') format('opentype'); font-weight:400; font-display:swap; }
+  .ph-page { color:#F4F1EA; font-family:'Poppins',system-ui,sans-serif; font-size:16px; line-height:1.6; padding:0; }
+  .ph-page *, .ph-page *::before, .ph-page *::after { box-sizing:border-box; }
+  .ph-page p { color:inherit; margin:0; line-height:1.6; }
+  .ph-page h1, .ph-page h2, .ph-page h3 { color:inherit; }
+  .ph-page a { text-decoration:none; }
+  .ph-wrap { max-width:1160px; margin:0 auto; padding-left:24px; padding-right:24px; }
+  .ph-display { font-family:'PhBebas','Bebas Neue',sans-serif; font-weight:400; letter-spacing:1px; margin:0; line-height:1; text-shadow:0 4px 24px rgba(0,0,0,.45); }
+  .ph-script { font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:500; }
+  .ph-sub { color:#DDE3EE !important; max-width:640px; margin:0 auto !important; text-align:center; }
+  .ph-section { padding-top:88px; }
+  .ph-center { text-align:center; }
+  .ph-note { font-size:13px; color:#A9B4C8 !important; text-align:center; margin-top:14px !important; }
+  .ph-glass { background:rgba(11,16,32,.66); border:1px solid rgba(255,255,255,.14); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+
+  /* Hero + section chips */
+  .ph-hero { padding-top:48px; padding-bottom:8px; display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; }
+  .ph-h1 { font-size:clamp(56px,8vw,104px); letter-spacing:2px; }
+  .ph-h2 { font-size:clamp(44px,6vw,72px); }
+  .ph-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:8px; }
+  .ph-chip { padding:10px 18px; border-radius:999px; border:1px solid rgba(195,232,252,.55); background:rgba(11,16,32,.35); color:#F4F1EA !important; font-size:14px; min-height:44px; display:inline-flex; align-items:center; transition:all .2s ease; }
+  .ph-chip:hover, .ph-chip.is-first { background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020 !important; border-color:transparent; }
+
+  /* Convocation slider (slick) */
+  .convo-slider { width:100%; max-width:1200px; margin:24px auto 10px; }
+  .convo-slide { padding:0 6px; }
+  .convo-slide img { width:100%; aspect-ratio:1414/2000; object-fit:cover; display:block; border-radius:20px; opacity:.5; transform:scale(.85); transition:all .4s ease; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+  .convo-slider .slick-center img { opacity:1; transform:scale(1); box-shadow:0 24px 60px rgba(0,0,0,.5); }
+  .convo-slider .slick-prev, .convo-slider .slick-next { z-index:10; }
+
+  /* Packages */
+  .ph-pkg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:18px; }
+  .ph-pkg { border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:12px; text-align:left; }
+  .ph-pkg-name { font-size:22px; }
+  .ph-price { font-family:'PhBebas','Bebas Neue',sans-serif; font-size:48px; line-height:1; color:#C3E8FC; }
+  .ph-price small { font-family:'Poppins',sans-serif; font-size:14px; color:#C9CFDD; }
+  .ph-tier { display:flex; justify-content:space-between; align-items:baseline; font-size:14px; color:#C9CFDD; }
+  .ph-tier b { font-family:'PhBebas','Bebas Neue',sans-serif; font-weight:400; font-size:30px; color:#C3E8FC; }
+  .ph-pkg ul { margin:0; padding-left:18px; font-size:14px; color:#DDE3EE; }
+  .ph-transport { margin:18px auto 0 !important; max-width:760px; text-align:center; font-size:14px; color:#F4F1EA !important; background:rgba(255,255,255,.08); border:1px solid rgba(195,232,252,.3); border-radius:14px; padding:12px 18px; }
+
+  /* Booking */
+  .ph-book { margin-top:40px; border-radius:28px; padding:32px; display:flex; flex-wrap:wrap; gap:32px; background:rgba(11,16,32,.72); border:1px solid rgba(195,232,252,.25); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 30px 80px rgba(0,0,0,.35); text-align:left; }
+  .ph-book-cal { flex:1 1 400px; min-width:0; }
+  .ph-book-side { flex:1 1 320px; min-width:0; display:flex; flex-direction:column; gap:18px; }
+  .ph-label { display:block; font-size:13px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#9FD8F5; margin-bottom:8px; }
+  .ph-cal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .ph-round { width:44px; height:44px; border-radius:999px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.06); color:#F4F1EA; font-size:18px; cursor:pointer; }
+  .ph-round:disabled { opacity:.35; cursor:default; }
+  .ph-dow, .ph-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+  .ph-dow { text-align:center; font-size:12px; font-weight:600; color:#9FB0C8; margin-bottom:6px; }
+  .ph-day { height:52px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font:inherit; font-size:15px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:#F4F1EA; cursor:pointer; transition:transform .15s ease, background .2s ease; }
+  .ph-day:hover:not(:disabled) { transform:translateY(-2px); background:rgba(255,255,255,.12); }
+  .ph-day i { width:6px; height:6px; border-radius:99px; background:#7EE0B0; display:block; }
+  .ph-day.is-partial i { background:#F5C26B; }
+  .ph-day.is-full { color:#6B7488; background:rgba(255,255,255,.02); text-decoration:line-through; cursor:not-allowed; }
+  .ph-day.is-full i { background:#6B7488; }
+  .ph-day.is-past { color:#4E5770; background:transparent; border-color:transparent; cursor:default; }
+  .ph-day.is-past i { display:none; }
+  .ph-day.is-blank { visibility:hidden; }
+  .ph-day.is-sel { background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; border-color:#fff; }
+  .ph-day.is-sel i { background:#0B1020; }
+  .ph-legend { display:flex; flex-wrap:wrap; gap:16px; margin-top:14px; font-size:12px; color:#C9CFDD; }
+  .ph-legend span { display:inline-flex; align-items:center; gap:6px; }
+  .ph-legend i { width:8px; height:8px; border-radius:99px; display:inline-block; }
+  .ph-slots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .ph-slot { min-height:48px; border-radius:14px; font:inherit; font-weight:600; font-size:15px; background:rgba(255,255,255,.06); color:#F4F1EA; border:1px solid rgba(195,232,252,.35); cursor:pointer; }
+  .ph-slot:disabled { background:transparent; color:#5E6880; border:1px dashed rgba(255,255,255,.15); cursor:not-allowed; }
+  .ph-slot.is-taken { text-decoration:line-through; }
+  .ph-slot.is-on { background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; border-color:#fff; }
+  .ph-select { width:100%; min-height:48px; border-radius:14px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:#F4F1EA; padding:0 14px; font:inherit; }
+  .ph-select option { color:#111; }
+  .ph-pax { display:flex; align-items:center; gap:12px; }
+  .ph-pax-n { font-size:22px; font-weight:700; min-width:32px; text-align:center; }
+  .ph-total { border-top:1px solid rgba(255,255,255,.12); padding-top:16px; display:flex; justify-content:space-between; align-items:baseline; }
+  .ph-total span { font-size:14px; color:#C9CFDD; }
+  .ph-total b { font-family:'PhBebas','Bebas Neue',sans-serif; font-weight:400; font-size:44px; line-height:1; color:#C3E8FC; }
+  .ph-wa { display:flex; align-items:center; justify-content:center; min-height:54px; border-radius:999px; background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020 !important; font-weight:700; box-shadow:0 10px 25px rgba(105,102,183,.29), inset 0 2px 5px rgba(255,255,255,.8), inset 0 -3px 8px rgba(66,66,102,.6); }
+  .ph-wa:hover { background:linear-gradient(180deg,#e6e6e6,#9fd8f5); }
+  .ph-wa-off { display:flex; align-items:center; justify-content:center; min-height:54px; border-radius:999px; border:1px dashed rgba(255,255,255,.3); color:#B9C2D3; font-size:14px; }
+  .ph-small { font-size:12px; color:#A9B4C8 !important; }
+
+  /* Galleries */
+  .ph-masonry { columns:3 280px; column-gap:16px; margin-top:28px; }
+  .ph-masonry .ph-shot { break-inside:avoid; margin-bottom:16px; }
+  .ph-grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:28px; }
+  .ph-shot { display:block; width:100%; padding:0; border:0; background:none; border-radius:20px; overflow:hidden; cursor:zoom-in; }
+  .ph-shot img { width:100%; height:auto; display:block; border-radius:20px; transition:transform .6s ease, filter .6s ease; }
+  .ph-shot:hover img { transform:scale(1.04); filter:brightness(1.06); }
+  .ph-grid3 .ph-shot img { aspect-ratio:3/2; object-fit:cover; }
+
+  /* Videos (load only when tapped) */
+  .ph-vids { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,300px)); justify-content:center; gap:16px; margin-top:28px; }
+  .ph-vid { position:relative; aspect-ratio:9/16; border-radius:20px; overflow:hidden; background:#000; border:0; padding:0; cursor:pointer; width:100%; }
+  .ph-vid img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s ease; }
+  .ph-vid:hover img { transform:scale(1.04); }
+  .ph-vid .ph-play { position:absolute; inset:0; display:grid; place-items:center; background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55)); }
+  .ph-vid .ph-play span { width:64px; height:64px; border-radius:999px; background:rgba(255,255,255,.92); display:grid; place-items:center; }
+  .ph-vid iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .ph-vid-wide { aspect-ratio:16/9; max-width:900px; margin:28px auto 0; display:block; }
+
+  /* Commercial & content */
+  .ph-duo { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px; }
+  .ph-duo-card { border-radius:24px; padding:20px; display:flex; gap:20px; align-items:center; text-align:left; }
+  .ph-duo-card .ph-vid { flex:0 0 160px; width:160px; }
+  .ph-duo-card h2 { font-size:40px; margin-bottom:8px; }
+  .ph-duo-card p { font-size:15px; color:#DDE3EE !important; }
+
+  /* CTA */
+  .ph-cta { margin:88px auto 72px; background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; border-radius:24px; padding:48px 40px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px; box-shadow:0 20px 50px rgba(0,0,0,.35); max-width:1112px; text-align:left; }
+  .ph-cta h2 { font-family:'PhBebas','Bebas Neue',sans-serif; font-weight:400; font-size:clamp(40px,5vw,60px); line-height:.95; margin:0; color:#0B1020; }
+  .ph-cta p { margin-top:10px !important; font-weight:500; color:#0B1020 !important; }
+  .ph-cta a { background:#0B1020; color:#F4F1EA !important; font-weight:700; padding:16px 30px; border-radius:999px; min-height:52px; display:inline-flex; align-items:center; }
+
+  /* Lightbox */
+  .ph-lb { position:fixed; inset:0; z-index:9999; background:rgba(5,8,16,.92); display:none; align-items:center; justify-content:center; padding:24px; }
+  .ph-lb.is-open { display:flex; }
+  .ph-lb img { max-width:100%; max-height:86vh; border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,.6); animation:phZoom .35s ease; }
+  .ph-lb button { position:absolute; width:48px; height:48px; border-radius:999px; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.1); color:#fff; font-size:22px; cursor:pointer; }
+  .ph-lb .lb-close { top:20px; right:20px; }
+  .ph-lb .lb-prev { left:16px; top:50%; transform:translateY(-50%); }
+  .ph-lb .lb-next { right:16px; top:50%; transform:translateY(-50%); }
+  @keyframes phZoom { from { opacity:0; transform:scale(.96); } }
+
+  /* Scroll reveal: content is visible by default; JS adds .ph-hide only when it can reveal it again */
+  .ph-reveal { transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .ph-reveal.ph-hide { opacity:0; transform:translateY(28px); }
+  @media (prefers-reduced-motion: reduce) {
+    .ph-reveal, .ph-shot img, .ph-vid img, .ph-day { transition:none !important; }
+    .ph-reveal.ph-hide { opacity:1; transform:none; }
+    .ph-lb img { animation:none; }
   }
 
-  .ph-copy.ph-copy-center {
-    text-align: center;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  @media (max-width: 992px) {
-    .ph-copy {
-      font-size: clamp(14px, 2.2vw, 17px);
-      text-align: center;
-      padding: 0 16px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .ph-copy {
-      font-size: 14px;
-      line-height: 1.65;
-    }
-  }
-
-  /* Convocation auto-moving slider: shows side photos peeking in, like the
-     wedding slider, with the active one centered and in focus */
-  .convo-slider {
-    width: 100%;
-    max-width: 1200px;
-    margin: 30px auto 10px;
-  }
-  .convo-slide {
-    padding: 0 6px;
-  }
-  .convo-slide img {
-    width: 100%;
-    aspect-ratio: 1414 / 2000;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    border-radius: 20px;
-    opacity: 0.5;
-    transform: scale(0.85);
-    transition: all 0.4s ease;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-  }
-  .convo-slider .slick-center img {
-    opacity: 1;
-    transform: scale(1);
-  }
-  .convo-slider .slick-prev,
-  .convo-slider .slick-next {
-    z-index: 10;
-  }
-  .convo-slider .slick-prev:before,
-  .convo-slider .slick-next:before {
-    font-size: 35px;
-    color: white;
-  }
-
-  /* Wedding slider: let every photo keep the same portrait card shape as the
-     convocation gallery instead of being cropped by a fixed 500px height */
-  .slider-item img {
-    aspect-ratio: 1414 / 2000 !important;
-    height: auto !important;
-    object-fit: cover;
-    object-position: center;
-  }
-
-  /* Center everything on mobile / narrow tablet widths (matches where the
-     two-column rows below actually stack to one column) */
-  @media (max-width: 991px) {
-    .hero-text,
-    .video-photograph,
-    .video-photograph-1,
-    .image-title,
-    .image-title-2 {
-      text-align: center !important;
-      float: none !important;
-      padding: 0 !important;
-    }
-    .row.align-items-center {
-      justify-content: center;
-      text-align: center;
-    }
-  }
-
-  /* 10 Camp YouTube video: keep it smaller than full width with a visible
-     side gap, matching the same 80px left/right gap used by the 3 photos below it */
-  @media (max-width: 992px) {
-    .video-container {
-      margin: 0 80px 20px !important;
-      max-width: none !important;
-    }
+  @media (max-width: 600px) {
+    .ph-book { padding:22px 16px; }
+    .ph-day { height:44px; font-size:14px; border-radius:10px; }
+    .ph-slot { font-size:13px; padding:0 4px; }
+    .ph-dow, .ph-days { gap:4px; }
+    .ph-duo { grid-template-columns:1fr; }
+    .ph-duo-card { flex-direction:column; text-align:center; }
+    .ph-duo-card .ph-vid { flex-basis:auto; width:200px; }
+    .ph-cta { padding:36px 24px; margin-left:16px; margin-right:16px; }
+    .ph-cta a { width:100%; justify-content:center; }
+    .ph-vids { grid-template-columns:repeat(auto-fit,minmax(200px,260px)); }
   }
 </style>
 </head>
@@ -181,240 +225,233 @@ https://templatemo.com/tm-560-astro-motion
       </div>        
     </div>
 
-    <div class="container-fluid tm-content-container">
+    <div class="container-fluid tm-content-container ph-page">
 
-      <div class="d-flex position-relative tm-border-top intro-container text-center"></div>
+      <!-- Hero -->
+      <section class="ph-wrap ph-hero ph-reveal">
+        <h1 class="ph-display ph-h1">Photography</h1>
+        <p class="ph-sub">We capture your moments exactly how you want them, indoors or outdoors, candid or styled. Not sure which package fits? Let's chat first, and we'll help you find the right fit for your event, your style and your budget.</p>
+        <nav class="ph-chips" aria-label="Seksyen photography">
+          <a href="#convocation" class="ph-chip is-first">Convocation</a>
+          <a href="#wedding" class="ph-chip">Wedding</a>
+          <a href="#videography" class="ph-chip">Videography</a>
+          <a href="#commercial" class="ph-chip">Commercial &amp; Content</a>
+          <a href="#event" class="ph-chip">Event</a>
+        </nav>
+      </section>
 
-        <!--3rd Row-->
-        <div class="row justify-content-center fade-slide-down">
-          <div class="col-12 text-center">
-            <div class="title"><h1 class="fontbebas">PHOTOGRAPHY</h1></div>
-              <div class="ph-copy ph-copy-center"><p>
-              We capture your moments exactly how you want them — indoors or outdoors, candid or styled. Not sure which package fits?
-              Let's chat first — we'll help you find the right fit for your event, your style, and your budget.
-              </p>
-              </div>
-          </div>
+      <!-- CONVOCATION -->
+      <section id="convocation" class="ph-wrap ph-section">
+        <div class="ph-center ph-reveal">
+          <div class="ph-script" style="font-size:22px; color:#C3E8FC;">Pre &amp; Post</div>
+          <h2 class="ph-display ph-h2">Convocation</h2>
+          <p class="ph-sub" style="margin-top:10px !important;">Your graduation only comes once, so let's make it count. Solo portraits, family moments, or group shots with your closest friends.</p>
         </div>
 
-        <!--4th Row-->
-        <div class="row fade-slide-down">
-            <div class="title"><h1 class="fontbebas">CONVOCATION</h1></div>
-
-              <div class="col-12 d-flex justify-content-center">
-                <div class="convo-slider">
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/1.webp" alt="Convocation photo 1"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/2.webp" alt="Convocation photo 2"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/3.webp" alt="Convocation photo 3"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/4.webp" alt="Convocation photo 4"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/5.webp" alt="Convocation photo 5"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/6.webp" alt="Convocation photo 6"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/7.webp" alt="Convocation photo 7"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/8.webp" alt="Convocation photo 8"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/9.webp" alt="Convocation photo 9"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/10.webp" alt="Convocation photo 10"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/11.webp" alt="Convocation photo 11"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/12.webp" alt="Convocation photo 12"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/13.webp" alt="Convocation photo 13"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/14.webp" alt="Convocation photo 14"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/15.webp" alt="Convocation photo 15"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/16.webp" alt="Convocation photo 16"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/17.webp" alt="Convocation photo 17"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/18.webp" alt="Convocation photo 18"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/19.webp" alt="Convocation photo 19"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/20.webp" alt="Convocation photo 20"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/21.webp" alt="Convocation photo 21"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/22.webp" alt="Convocation photo 22"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/23.webp" alt="Convocation photo 23"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/24.webp" alt="Convocation photo 24"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/25.webp" alt="Convocation photo 25"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/26.webp" alt="Convocation photo 26"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/27.webp" alt="Convocation photo 27"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/28.webp" alt="Convocation photo 28"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/29.webp" alt="Convocation photo 29"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/30.webp" alt="Convocation photo 30"></div>
-                  <div class="convo-slide"><img data-lazy="img/Photography/Convocation/31.webp" alt="Convocation photo 31"></div>
-                </div>
-              </div>
-
-              <div class="col-12">
-                <div class="ph-copy ph-copy-center"><p>
-                  Your graduation only comes once — let's make it count. Solo portraits, family moments, or group shots with your
-                  closest friends, we've got a package that fits however you want to celebrate the day.
-                  </p>
-                </div>
-              </div>
-
+        <div class="convo-slider ph-reveal">
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/1.webp" alt="Convocation photo 1"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/2.webp" alt="Convocation photo 2"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/3.webp" alt="Convocation photo 3"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/4.webp" alt="Convocation photo 4"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/5.webp" alt="Convocation photo 5"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/6.webp" alt="Convocation photo 6"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/7.webp" alt="Convocation photo 7"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/8.webp" alt="Convocation photo 8"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/9.webp" alt="Convocation photo 9"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/10.webp" alt="Convocation photo 10"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/11.webp" alt="Convocation photo 11"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/12.webp" alt="Convocation photo 12"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/13.webp" alt="Convocation photo 13"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/14.webp" alt="Convocation photo 14"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/15.webp" alt="Convocation photo 15"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/16.webp" alt="Convocation photo 16"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/17.webp" alt="Convocation photo 17"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/18.webp" alt="Convocation photo 18"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/19.webp" alt="Convocation photo 19"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/20.webp" alt="Convocation photo 20"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/21.webp" alt="Convocation photo 21"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/22.webp" alt="Convocation photo 22"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/23.webp" alt="Convocation photo 23"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/24.webp" alt="Convocation photo 24"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/25.webp" alt="Convocation photo 25"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/26.webp" alt="Convocation photo 26"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/27.webp" alt="Convocation photo 27"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/28.webp" alt="Convocation photo 28"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/29.webp" alt="Convocation photo 29"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/30.webp" alt="Convocation photo 30"></div>
+            <div class="convo-slide"><img data-lazy="img/Photography/Convocation/31.webp" alt="Convocation photo 31"></div>
         </div>
 
-        <!--4th Row-->
-        <div class="row justify-content-center fade-slide-down">
-          <div class="col-12 text-center">
-            <div class="title"><h1 class="fontbebas">WEDDING</h1></div>
-
-            <div class="col-12 d-flex justify-content-center">
-                <div class="photo-slider">
-                  <div class="slider-item">
-                    <img src="img/Photography/photography wedding (1).webp">
-                  </div>
-
-                  <div class="slider-item">
-                    <img src="img/Photography/photography wedding (2).webp">
-                  </div>
-
-                  <div class="slider-item">
-                    <img src="img/Photography/photography wedding (3).webp">
-                  </div>
-
-                  <div class="slider-item">
-                    <img src="img/Photography/photography wedding (4).webp">
-                  </div>
-
-                  <div class="slider-item">
-                    <img src="img/Photography/photography wedding (5).webp">
-                  </div>
-
-                </div>
-              </div>
-
-              <!--<div class="col-12 d-flex justify-content-center">
-                <div class="photo-layout" style="margin:20px 0px 40px">
-                  <img src="img/Photography/photography wedding (1).webp" class="side-photo">
-                  <img src="img/Photography/photography wedding (2).webp" class="main-photo">
-                  <img src="img/Photography/photography wedding (3).webp" class="side-photo">
-                </div>
-              </div>-->
-
-              <div class="col-12 d-flex justify-content-center">
-              <div class="ph-copy ph-copy-center"> <p>
-              From quiet candid moments to the big ceremonial ones, we're there to capture it all — naturally and beautifully.
-              Tell us your style and vision, and we'll bring it to life, indoors or out.
-              </p>
-              </div>
-              </div>
-          </div>
+        <h3 class="ph-center ph-reveal" style="margin:36px 0 0; font-size:22px; font-weight:600;">Pakej Convocation</h3>
+        <div class="ph-pkg-grid">
+          <article class="ph-pkg ph-glass ph-reveal">
+            <div class="ph-script ph-pkg-name">Solo Package</div>
+            <div class="ph-price">RM115</div>
+            <ul><li>1 hour of coverage</li><li>Personal shoot only</li><li>Unlimited shots</li><li>All photos fully edited</li><li>Via Google Drive</li></ul>
+          </article>
+          <article class="ph-pkg ph-glass ph-reveal">
+            <div class="ph-script ph-pkg-name">Solo Family Package</div>
+            <div class="ph-price">RM150</div>
+            <ul><li>1 hour of coverage</li><li>Including shots with family members</li><li>Unlimited shots</li><li>All photos fully edited</li><li>Via Google Drive</li></ul>
+          </article>
+          <article class="ph-pkg ph-glass ph-reveal">
+            <div class="ph-script ph-pkg-name">Duo Package</div>
+            <div class="ph-price">RM85<small> /pax</small></div>
+            <ul><li>1 hour of coverage</li><li>Including personal shoot</li><li>Unlimited shots</li><li>All photos fully edited</li><li>Via Google Drive</li></ul>
+          </article>
+          <article class="ph-pkg ph-glass ph-reveal">
+            <div class="ph-script ph-pkg-name">Group Package</div>
+            <div>
+              <div class="ph-tier"><span>3–4 pax</span><b>RM75/pax</b></div>
+              <div class="ph-tier"><span>5–6 pax</span><b>RM65/pax</b></div>
+              <div class="ph-tier"><span>7–8 pax</span><b>RM55/pax</b></div>
+            </div>
+            <ul><li>1 hour of coverage</li><li>Including personal shoot</li><li>Unlimited shots</li><li>All photos fully edited</li><li>Via Google Drive</li></ul>
+          </article>
         </div>
+        <p class="ph-transport ph-reveal">Harga pakej <b>tidak termasuk caj transport</b>. Caj transport dikira berdasarkan lokasi dan akan dimaklumkan semasa pengesahan tempahan di WhatsApp.</p>
 
-        <!--1st Row-->
-        <div class="row justify-content-center fade-slide-down">
-          <div class="col-12 text-center">
-            <div class="title"><h1 class="fontbebas">VIDEOGRAPHY</h1></div>
-              <div class="ph-copy ph-copy-center mb-4"><p>
-              Moving pictures, real moments. Our videography team turns your event into a story worth watching —
-              from the small details to the big highlights.
-              </p></div>
-              <div class="col-12 d-flex justify-content-center">
-                <div class="video-layout">
-                <!-- Left Video -->
-                <iframe class="side-video"
-                  src="https://www.youtube.com/embed/Wj7QqsRnphk?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=Wj7QqsRnphk&rel=0"
-                  allowfullscreen>
-                </iframe>
-                <!-- Center Video -->
-                <iframe class="main-video"
-                  src="https://www.youtube.com/embed/cynbZkYtrO0?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=cynbZkYtrO0&rel=0"
-                  allowfullscreen>
-                </iframe>
-                <!-- Right Video -->
-                <iframe class="side-video"
-                  src="https://www.youtube.com/embed/jojuIbiszVY?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=jojuIbiszVY&rel=0"
-                  allowfullscreen>
-                </iframe>
-                </div>
-              </div>
+        <!-- Booking -->
+        <div class="ph-book ph-reveal" id="convoBooking">
+          <div class="ph-book-cal">
+            <h3 class="ph-script" style="margin:0 0 4px; font-size:28px;">Tempah tarikh anda</h3>
+            <p style="margin:0 0 20px; font-size:14px; color:#C9CFDD;">Pilih tarikh, kemudian slot pagi, petang atau malam.</p>
+            <div class="ph-cal-head">
+              <button type="button" class="ph-round" id="calPrev" aria-label="Bulan sebelum">&#8249;</button>
+              <div id="calMonth" style="font-weight:600; font-size:18px;" aria-live="polite"></div>
+              <button type="button" class="ph-round" id="calNext" aria-label="Bulan seterusnya">&#8250;</button>
+            </div>
+            <div class="ph-dow"><div>Isn</div><div>Sel</div><div>Rab</div><div>Kha</div><div>Jum</div><div>Sab</div><div>Ahd</div></div>
+            <div class="ph-days" id="calDays"></div>
+            <div class="ph-legend">
+              <span><i style="background:#7EE0B0"></i>Ada slot</span>
+              <span><i style="background:#F5C26B"></i>Hampir penuh</span>
+              <span><i style="background:#6B7488"></i>Penuh</span>
             </div>
           </div>
-        </div>
-
-        <!--2nd Row-->
-        <div class="row justify-content-center fade-slide-down">
-            <div class="row align-items-center" style="padding-top: 60px;">
-              
-              <div class="col-lg-4 d-flex justify-content-center" >
-                <div class="video-photograph-1" style="float: none;">
-                  <div class="video-layout">
-                    <iframe class="main-video"
-                        src="https://www.youtube.com/embed/aDalf_oH46I?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=aDalf_oH46I&rel=0"
-                        allowfullscreen>
-                    </iframe>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-lg-8 hero-text d-flex flex-column justify-content-center">
-                <h1 class="fontbebas image-title">COMMERCIAL PRODUCT</h1>
-                <p class="ph-copy">
-                  Make your products pop. We create eye-catching visuals tailored to your brand —
-                  perfect for social media, websites, and ads. Tell us your concept, and we'll handle the rest.
-                </p>
-              </div>
-              
+          <div class="ph-book-side">
+            <div>
+              <span class="ph-label">Tarikh dipilih</span>
+              <div id="selLabel" style="font-size:20px; font-weight:600;">Belum dipilih</div>
             </div>
+            <div>
+              <span class="ph-label">Slot</span>
+              <div class="ph-slots" id="slotBtns">
+                <button type="button" class="ph-slot" data-slot="pagi" disabled>Pagi</button>
+                <button type="button" class="ph-slot" data-slot="petang" disabled>Petang</button>
+                <button type="button" class="ph-slot" data-slot="malam" disabled>Malam</button>
+              </div>
+            </div>
+            <div>
+              <label class="ph-label" for="pkgSelect">Pakej</label>
+              <select class="ph-select" id="pkgSelect">
+                <option value="solo">Solo — RM115</option>
+                <option value="family">Solo Family — RM150</option>
+                <option value="duo">Duo — RM85/pax (2 pax)</option>
+                <option value="group">Group — 3 hingga 8 pax</option>
+              </select>
+            </div>
+            <div id="paxBox" hidden>
+              <span class="ph-label">Bilangan pax</span>
+              <div class="ph-pax">
+                <button type="button" class="ph-round" id="paxDown" aria-label="Kurang pax">&minus;</button>
+                <div class="ph-pax-n" id="paxN">3</div>
+                <button type="button" class="ph-round" id="paxUp" aria-label="Tambah pax">+</button>
+                <div id="paxRate" style="font-size:14px; color:#C9CFDD;">RM75/pax</div>
+              </div>
+            </div>
+            <div class="ph-total"><span>Anggaran harga</span><b id="totalPrice">RM115</b></div>
+            <a href="#" target="_blank" rel="noopener" class="ph-wa" id="waBtn" hidden>WhatsApp sekarang</a>
+            <div class="ph-wa-off" id="waOff">Pilih tarikh &amp; slot dahulu</div>
+            <p class="ph-small">Tidak termasuk caj transport. Tempahan disahkan selepas kami balas di WhatsApp.</p>
           </div>
         </div>
+      </section>
 
-        <!--2nd Row-->
-        <div class="row justify-content-center fade-slide-down">
-          <div class="row align-items-center" style="padding-top: 80px;">
-
-            <div class="col-lg-8 hero-text d-flex flex-column justify-content-center">
-              <div>
-                <h1 class="fontbebas image-title-2">CONTENT CREATION</h1>
-                <p class="ph-copy">
-                  No time to handle social media? We've got you — from planning and shooting to captions
-                  and posting, all done organically with zero paid ads, so your growth feels real.
-                </p>
-              </div>
-            </div>
-            <div class="col-lg-4 d-flex justify-content-center">
-              <div class="video-photograph">
-                <div class="video-layout">
-                <iframe class="main-video"
-                    src="https://www.youtube.com/embed/3ag3VABPFTI?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&loop=1&playlist=3ag3VABPFTI&rel=0"
-                    allowfullscreen>
-                </iframe>
-                </div>
-              </div>
-            </div>
-          </div>
+      <!-- WEDDING -->
+      <section id="wedding" class="ph-wrap ph-section">
+        <div class="ph-center ph-reveal">
+          <h2 class="ph-display ph-h2">Wedding</h2>
+          <p class="ph-sub" style="margin-top:10px !important;">From quiet candid moments to the big ceremonial ones, we're there to capture it all, naturally and beautifully. Tell us your style and vision, and we'll bring it to life, indoors or out.</p>
         </div>
-
-        <!--5th Row-->
-        <div class="row justify-content-center fade-slide-down">
-          <div class="row">
-          <div class="title"><h1 class="fontbebas2">10 Camp Cerita Kita Event</h1></div>
-            <div class="col-lg-12">
-              <div class="section-heading">
-                <div class="video-container">
-                  <iframe src="https://www.youtube.com/embed/3I0sfI_GFx4?autoplay=1&controls=0&mute=1&loop=1&playlist=3I0sfI_GFx4"
-                    title="YouTube video player" 
-                    frameborder="0" 
-                    allow="autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                  </iframe>
-                </div>
-              </div>
-            </div>
-          </div>
-        
-          <div class="container-fluid ">
-          <div class="title"><h1 class="fontbebas2">10 Camp - The Great Outdoor Expo</h1></div>
-            <div class="projects-grid" style="margin: 0 80px 60px;">
-              <div class="project-card">
-                <img src="img/Photography/photography 10 camp (1).webp" alt="project">
-              </div>
-              <div class="project-card">
-                <img src="img/Photography/photography 10 camp (2).webp" alt="project">
-              </div>
-              <div class="project-card">
-                <img src="img/Photography/photography 10 camp (3).webp" alt="project">
-              </div>
-            </div>
-          </div>
-
+        <div class="ph-masonry">
+          <button type="button" class="ph-shot ph-reveal" data-lb="wedding"><img src="img/Photography/photography wedding (1).webp" alt="Wedding photo 1" loading="lazy"></button>
+          <button type="button" class="ph-shot ph-reveal" data-lb="wedding"><img src="img/Photography/photography wedding (2).webp" alt="Wedding photo 2" loading="lazy"></button>
+          <button type="button" class="ph-shot ph-reveal" data-lb="wedding"><img src="img/Photography/photography wedding (3).webp" alt="Wedding photo 3" loading="lazy"></button>
+          <button type="button" class="ph-shot ph-reveal" data-lb="wedding"><img src="img/Photography/photography wedding (4).webp" alt="Wedding photo 4" loading="lazy"></button>
+          <button type="button" class="ph-shot ph-reveal" data-lb="wedding"><img src="img/Photography/photography wedding (5).webp" alt="Wedding photo 5" loading="lazy"></button>
         </div>
+        <p class="ph-note">Tekan gambar untuk lihat skrin penuh</p>
+      </section>
+
+      <!-- VIDEOGRAPHY -->
+      <section id="videography" class="ph-wrap ph-section">
+        <div class="ph-center ph-reveal">
+          <h2 class="ph-display ph-h2">Videography</h2>
+          <p class="ph-sub" style="margin-top:10px !important;">Moving pictures, real moments. Our videography team turns your event into a story worth watching, from the small details to the big highlights.</p>
+        </div>
+        <div class="ph-vids">
+          <button type="button" class="ph-vid ph-reveal" data-yt="Wj7QqsRnphk" aria-label="Main video 1"><img src="https://i.ytimg.com/vi/Wj7QqsRnphk/hqdefault.jpg" alt="" loading="lazy"><span class="ph-play"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0B1020"><path d="M8 5v14l11-7z"></path></svg></span></span></button>
+          <button type="button" class="ph-vid ph-reveal" data-yt="cynbZkYtrO0" aria-label="Main video 2"><img src="https://i.ytimg.com/vi/cynbZkYtrO0/hqdefault.jpg" alt="" loading="lazy"><span class="ph-play"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0B1020"><path d="M8 5v14l11-7z"></path></svg></span></span></button>
+          <button type="button" class="ph-vid ph-reveal" data-yt="jojuIbiszVY" aria-label="Main video 3"><img src="https://i.ytimg.com/vi/jojuIbiszVY/hqdefault.jpg" alt="" loading="lazy"><span class="ph-play"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0B1020"><path d="M8 5v14l11-7z"></path></svg></span></span></button>
+        </div>
+      </section>
+
+      <!-- COMMERCIAL & CONTENT -->
+      <section id="commercial" class="ph-wrap ph-section">
+        <div class="ph-duo">
+          <article class="ph-duo-card ph-glass ph-reveal">
+            <button type="button" class="ph-vid ph-reveal" data-yt="aDalf_oH46I" aria-label="Main video Commercial Product"><img src="https://i.ytimg.com/vi/aDalf_oH46I/hqdefault.jpg" alt="" loading="lazy"><span class="ph-play"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0B1020"><path d="M8 5v14l11-7z"></path></svg></span></span></button>
+            <div>
+              <h2 class="ph-display">Commercial Product</h2>
+              <p>Make your products pop. We create eye-catching visuals tailored to your brand, perfect for social media, websites and ads. Tell us your concept, and we'll handle the rest.</p>
+            </div>
+          </article>
+          <article class="ph-duo-card ph-glass ph-reveal">
+            <button type="button" class="ph-vid ph-reveal" data-yt="3ag3VABPFTI" aria-label="Main video Content Creation"><img src="https://i.ytimg.com/vi/3ag3VABPFTI/hqdefault.jpg" alt="" loading="lazy"><span class="ph-play"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0B1020"><path d="M8 5v14l11-7z"></path></svg></span></span></button>
+            <div>
+              <h2 class="ph-display">Content Creation</h2>
+              <p>No time to handle social media? From planning and shooting to captions and posting, all done organically with zero paid ads, so your growth feels real.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- EVENT -->
+      <section id="event" class="ph-wrap ph-section">
+        <div class="ph-center ph-reveal">
+          <h2 class="ph-display ph-h2" style="font-size:clamp(36px,5vw,60px);">10 Camp Cerita Kita Event</h2>
+        </div>
+        <button type="button" class="ph-vid ph-reveal ph-vid-wide" data-yt="3I0sfI_GFx4" aria-label="Main video 10 Camp Cerita Kita Event"><img src="https://i.ytimg.com/vi/3I0sfI_GFx4/hqdefault.jpg" alt="" loading="lazy"><span class="ph-play"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0B1020"><path d="M8 5v14l11-7z"></path></svg></span></span></button>
+        <div class="ph-center ph-reveal" style="margin-top:72px;">
+          <h2 class="ph-display ph-h2" style="font-size:clamp(36px,5vw,60px);">10 Camp — The Great Outdoor Expo</h2>
+        </div>
+        <div class="ph-grid3">
+          <button type="button" class="ph-shot ph-reveal" data-lb="event"><img src="img/Photography/photography 10 camp (1).webp" alt="10 Camp Great Outdoor Expo photo 1" loading="lazy"></button>
+          <button type="button" class="ph-shot ph-reveal" data-lb="event"><img src="img/Photography/photography 10 camp (2).webp" alt="10 Camp Great Outdoor Expo photo 2" loading="lazy"></button>
+          <button type="button" class="ph-shot ph-reveal" data-lb="event"><img src="img/Photography/photography 10 camp (3).webp" alt="10 Camp Great Outdoor Expo photo 3" loading="lazy"></button>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="ph-cta ph-reveal">
+        <div style="flex:1 1 420px; min-width:0;">
+          <h2>Ada event nak dirakam? Jom bincang.</h2>
+          <p>WhatsApp +60 12-306 0098</p>
+        </div>
+        <a href="https://wa.me/60123060098?text=Hi%20Dakwat%2C%20saya%20nak%20tanya%20pasal%20photography" target="_blank" rel="noopener">WhatsApp sekarang</a>
+      </section>
+
+      <!-- Lightbox -->
+      <div class="ph-lb" id="phLightbox" role="dialog" aria-modal="true" aria-label="Gambar skrin penuh">
+        <button type="button" class="lb-close" aria-label="Tutup">&times;</button>
+        <button type="button" class="lb-prev" aria-label="Gambar sebelum">&#8249;</button>
+        <img src="" alt="">
+        <button type="button" class="lb-next" aria-label="Gambar seterusnya">&#8250;</button>
+      </div>
+
     </div>
+
   </div>
 
   <footer>
@@ -471,41 +508,16 @@ https://templatemo.com/tm-560-astro-motion
 <script>
 $(document).ready(function(){
 
-  $('.photo-slider').slick({
-    centerMode: true,
-    centerPadding: '120px',
-    slidesToShow: 3,
-
-    infinite: true,
-    speed: 500,
-
-    prevArrow:
-      '<button class="custom-arrow prev-arrow">&#10094;</button>',
-
-    nextArrow:
-      '<button class="custom-arrow next-arrow">&#10095;</button>',
-
-    responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1,
-          centerPadding: '40px'
-        }
-      }
-    ]
-  });
-
-  // Convocation gallery: auto-advances one photo at a time, loops forever,
-  // swipeable, and pauses while the customer is pressing/holding it.
+  // Convocation gallery: auto-advances, loops forever, swipeable, pauses while held.
   var $convoSlider = $('.convo-slider');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   $convoSlider.slick({
     centerMode: true,
     centerPadding: '60px',
     slidesToShow: 3,
     slidesToScroll: 1,
     infinite: true,
-    autoplay: true,
+    autoplay: !reduceMotion,
     autoplaySpeed: 2200,
     speed: 600,
     cssEase: 'ease-in-out',
@@ -516,32 +528,240 @@ $(document).ready(function(){
     arrows: true,
     dots: false,
     lazyLoad: 'ondemand',
-    prevArrow:
-      '<button class="custom-arrow prev-arrow">&#10094;</button>',
-    nextArrow:
-      '<button class="custom-arrow next-arrow">&#10095;</button>',
+    prevArrow: '<button class="custom-arrow prev-arrow" aria-label="Gambar sebelum">&#10094;</button>',
+    nextArrow: '<button class="custom-arrow next-arrow" aria-label="Gambar seterusnya">&#10095;</button>',
     responsive: [
-      {
-        breakpoint: 768,
-        settings: {
-          slidesToShow: 1,
-          centerPadding: '40px'
-        }
-      }
+      { breakpoint: 768, settings: { slidesToShow: 1, centerPadding: '40px' } }
     ]
   });
-
-  // Hold-to-pause on touch devices: pause while pressed, resume shortly after release.
-  $convoSlider.on('touchstart mousedown', function () {
-    $convoSlider.slick('slickPause');
-  });
+  $convoSlider.on('touchstart mousedown', function () { $convoSlider.slick('slickPause'); });
   $convoSlider.on('touchend mouseup', function () {
-    setTimeout(function () {
-      $convoSlider.slick('slickPlay');
-    }, 1200);
+    if (reduceMotion) return;
+    setTimeout(function () { $convoSlider.slick('slickPlay'); }, 1200);
   });
 
 });
+
+// ---------- Scroll reveal: each block fades up when it reaches the screen ----------
+(function () {
+  var items = document.querySelectorAll('.ph-page .ph-reveal');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return; // stays visible
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.remove('ph-hide');
+        io.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  var vh = window.innerHeight;
+  items.forEach(function (el) {
+    // Only hide what is still below the fold, so nothing on screen flickers.
+    if (el.getBoundingClientRect().top > vh * 0.92) {
+      el.classList.add('ph-hide');
+      // Stagger siblings in the same row/grid a little.
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('ph-reveal'); });
+      var i = sibs.indexOf(el);
+      if (i > 0) el.style.transitionDelay = Math.min(i, 4) * 0.1 + 's';
+      io.observe(el);
+    }
+  });
+})();
+
+// ---------- Lightbox for wedding & event photos ----------
+(function () {
+  var lb = document.getElementById('phLightbox');
+  if (!lb) return;
+  var img = lb.querySelector('img');
+  var group = [], idx = 0, lastFocus = null;
+  function show(i) {
+    idx = (i + group.length) % group.length;
+    var src = group[idx].querySelector('img');
+    img.src = src.getAttribute('src');
+    img.alt = src.alt;
+  }
+  function open(btn) {
+    group = Array.prototype.slice.call(document.querySelectorAll('.ph-shot[data-lb="' + btn.getAttribute('data-lb') + '"]'));
+    lastFocus = btn;
+    show(group.indexOf(btn));
+    lb.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    lb.querySelector('.lb-close').focus();
+  }
+  function close() {
+    lb.classList.remove('is-open');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('.ph-shot').forEach(function (b) {
+    b.addEventListener('click', function () { open(b); });
+  });
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.querySelector('.lb-prev').addEventListener('click', function () { show(idx - 1); });
+  lb.querySelector('.lb-next').addEventListener('click', function () { show(idx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  // Swipe on phones
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
+})();
+
+// ---------- YouTube videos load only when tapped (keeps the page fast on phones) ----------
+document.querySelectorAll('.ph-vid[data-yt]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    if (btn.querySelector('iframe')) return;
+    var id = btn.getAttribute('data-yt');
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=' + id;
+    f.title = btn.getAttribute('aria-label') || 'Video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    btn.appendChild(f);
+    btn.style.cursor = 'default';
+  });
+});
+</script>
+
+<!-- ---------- Convocation booking calendar (reads slots marked in convo_admin.html) ---------- -->
+<script type="module">
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyC6Laa9uAGqUPYPVaAKLeapG-8Ug-Qbh6A",
+    authDomain: "order-tracking-c30b6.firebaseapp.com",
+    databaseURL: "https://order-tracking-c30b6-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "order-tracking-c30b6",
+    storageBucket: "order-tracking-c30b6.firebasestorage.app",
+    messagingSenderId: "1080839508794",
+    appId: "1:1080839508794:web:1109c20b6bbe4d8d823603"
+  };
+
+  const WA_NUMBER = "60123060098";
+  const MONTHS = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+  const DAYS = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+  const SLOTS = { pagi: 'Pagi', petang: 'Petang', malam: 'Malam' };
+  const MAX_MONTHS_AHEAD = 11;
+
+  const el = (id) => document.getElementById(id);
+  const calDays = el('calDays'), calMonth = el('calMonth'), calPrev = el('calPrev'), calNext = el('calNext');
+  const selLabelEl = el('selLabel'), slotBtns = document.querySelectorAll('#slotBtns .ph-slot');
+  const pkgSelect = el('pkgSelect'), paxBox = el('paxBox'), paxN = el('paxN'), paxRate = el('paxRate');
+  const totalEl = el('totalPrice'), waBtn = el('waBtn'), waOff = el('waOff');
+
+  let booked = {};          // { 'YYYY-MM-DD': { pagi:true, petang:true, malam:true } }
+  let monthOffset = 0, sel = null, slot = null, pax = 3;
+
+  const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const takenList = (key) => Object.keys(SLOTS).filter((s) => booked[key] && booked[key][s] === true);
+  const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+
+  function labelFor(key) {
+    const p = key.split('-'); const d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function renderCalendar() {
+    const t = today();
+    const first = new Date(t.getFullYear(), t.getMonth() + monthOffset, 1);
+    const daysIn = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const lead = (first.getDay() + 6) % 7;
+    calMonth.textContent = MONTHS[first.getMonth()] + ' ' + first.getFullYear();
+    calPrev.disabled = monthOffset === 0;
+    calNext.disabled = monthOffset >= MAX_MONTHS_AHEAD;
+    calDays.innerHTML = '';
+    for (let i = 0; i < lead; i++) {
+      const b = document.createElement('div'); b.className = 'ph-day is-blank'; calDays.appendChild(b);
+    }
+    for (let d = 1; d <= daysIn; d++) {
+      const date = new Date(first.getFullYear(), first.getMonth(), d);
+      const key = ymd(date);
+      const taken = takenList(key).length;
+      const past = date < t;
+      const full = taken >= 3;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ph-day' + (past ? ' is-past' : '') + (full && !past ? ' is-full' : '') + (taken > 0 && !full ? ' is-partial' : '') + (sel === key ? ' is-sel' : '');
+      b.innerHTML = '<span>' + d + '</span><i></i>';
+      b.setAttribute('aria-label', d + ' ' + MONTHS[first.getMonth()] + (full ? ', penuh' : (taken > 0 ? ', hampir penuh' : '')));
+      if (sel === key) b.setAttribute('aria-pressed', 'true');
+      b.disabled = past || full;
+      b.addEventListener('click', () => { sel = key; slot = null; render(); });
+      calDays.appendChild(b);
+    }
+  }
+
+  function renderSide() {
+    // A date can become full while the customer is looking (admin update): drop it.
+    if (sel && takenList(sel).length >= 3) { sel = null; slot = null; }
+    if (sel && slot && takenList(sel).indexOf(slot) !== -1) slot = null;
+
+    selLabelEl.textContent = sel ? labelFor(sel) : 'Belum dipilih';
+    const taken = sel ? takenList(sel) : [];
+    slotBtns.forEach((btn) => {
+      const id = btn.getAttribute('data-slot');
+      const isTaken = taken.indexOf(id) !== -1;
+      btn.disabled = !sel || isTaken;
+      btn.classList.toggle('is-taken', isTaken);
+      btn.classList.toggle('is-on', slot === id);
+      btn.setAttribute('aria-pressed', slot === id ? 'true' : 'false');
+      btn.textContent = SLOTS[id] + (isTaken ? ' (penuh)' : '');
+    });
+
+    const pkg = pkgSelect.value;
+    paxBox.hidden = pkg !== 'group';
+    const perPax = pax <= 4 ? 75 : (pax <= 6 ? 65 : 55);
+    paxN.textContent = pax;
+    paxRate.textContent = 'RM' + perPax + '/pax';
+    let total = 115, pkgName = 'Solo Package';
+    if (pkg === 'family') { total = 150; pkgName = 'Solo Family Package'; }
+    if (pkg === 'duo') { total = 170; pkgName = 'Duo Package (2 pax)'; }
+    if (pkg === 'group') { total = perPax * pax; pkgName = 'Group Package (' + pax + ' pax, RM' + perPax + '/pax)'; }
+    totalEl.textContent = 'RM' + total;
+
+    const ready = !!(sel && slot);
+    waBtn.hidden = !ready;
+    waOff.hidden = ready;
+    if (ready) {
+      const msg = 'Hi Dakwat, saya nak tempah Convocation Photography:\n'
+        + 'Pakej: ' + pkgName + '\n'
+        + 'Tarikh: ' + labelFor(sel) + '\n'
+        + 'Slot: ' + SLOTS[slot] + '\n'
+        + 'Anggaran harga: RM' + total + ' (tidak termasuk caj transport)';
+      waBtn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+    }
+  }
+
+  function render() { renderCalendar(); renderSide(); }
+
+  calPrev.addEventListener('click', () => { if (monthOffset > 0) { monthOffset--; renderCalendar(); } });
+  calNext.addEventListener('click', () => { if (monthOffset < MAX_MONTHS_AHEAD) { monthOffset++; renderCalendar(); } });
+  slotBtns.forEach((btn) => btn.addEventListener('click', () => { slot = btn.getAttribute('data-slot'); renderSide(); }));
+  pkgSelect.addEventListener('change', renderSide);
+  el('paxDown').addEventListener('click', () => { pax = Math.max(3, pax - 1); renderSide(); });
+  el('paxUp').addEventListener('click', () => { pax = Math.min(8, pax + 1); renderSide(); });
+
+  // Draw the calendar straight away, then load booked dates from Firebase.
+  render();
+  try {
+    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js");
+    const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js");
+    const db = getDatabase(initializeApp(FIREBASE_CONFIG, "convoBooking"));
+    onValue(ref(db, 'convo_bookings'), (snap) => {
+      booked = snap.val() || {};
+      render();
+    }, (err) => console.error('Gagal baca tarikh booking:', err));
+  } catch (err) {
+    console.error('Firebase tidak dapat dimuat:', err);
+  }
 </script>
 
 

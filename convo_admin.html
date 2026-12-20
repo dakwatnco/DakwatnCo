@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dakwat | Convocation Booking Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="img/Logo Dakwat Small.webp" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0b1220; color: #F4F1EA; font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; line-height: 1.55; min-height: 100vh; }
+    button { font: inherit; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 32px 24px 56px; }
+    .card { background: #121b2e; border: 1px solid #22304d; border-radius: 24px; padding: 24px; }
+    .script { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 500; }
+    .label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #9FD8F5; }
+    .muted { color: #9FB0C8; }
+
+    /* PIN gate */
+    #pinGate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .pin-card { background: #fff; color: #111; border-radius: 20px; padding: 36px 28px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    .pin-card h1 { font-size: 22px; margin: 0 0 4px; }
+    #pinInput { width: 100%; letter-spacing: 10px; font-size: 24px; text-align: center; font-weight: 700; padding: 10px; border: 1px solid #ccc; border-radius: 12px; margin-top: 16px; }
+    #pinError { font-size: 13px; color: #d9363e; min-height: 20px; margin: 8px 0; }
+    #pinSubmitBtn { width: 100%; min-height: 48px; border: 0; border-radius: 999px; background: #111; color: #fff; font-weight: 700; cursor: pointer; }
+
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+    header h1 { margin: 4px 0 0; font-size: clamp(28px, 4vw, 36px); line-height: 1.1; }
+    .pill { border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; }
+    .pill-green { background: rgba(126,224,176,.12); border: 1px solid rgba(126,224,176,.35); color: #A7F0CC; }
+    .pill-plain { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+    .pill-warn { background: rgba(245,194,107,.12); border: 1px solid rgba(245,194,107,.4); color: #F5C26B; }
+    .top-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .top-links a { color: #C3E8FC; font-size: 13px; }
+
+    .layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+    .cal { flex: 999 1 560px; min-width: 0; }
+    .side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+    .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .round { width: 44px; height: 44px; border-radius: 999px; border: 1px solid #2c3b5c; background: transparent; color: #F4F1EA; font-size: 18px; cursor: pointer; }
+    .round:disabled { opacity: .35; cursor: default; }
+    .dow, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .dow { text-align: center; font-size: 12px; font-weight: 600; color: #9FB0C8; margin-bottom: 6px; }
+    .day { height: 62px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 600; background: #18233b; color: #F4F1EA; border: 1px solid #22304d; cursor: pointer; }
+    .day:hover { border-color: #4b6491; }
+    .day .dots { display: flex; gap: 3px; }
+    .day .dots i { width: 7px; height: 7px; border-radius: 99px; background: #3B4A68; display: block; }
+    .day .dots i.on { background: #FF8A80; }
+    .day.full { background: rgba(255,138,128,.12); color: #FFB4AD; border-color: rgba(255,138,128,.35); }
+    .day.past { background: transparent; color: #4E5770; border-color: transparent; }
+    .day.blank { visibility: hidden; }
+    .day.sel { background: linear-gradient(180deg,#ffffff,#c3e8fc); color: #0B1020; border-color: #fff; }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; font-size: 12px; color: #C9CFDD; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 8px; height: 8px; border-radius: 99px; display: inline-block; }
+
+    .slot { min-height: 56px; border-radius: 16px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 600; cursor: pointer; color: #F4F1EA; background: #18233b; border: 1px solid #2c3b5c; width: 100%; }
+    .slot .chip { font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: rgba(126,224,176,.15); color: #A7F0CC; }
+    .slot.on { background: rgba(255,138,128,.12); border-color: rgba(255,138,128,.45); }
+    .slot.on .chip { background: #FF8A80; color: #2a0b08; }
+    .slot:disabled { opacity: .45; cursor: default; }
+    .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .btn-close { min-height: 46px; border-radius: 14px; border: 1px solid rgba(255,138,128,.45); background: rgba(255,138,128,.1); color: #FFB4AD; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .btn-open { min-height: 46px; border-radius: 14px; border: 1px solid #2c3b5c; background: transparent; color: #F4F1EA; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .btn-close:disabled, .btn-open:disabled { opacity: .45; cursor: default; }
+
+    .up-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #1e2a44; font-size: 14px; }
+    .up-row button { background: none; border: 0; color: #F4F1EA; padding: 0; cursor: pointer; text-align: left; font-size: 14px; }
+    .up-row button:hover { color: #C3E8FC; text-decoration: underline; }
+    .up-row b { color: #FFB4AD; font-weight: 600; }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 20px 14px 40px; }
+      .card { padding: 18px 14px; }
+      .day { height: 52px; border-radius: 10px; font-size: 14px; }
+      .dow, .days { gap: 4px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="pinGate">
+    <div class="pin-card">
+      <img src="img/Logo Dakwat Small.webp" alt="" style="width:48px; margin-bottom:14px;">
+      <h1>Convocation Booking Admin</h1>
+      <p style="margin:0; color:#666; font-size:14px;">Masukkan PIN untuk teruskan.</p>
+      <label for="pinInput" style="position:absolute; left:-9999px;">PIN</label>
+      <input type="password" inputmode="numeric" maxlength="6" id="pinInput" placeholder="••••" autocomplete="off">
+      <p id="pinError" aria-live="polite"></p>
+      <button type="button" id="pinSubmitBtn">Masuk</button>
+    </div>
+  </div>
+
+  <div class="wrap" id="adminContent" hidden>
+    <header>
+      <div>
+        <div class="muted" style="font-size:13px;">Staff sahaja · dilindungi PIN</div>
+        <h1 class="script">Convocation Booking Admin</h1>
+      </div>
+      <div class="top-links">
+        <span class="pill pill-green" id="countPill">Slot booked bulan ni: 0</span>
+        <span class="pill pill-plain" id="savePill">Disimpan automatik</span>
+        <a href="photography.html#convocation" target="_blank" rel="noopener">Lihat page customer ›</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="card cal">
+        <div class="cal-head">
+          <button type="button" class="round" id="calPrev" aria-label="Bulan sebelum">&#8249;</button>
+          <div id="calMonth" style="font-weight:600; font-size:18px;" aria-live="polite"></div>
+          <button type="button" class="round" id="calNext" aria-label="Bulan seterusnya">&#8250;</button>
+        </div>
+        <div class="dow"><div>Isn</div><div>Sel</div><div>Rab</div><div>Kha</div><div>Jum</div><div>Sab</div><div>Ahd</div></div>
+        <div class="days" id="calDays"></div>
+        <div class="legend">
+          <span>Titik kecil = Pagi · Petang · Malam</span>
+          <span><i style="background:#FF8A80"></i>Booked</span>
+          <span><i style="background:#3B4A68"></i>Kosong</span>
+        </div>
+      </div>
+
+      <div class="card side">
+        <div>
+          <div class="label">Tarikh dipilih</div>
+          <div id="selLabel" style="font-size:20px; font-weight:600; margin-top:4px;">Pilih tarikh di kalendar</div>
+        </div>
+        <button type="button" class="slot" data-slot="pagi" disabled><span>Pagi</span><span class="chip">Kosong</span></button>
+        <button type="button" class="slot" data-slot="petang" disabled><span>Petang</span><span class="chip">Kosong</span></button>
+        <button type="button" class="slot" data-slot="malam" disabled><span>Malam</span><span class="chip">Kosong</span></button>
+        <div class="two">
+          <button type="button" class="btn-close" id="closeDay" disabled>Tutup sehari</button>
+          <button type="button" class="btn-open" id="openDay" disabled>Buka semua</button>
+        </div>
+        <p class="muted" style="margin:0; font-size:13px;">Tekan slot untuk tukar antara Kosong dan Booked. Customer terus nampak perubahan di page Photography.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <h2 style="margin:0 0 12px; font-size:18px; font-weight:600;">Slot booked akan datang</h2>
+      <div id="upcoming"><p class="muted" style="margin:0;">Memuatkan…</p></div>
+    </div>
+  </div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+  import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
+
+  const app = initializeApp({
+    apiKey: "AIzaSyC6Laa9uAGqUPYPVaAKLeapG-8Ug-Qbh6A",
+    authDomain: "order-tracking-c30b6.firebaseapp.com",
+    databaseURL: "https://order-tracking-c30b6-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "order-tracking-c30b6",
+    storageBucket: "order-tracking-c30b6.firebasestorage.app",
+    messagingSenderId: "1080839508794",
+    appId: "1:1080839508794:web:1109c20b6bbe4d8d823603"
+  });
+  const db = getDatabase(app);
+
+  // ---------------- PIN GATE ----------------
+  const ADMIN_PIN = "2002"; // Tukar nombor ni jika perlu
+  const SESSION_KEY = "dakwat_convo_admin_unlocked";
+  const pinGate = document.getElementById('pinGate');
+  const adminContent = document.getElementById('adminContent');
+  const pinInput = document.getElementById('pinInput');
+  const pinError = document.getElementById('pinError');
+  let started = false;
+
+  function unlock() {
+    try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+    pinGate.hidden = true;
+    pinGate.style.display = 'none';
+    adminContent.hidden = false;
+    if (!started) { started = true; start(); }
+  }
+  function tryPin() {
+    if (pinInput.value.trim() === ADMIN_PIN) unlock();
+    else { pinError.textContent = 'PIN salah, cuba lagi.'; pinInput.value = ''; pinInput.focus(); }
+  }
+  document.getElementById('pinSubmitBtn').addEventListener('click', tryPin);
+  pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryPin(); });
+  let unlocked = false;
+  try { unlocked = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) {}
+  if (unlocked) unlock(); else pinInput.focus();
+
+  // ---------------- CALENDAR ----------------
+  const MONTHS = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+  const DAYS = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+  const IDS = ['pagi', 'petang', 'malam'];
+  const NAMES = { pagi: 'Pagi', petang: 'Petang', malam: 'Malam' };
+  const $ = (id) => document.getElementById(id);
+  const slotBtns = document.querySelectorAll('.slot');
+
+  let booked = {};   // { 'YYYY-MM-DD': { pagi:true, petang:true, malam:true } }
+  let monthOffset = 0, sel = null;
+
+  const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+  const isOn = (key, id) => !!(booked[key] && booked[key][id] === true);
+  const labelFor = (key, withYear) => {
+    const p = key.split('-'); const d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + (withYear ? ' ' + d.getFullYear() : '');
+  };
+
+  function renderCalendar() {
+    const t = today();
+    const first = new Date(t.getFullYear(), t.getMonth() + monthOffset, 1);
+    const daysIn = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    const lead = (first.getDay() + 6) % 7;
+    $('calMonth').textContent = MONTHS[first.getMonth()] + ' ' + first.getFullYear();
+    $('calPrev').disabled = monthOffset <= -2;
+    $('calNext').disabled = monthOffset >= 12;
+    const days = $('calDays');
+    days.innerHTML = '';
+    let count = 0;
+    for (let i = 0; i < lead; i++) { const b = document.createElement('div'); b.className = 'day blank'; days.appendChild(b); }
+    for (let d = 1; d <= daysIn; d++) {
+      const date = new Date(first.getFullYear(), first.getMonth(), d);
+      const key = ymd(date);
+      const on = IDS.map((id) => isOn(key, id));
+      const n = on.filter(Boolean).length;
+      count += n;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day' + (date < t ? ' past' : '') + (n === 3 ? ' full' : '') + (sel === key ? ' sel' : '');
+      b.innerHTML = '<span>' + d + '</span><span class="dots">' + on.map((x) => '<i class="' + (x ? 'on' : '') + '"></i>').join('') + '</span>';
+      b.setAttribute('aria-label', d + ' ' + MONTHS[first.getMonth()] + ': ' + (n === 0 ? 'semua kosong' : (n === 3 ? 'penuh' : IDS.filter((id, i) => on[i]).map((id) => NAMES[id]).join(', ') + ' booked')));
+      b.addEventListener('click', () => { sel = key; render(); });
+      days.appendChild(b);
+    }
+    $('countPill').textContent = 'Slot booked bulan ni: ' + count;
+  }
+
+  function renderSide() {
+    $('selLabel').textContent = sel ? labelFor(sel, true) : 'Pilih tarikh di kalendar';
+    slotBtns.forEach((btn) => {
+      const id = btn.getAttribute('data-slot');
+      const on = sel ? isOn(sel, id) : false;
+      btn.disabled = !sel;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.querySelector('.chip').textContent = on ? 'Booked' : 'Kosong';
+    });
+    $('closeDay').disabled = !sel;
+    $('openDay').disabled = !sel;
+  }
+
+  function renderUpcoming() {
+    const todayKey = ymd(today());
+    const keys = Object.keys(booked).filter((k) => k >= todayKey && IDS.some((id) => isOn(k, id))).sort();
+    const box = $('upcoming');
+    if (!keys.length) { box.innerHTML = '<p class="muted" style="margin:0;">Tiada slot booked lagi.</p>'; return; }
+    box.innerHTML = '';
+    keys.forEach((k) => {
+      const on = IDS.filter((id) => isOn(k, id));
+      const row = document.createElement('div');
+      row.className = 'up-row';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = labelFor(k, false);
+      btn.addEventListener('click', () => {
+        const p = k.split('-'); const t = today();
+        monthOffset = (+p[0] - t.getFullYear()) * 12 + (+p[1] - 1 - t.getMonth());
+        sel = k; render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      const b = document.createElement('b');
+      b.textContent = on.length === 3 ? 'Penuh sehari' : on.map((id) => NAMES[id]).join(', ');
+      row.appendChild(btn); row.appendChild(b);
+      box.appendChild(row);
+    });
+  }
+
+  function render() { renderCalendar(); renderSide(); renderUpcoming(); }
+
+  function flash(text, cls) {
+    const pill = $('savePill');
+    pill.textContent = text;
+    pill.className = 'pill ' + (cls || 'pill-plain');
+  }
+
+  // Write the chosen slots for one date. An empty day is removed from the database.
+  function saveDay(key, slots) {
+    const data = {};
+    IDS.forEach((id) => { if (slots[id]) data[id] = true; });
+    const r = ref(db, 'convo_bookings/' + key);
+    flash('Menyimpan…');
+    const job = Object.keys(data).length ? set(r, data) : remove(r);
+    job.then(() => flash('Disimpan automatik'))
+       .catch((err) => { console.error(err); flash('Gagal simpan, cuba lagi', 'pill-warn'); alert('Gagal simpan. Semak internet dan cuba lagi.'); });
+  }
+
+  slotBtns.forEach((btn) => btn.addEventListener('click', () => {
+    if (!sel) return;
+    const id = btn.getAttribute('data-slot');
+    const cur = {}; IDS.forEach((x) => { cur[x] = isOn(sel, x); });
+    cur[id] = !cur[id];
+    saveDay(sel, cur);
+  }));
+  $('closeDay').addEventListener('click', () => { if (sel) saveDay(sel, { pagi: true, petang: true, malam: true }); });
+  $('openDay').addEventListener('click', () => { if (sel) saveDay(sel, {}); });
+  $('calPrev').addEventListener('click', () => { monthOffset--; render(); });
+  $('calNext').addEventListener('click', () => { monthOffset++; render(); });
+
+  function start() {
+    render();
+    onValue(ref(db, 'convo_bookings'), (snap) => {
+      booked = snap.val() || {};
+      render();
+    }, (err) => {
+      console.error(err);
+      $('upcoming').innerHTML = '<p style="margin:0; color:#FFB4AD;">Gagal memuatkan data. Refresh page.</p>';
+    });
+  }
+</script>
+
+</body>
+</html>
