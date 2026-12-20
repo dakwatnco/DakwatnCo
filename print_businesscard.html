@@ -218,6 +218,18 @@ https://templatemo.com/tm-560-astro-motion
                         <form id="print-calculator-form">
 
                             <div class="form-group mb-3">
+                                <label class="form-label-header">Order Type</label>
+                                <select class="form-select custom-dropdown bg-white" name="serviceType" id="serviceType">
+                                    <option value="rush">Rush Order</option>
+                                    <option value="saver">Saver Order</option>
+                                </select>
+                            </div>
+
+                            <div id="serviceTnc" class="mb-3 p-3 rounded-2" style="background: rgba(220,53,69,0.08); border-left: 3px solid #dc3545;">
+                                <span class="fw-bold text-danger" style="font-size:13px;">Order before 5pm, SIAP SAME DAY!</span>
+                            </div>
+
+                            <div class="form-group mb-3">
                                 <label class="form-label-header">Quantity (by Box) <span class="text-muted small fw-normal">(1 Box = 100pcs)</span></label>
                                 <input type="number" class="form-control bg-white" name="quantity" value="1" min="1">
                             </div>
@@ -230,12 +242,21 @@ https://templatemo.com/tm-560-astro-motion
                                 </select>
                             </div>
 
-                            <div class="form-group mb-4">
+                            <div class="form-group mb-3">
                                 <label class="form-label-header">Material</label>
                                 <select class="form-select custom-dropdown bg-white" name="material">
-                                    <option value="normal">Ivory Paper 300gsm</option>
-                                    <option value="glossy">Ivory Paper 300gsm + Glossy Finish</option>
-                                    <option value="matte">Ivory Paper 300gsm + Matte Finish</option>
+                                    <option value="ivory">Ivory</option>
+                                    <option value="textured">Textured</option>
+                                    <option value="glitter">Glitter</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3 d-none" id="finishGroup">
+                                <label class="form-label-header">Add-on Finish <span class="text-muted small fw-normal">(Saver sahaja)</span></label>
+                                <select class="form-select custom-dropdown bg-white" name="finish" id="finishSelect">
+                                    <option value="none">Tiada</option>
+                                    <option value="matte">Matte</option>
+                                    <option value="glossy">Glossy</option>
                                 </select>
                             </div>
 
@@ -250,7 +271,7 @@ https://templatemo.com/tm-560-astro-motion
                             <div class="price-summary-box p-3 mb-4 border-start border-danger border-3 rounded-2">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <span class="fw-bold text-secondary text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;">Total:</span>
-                                    <span class="text-danger fw-bolder fs-3">RM <span id="dynamic-total-price">18.00</span></span>
+                                    <span class="text-danger fw-bolder fs-3">RM <span id="dynamic-total-price">25.00</span></span>
                                 </div>
                             </div>
 
@@ -323,11 +344,54 @@ document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("print-calculator-form");
     if (!form) return;
 
+    // Price per box (100pcs), straight from the Dakwat Rush / Saver business card posters.
+    const bcPricing = {
+        rush: {
+            tnc: "Order before 5pm, SIAP SAME DAY!",
+            sided: {
+                "1": { ivory: 25.00, textured: 40.00, glitter: 50.00 },
+                "2": { ivory: 55.00, textured: 70.00, glitter: 80.00 }
+            },
+            finishAddon: null
+        },
+        saver: {
+            tnc: "Order will be ready within 48 hours",
+            sided: {
+                "1": { ivory: 18.00, textured: 20.00, glitter: 25.00 },
+                "2": { ivory: 25.00, textured: 35.00, glitter: 40.00 }
+            },
+            finishAddon: { "1": 10.00, "2": 20.00 } // Matte / Glossy
+        }
+    };
+
+    const serviceTypeSelect = document.getElementById("serviceType");
+    const serviceTncBox = document.getElementById("serviceTnc");
+    const finishGroup = document.getElementById("finishGroup");
+    const finishSelect = document.getElementById("finishSelect");
+
+    function updateServiceUi() {
+        const service = bcPricing[serviceTypeSelect.value];
+        serviceTncBox.innerHTML = '<span class="fw-bold text-danger" style="font-size:13px;">' + service.tnc + '</span>';
+        if (service.finishAddon) {
+            finishGroup.classList.remove("d-none");
+            finishSelect.disabled = false;
+        } else {
+            finishGroup.classList.add("d-none");
+            finishSelect.value = "none";
+            finishSelect.disabled = true; // excluded from WhatsApp message for Rush
+        }
+    }
+
+    serviceTypeSelect.addEventListener("change", updateServiceUi);
+    updateServiceUi();
+
     function calculateBusinessCardPrice() {
         // 1. Get user inputs from the HTML form elements
+        const service = bcPricing[serviceTypeSelect.value];
         const quantityBoxes = parseInt(form.elements["quantity"].value) || 0;
         const selectedSided = form.elements["sided"].value;
         const selectedMaterial = form.elements["material"].value;
+        const selectedFinish = finishSelect.value;
         const selectedRoundCorner = form.elements["roundcorner"].value;
 
         // Safety fallback: if quantity is 0 or negative, set total to 0.00
@@ -336,16 +400,12 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // 2. Determine base price per box (Sided rule)
-        let pricePerBox = 18.00; // 1 Sided default
-        if (selectedSided === "2") {
-            pricePerBox = 25.00; // 2 Sided rate
-        }
+        // 2. Base price per box from the poster (order type + sided + material)
+        let pricePerBox = service.sided[selectedSided][selectedMaterial];
 
-        // 3. Add finishing upgrades (Material finish rule)
-        // Adds RM 20/box if they pick glossy or matte finishes
-        if (selectedMaterial === "glossy" || selectedMaterial === "matte") {
-            pricePerBox += 20.00;
+        // 3. Matte / Glossy add-on (Saver only): +RM10 1 sided, +RM20 2 sided
+        if (service.finishAddon && selectedFinish !== "none") {
+            pricePerBox += service.finishAddon[selectedSided];
         }
 
         // 4. Add round corner upgrades (Round corner rule)
@@ -365,7 +425,7 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("input", calculateBusinessCardPrice);
     form.addEventListener("change", calculateBusinessCardPrice);
 
-    // Run once on page load to set the initial total (RM 18.00)
+    // Run once on page load to set the initial total (Rush, 1 sided, Ivory = RM 25.00)
     calculateBusinessCardPrice();
 
     // On submit: build order details and open WhatsApp with them pre-filled
@@ -383,7 +443,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const seenFields = {};
         Array.prototype.forEach.call(form.elements, function (el) {
             if (!el.name || seenFields[el.name]) return;
-            if (el.type === "submit" || el.type === "button") return;
+            if (el.type === "submit" || el.type === "button" || el.disabled) return;
             seenFields[el.name] = true;
 
             let label = el.name.replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2");
