@@ -15,7 +15,8 @@
     <style>
       @font-face { font-family:'WaBebas'; src:url('webfonts/BebasNeue-Regular.otf') format('opentype'); font-weight:400; font-style:normal; font-display:swap; }
       /* ===== Website & App page (scoped to .wa-page) ===== */
-      .wa-page { background:#0B1020; color:#F4F1EA; font-family:'Poppins',system-ui,sans-serif; font-size:16px; line-height:1.6; margin:0 -30px; padding:0; width:auto; max-width:none; }
+      .wa-page { background:transparent; color:#F4F1EA; font-family:'Poppins',system-ui,sans-serif; font-size:16px; line-height:1.6; margin:0; padding:0; width:auto; max-width:none; }
+      .wa-glass { -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
       .wa-page *, .wa-page *::before, .wa-page *::after { box-sizing:border-box; }
       .wa-page p { color:inherit; margin:0; line-height:1.6; }
       .wa-page h1, .wa-page h2, .wa-page h3 { color:inherit; }
@@ -32,7 +33,8 @@
       .wa-h1 { font-size:clamp(48px,7vw,88px); line-height:.95; }
       .wa-lead { font-size:18px; color:#C9CFDD !important; max-width:520px; }
       .wa-hero-img { flex:1 1 460px; min-width:0; }
-      .wa-hero-img img { width:100%; height:auto; display:block; border-radius:20px; }
+      .wa-hero-img img { width:100%; height:auto; display:block; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.45); }
+      .wa-h1, .wa-h2, .wa-h2b, .wa-lead { text-shadow:0 2px 18px rgba(0,0,0,.45); }
 
       /* Buttons */
       .wa-btn-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; }
@@ -48,7 +50,7 @@
       .wa-btn-dark:hover { background:#1A2340; }
 
       /* Bands */
-      .wa-band { background:#121A2E; border-top:1px solid #1F2943; border-bottom:1px solid #1F2943; }
+      .wa-band { background:rgba(11,16,32,.55); border:1px solid rgba(255,255,255,.12); border-radius:24px; max-width:1160px; margin:0 auto; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
       .wa-included { padding-top:28px; padding-bottom:28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
       .wa-inc { display:flex; gap:12px; align-items:flex-start; text-align:left; }
       .wa-inc svg { flex:0 0 auto; }
@@ -66,15 +68,15 @@
       .wa-grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; align-items:stretch; }
 
       /* Package cards */
-      .wa-card { background:#141B2E; border:1px solid #232D4A; border-radius:20px; padding:32px 28px; display:flex; flex-direction:column; gap:20px; position:relative; text-align:left; }
-      .wa-card-featured { background:#1A2340; border:2px solid #F5B82E; }
+      .wa-card { background:rgba(15,22,40,.72); border:1px solid rgba(255,255,255,.14); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-radius:20px; padding:32px 28px; display:flex; flex-direction:column; gap:20px; position:relative; text-align:left; }
+      .wa-card-featured { background:rgba(26,35,64,.82); border:2px solid #F5B82E; }
       .wa-badge { position:absolute; top:-14px; left:28px; background:#F5B82E; color:#0B1020; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:5px 12px; border-radius:999px; }
       .wa-card-title { margin:0; font-size:20px; font-weight:700; font-family:'Poppins',sans-serif; }
       .wa-price { display:flex; align-items:baseline; gap:6px; }
       .wa-price-rm { font-size:18px; font-weight:600; color:#F5B82E; }
       .wa-price-num { font-family:'WaBebas','Bebas Neue',sans-serif; font-size:72px; line-height:.9; color:#F5B82E; }
-      .wa-pill { display:inline-flex; align-self:flex-start; background:#1E2740; color:#F4F1EA; font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; }
-      .wa-pill-featured { background:#26305A; }
+      .wa-pill { display:inline-flex; align-self:flex-start; background:rgba(255,255,255,.1); color:#F4F1EA; font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; }
+      .wa-pill-featured { background:rgba(255,255,255,.14); }
       .wa-list { margin:0; padding:0 0 0 20px; font-size:15px; color:#DDE1EA; display:flex; flex-direction:column; gap:6px; flex-grow:1; }
 
       /* Process */
@@ -84,25 +86,25 @@
       .wa-step-title { font-weight:600; font-size:18px; }
 
       /* Portfolio */
-      .wa-port { background:#000; border:1px solid #232D4A; border-radius:20px; overflow:hidden; color:#F4F1EA !important; display:flex; flex-direction:column; text-align:left; }
+      .wa-port { background:#000; border:1px solid rgba(255,255,255,.14); border-radius:20px; overflow:hidden; color:#F4F1EA !important; display:flex; flex-direction:column; text-align:left; }
       .wa-port:hover { border-color:#F5B82E; transform:translateY(-4px); }
       .wa-port img { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
-      .wa-port-body { padding:20px 24px 24px; background:#141B2E; display:flex; flex-direction:column; gap:6px; flex-grow:1; }
+      .wa-port-body { padding:20px 24px 24px; background:rgba(15,22,40,.9); display:flex; flex-direction:column; gap:6px; flex-grow:1; }
       .wa-port-tag { font-size:12px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#F5B82E; }
       .wa-port-name { font-size:20px; font-weight:700; }
       .wa-port-link { font-size:14px; color:#C9CFDD; }
 
       /* App proof */
-      .wa-app { background:#141B2E; border:1px solid #232D4A; border-radius:24px; padding:40px 32px; display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start; text-align:left; }
+      .wa-app { background:rgba(15,22,40,.72); border:1px solid rgba(255,255,255,.14); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-radius:24px; padding:40px 32px; display:flex; flex-wrap:wrap; gap:32px; align-items:flex-start; text-align:left; }
       .wa-app-text { flex:1 1 320px; min-width:0; }
       .wa-body-muted { color:#C9CFDD !important; }
       .wa-app-grid { flex:2 1 480px; min-width:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
-      .wa-app-item { background:#0F1628; border-radius:16px; padding:20px; }
+      .wa-app-item { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:20px; }
       .wa-app-item .wa-inc-title { margin-bottom:4px; }
 
       /* Final CTA */
-      .wa-cta { background:#F5B82E; color:#0B1020; }
-      .wa-cta-inner { padding-top:64px; padding-bottom:64px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px; text-align:left; }
+      .wa-cta { background:#F5B82E; color:#0B1020; border-radius:24px; max-width:1160px; margin:0 auto 64px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+      .wa-cta-inner { padding:56px 40px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px; text-align:left; }
       .wa-cta-text { flex:1 1 420px; min-width:0; }
       .wa-cta-sub { margin-top:10px !important; font-size:17px; font-weight:500; color:#0B1020 !important; }
 
@@ -111,7 +113,7 @@
       .wa-rise { animation:waRise .7s ease-out both; }
       @media (prefers-reduced-motion: reduce) { .wa-rise { animation:none; } .wa-port:hover { transform:none; } }
 
-      /* Phones: page-container padding is 30px on every width, so the bleed stays -30px */
+      /* Phones */
       @media (max-width: 600px) {
         .wa-hero { padding-top:24px; gap:32px; }
         .wa-hero-text, .wa-hero-img { flex-basis:100%; }
@@ -121,6 +123,8 @@
         .wa-app-grid { grid-template-columns:1fr; }
         .wa-btn-row .wa-btn { flex:1 1 100%; }
         .wa-cta-inner .wa-btn-dark { width:100%; }
+        .wa-cta-inner { padding:40px 24px; }
+        .wa-included, .wa-section-sm { padding-left:20px; padding-right:20px; }
       }
     </style>
 <!--
