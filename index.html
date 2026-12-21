@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Dakwat Space Services</title>
     <link rel="icon" href="img/Logo Dakwat Small.webp" type="image/x-icon" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -19,22 +19,179 @@ https://templatemo.com/tm-560-astro-motion
 
 -->
 <style>
-  #cloudIntro{position:relative;height:400vh;}
-  #cloudIntroSticky{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;}
-  .cloud-layer{position:absolute;width:95vw;max-width:1300px;min-width:600px;top:50%;left:50%;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35));}
-  .cloud-layer img{display:block;width:100%;height:auto;}
-  @media (max-width:768px){
-    .cloud-layer{width:160vw;min-width:0;max-width:none;}
+  /* Fixed top nav with a glass bar */
+  .cd-slider-nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:calc(env(safe-area-inset-top, 0px) + 10px) 30px 10px;
+    background:linear-gradient(to bottom, rgba(8,12,18,0.65), rgba(8,12,18,0));
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
   }
-  .ci-overlay{position:relative;z-index:5;width:100%;padding:0 24px;}
-  .ci-block{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;max-width:720px;padding:0 24px;opacity:0;will-change:opacity,transform;}
-  #ciIntroText h1{font-size:clamp(34px,6vw,64px);margin:0 0 10px;text-shadow:0 4px 24px rgba(0,0,0,.5);}
-  #ciIntroText p{font-size:clamp(13px,2vw,16px);letter-spacing:3px;text-transform:uppercase;opacity:.8;margin:0;}
-  #ciLogo img{width:clamp(220px,34vw,420px);filter:drop-shadow(0 10px 30px rgba(0,0,0,.5));}
-  #ciOutroText h2{font-size:clamp(24px,4vw,40px);margin:0 0 14px;text-shadow:0 4px 24px rgba(0,0,0,.5);}
-  #ciOutroText p{font-size:clamp(14px,2.2vw,18px);opacity:.85;margin:0 0 20px;line-height:1.5;}
-  #cloudScrollHint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:6;font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.7;}
-  .cd-slider-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 30px;transition:opacity .3s ease;will-change:opacity;}
+  @media (max-width:600px){ .cd-slider-nav{ padding-left:14px; padding-right:14px; } }
+
+  /* ===== Home page (scoped to .hm-page) ===== */
+  .hm-page { color:#F4F1EA; font-family:'Poppins',system-ui,sans-serif; font-size:16px; line-height:1.6; padding:0; margin:0 -30px; width:auto; max-width:none; overflow-x:hidden; overflow-x:clip; }
+  .hm-page *, .hm-page *::before, .hm-page *::after { box-sizing:border-box; }
+  .hm-page p { color:inherit; margin:0; line-height:1.6; }
+  .hm-page h1, .hm-page h2, .hm-page h3 { color:inherit; font-family:'Poppins',sans-serif; }
+  .hm-page a { text-decoration:none; }
+  .hm-wrap { max-width:1200px; margin:0 auto; padding-left:24px; padding-right:24px; }
+  .hm-eyebrow { font-size:13px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#9FD8F5; }
+  .hm-h2 { margin:6px 0 0; font-weight:700; font-size:clamp(30px,3.8vw,50px); line-height:1.1; letter-spacing:-1px; text-shadow:0 4px 24px rgba(0,0,0,.4); }
+  .hm-section { padding-top:110px; }
+  .hm-glass { background:rgba(11,16,32,.62); border:1px solid rgba(255,255,255,.14); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  .hm-btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:14px 28px; border-radius:999px; font-weight:600; font-size:15px; transition:all .25s ease; }
+  .hm-btn-main { background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020 !important; box-shadow:0 10px 25px rgba(105,102,183,.29), inset 0 2px 5px rgba(255,255,255,.8), inset 0 -3px 8px rgba(66,66,102,.6); }
+  .hm-btn-main:hover { background:linear-gradient(180deg,#e6e6e6,#9fd8f5); }
+  .hm-btn-ghost { border:1px solid rgba(195,232,252,.6); background:rgba(11,16,32,.4); color:#F4F1EA !important; }
+  .hm-btn-ghost:hover { border-color:#fff; background:rgba(11,16,32,.6); }
+
+  /* Hero */
+  .hm-hero { position:relative; padding:160px 24px 40px; text-align:center; }
+  .hm-cloud { position:absolute; background:url('img/Cloud Scroll.png') center / contain no-repeat; pointer-events:none; }
+  .hm-cloud.c1 { left:-10%; top:60px; width:55%; height:300px; opacity:.55; filter:blur(2px); animation:hmDrift 16s ease-in-out infinite alternate; }
+  .hm-cloud.c2 { right:-12%; top:180px; width:50%; height:280px; opacity:.45; filter:blur(3px); animation:hmDrift2 20s ease-in-out infinite alternate; }
+  .hm-cloud.c3 { left:20%; bottom:-60px; width:70%; height:300px; opacity:.9; animation:hmDrift 18s ease-in-out infinite alternate; }
+  .hm-hero-inner { position:relative; z-index:2; max-width:900px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .hm-hero-logo { width:150px; height:auto; animation:hmGlow 4s ease-in-out infinite; }
+  .hm-h1 { margin:0; font-weight:700; font-size:clamp(40px,7.4vw,96px); line-height:1.02; letter-spacing:-2px; text-shadow:0 8px 40px rgba(0,0,0,.55); }
+  .hm-lead { margin-top:6px !important; font-size:18px; color:#E4E9F2 !important; max-width:620px; }
+  .hm-hero-btns { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:10px; }
+
+  /* Fan of service cards */
+  .hm-fan { position:relative; z-index:2; height:400px; margin:48px auto 0; max-width:760px; }
+  .hm-fan a { position:absolute; bottom:0; width:200px; aspect-ratio:9/16; border-radius:22px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.2);
+    transition:transform .6s cubic-bezier(.2,.8,.2,1); animation:hmSway 7s ease-in-out infinite; }
+  .hm-fan img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hm-fan .f1 { --r:rotate(-12deg) translate(-40px,20px); transform:var(--r); left:calc(50% - 345px); width:190px; }
+  .hm-fan .f2 { --r:rotate(-4deg) translate(-12px,-4px); transform:var(--r); left:calc(50% - 190px); animation-delay:-1.5s; }
+  .hm-fan .f3 { --r:rotate(4deg) translate(12px,-4px); transform:var(--r); left:calc(50% - 10px); animation-delay:-3s; }
+  .hm-fan .f4 { --r:rotate(12deg) translate(40px,20px); transform:var(--r); left:calc(50% + 155px); width:190px; animation-delay:-4.5s; }
+  @media (hover:hover) {
+    .hm-fan:hover a { animation-play-state:paused; }
+    .hm-fan:hover .f1 { transform:rotate(-16deg) translate(-70px,10px); }
+    .hm-fan:hover .f2 { transform:rotate(-5deg) translate(-22px,-14px); }
+    .hm-fan:hover .f3 { transform:rotate(5deg) translate(22px,-14px); }
+    .hm-fan:hover .f4 { transform:rotate(16deg) translate(70px,10px); }
+  }
+
+  /* Ticker */
+  .hm-ticker { position:relative; z-index:2; background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; padding:14px 0; overflow:hidden; transform:rotate(-1.5deg); margin:40px -24px 0; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .hm-track { display:flex; width:max-content; gap:36px; white-space:nowrap; animation:hmMarquee 30s linear infinite; }
+  .hm-ticker .hm-track { font-weight:600; font-size:22px; letter-spacing:.5px; }
+
+  /* Quick picker */
+  .hm-head-center { text-align:center; margin-bottom:28px; }
+  .hm-picks { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; }
+  .hm-pick { color:#F4F1EA !important; border-radius:20px; padding:22px 18px; display:flex; flex-direction:column; gap:12px; min-height:150px; text-align:left; }
+  .hm-pick b { font-weight:600; font-size:17px; }
+  .hm-pick span { font-size:13px; color:#B9C4D6; }
+
+  /* Services */
+  .hm-serv-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:28px; text-align:left; }
+  .hm-serv-head p { max-width:380px; color:#C9CFDD !important; font-size:15px; }
+  .hm-services { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; }
+  .hm-serv { position:relative; color:#F4F1EA !important; border-radius:24px; overflow:hidden; aspect-ratio:3/4.6; border:1px solid rgba(255,255,255,.16); background:#000; display:block; }
+  .hm-serv > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+  .hm-serv-shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 28%, rgba(5,8,16,.78) 52%, rgba(5,8,16,.96)); }
+  .hm-serv-body { position:absolute; left:18px; right:18px; bottom:18px; display:flex; flex-direction:column; gap:6px; text-align:left; }
+  .hm-serv-body b { font-size:19px; font-weight:600; }
+  .hm-serv-body span { font-size:13px; color:#C9CFDD; }
+  .hm-serv-body em { align-self:flex-start; margin-top:4px; white-space:nowrap; font-style:normal; font-size:13px; font-weight:700; padding:6px 12px; border-radius:999px; background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; }
+  .hm-serv-body em.is-ghost { background:rgba(11,16,32,.75); border:1px solid rgba(195,232,252,.6); color:#F4F1EA; }
+  .hm-serv-ws { background:radial-gradient(circle at 30% 20%, #2a3f6b, #0d1626 70%); }
+  .hm-serv-ws .hm-ws-word { position:absolute; top:22%; left:50%; transform:translateX(-50%); font-weight:700; font-size:30px; letter-spacing:-.5px; color:rgba(195,232,252,.9); white-space:nowrap; }
+
+  /* About */
+  .hm-about { display:flex; flex-wrap:wrap; align-items:center; gap:48px; text-align:left; }
+  .hm-about-img { flex:1 1 340px; min-width:0; max-width:440px; margin:0 auto; position:relative; }
+  .hm-about-img::before { content:""; position:absolute; inset:-18px; border-radius:34px; border:1px dashed rgba(159,216,245,.4); transform:rotate(-3deg); }
+  .hm-about-img img { position:relative; width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:28px; display:block; box-shadow:0 40px 90px rgba(0,0,0,.55); }
+  .hm-about-text { flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:16px; }
+  .hm-about-text p { font-size:17px; color:#DDE3EE !important; }
+
+  /* Clients */
+  .hm-clients-mask { overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent); mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent); }
+  .hm-clients-mask .hm-track { gap:16px; padding:6px 0; animation-duration:40s; }
+  .hm-logo { flex:0 0 auto; width:170px; height:96px; border-radius:18px; padding:14px; overflow:hidden;
+    background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.12)); border:1px solid rgba(255,255,255,.35);
+    -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.4); }
+  .hm-logo img { width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 0 1px rgba(0,0,0,.55)) drop-shadow(0 0 8px rgba(255,255,255,.35)); }
+
+  /* Visit */
+  .hm-visit { margin-bottom:80px; background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; border-radius:28px; padding:44px; display:flex; flex-wrap:wrap; gap:32px; justify-content:space-between; align-items:center; box-shadow:0 30px 80px rgba(0,0,0,.4); text-align:left; }
+  .hm-visit h2 { margin:0; font-weight:700; font-size:clamp(28px,3.6vw,46px); line-height:1.1; letter-spacing:-1px; color:#0B1020; }
+  .hm-visit p { margin-top:12px !important; font-size:16px; font-weight:500; color:#0B1020 !important; }
+  .hm-visit-btns { display:flex; flex-direction:column; gap:10px; flex:0 1 260px; }
+  .hm-visit-btns a { display:flex; align-items:center; justify-content:center; min-height:52px; padding:14px 24px; border-radius:999px; font-weight:600; }
+  .hm-visit-btns .wa { background:#0B1020; color:#F4F1EA !important; }
+  .hm-visit-btns .wa:hover { background:#1A2340; }
+  .hm-visit-btns .map { border:1.5px solid #0B1020; color:#0B1020 !important; }
+  .hm-visit-btns .map:hover { background:rgba(11,16,32,.08); }
+
+  /* Hover lift (pointer devices) */
+  @media (hover:hover) {
+    .hm-lift { transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .4s ease; }
+    .hm-lift:hover { transform:translateY(-8px); box-shadow:0 30px 70px rgba(0,0,0,.5); border-color:rgba(195,232,252,.7); }
+    .hm-serv:hover > img { transform:scale(1.05); }
+  }
+
+  /* Scroll reveal: visible by default; JS hides only what is below the fold */
+  .hm-reveal { transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .hm-reveal.hm-hide { opacity:0; transform:translateY(34px); }
+  .hm-in { animation:hmRise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hm-in.d1 { animation-delay:.15s; } .hm-in.d2 { animation-delay:.3s; } .hm-in.d3 { animation-delay:.45s; } .hm-in.d4 { animation-delay:.6s; }
+
+  @keyframes hmDrift { from { transform:translateX(-8%); } to { transform:translateX(8%); } }
+  @keyframes hmDrift2 { from { transform:translateX(6%) scaleX(-1); } to { transform:translateX(-6%) scaleX(-1); } }
+  @keyframes hmGlow { 50% { filter:drop-shadow(0 0 36px rgba(159,216,245,.85)); } }
+  @keyframes hmRise { from { opacity:0; transform:translateY(34px); } }
+  @keyframes hmMarquee { to { transform:translateX(-50%); } }
+  @keyframes hmSway { 50% { transform:var(--r) translateY(-10px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hm-cloud, .hm-hero-logo, .hm-track, .hm-fan a, .hm-in { animation:none !important; }
+    .hm-reveal, .hm-lift, .hm-serv > img, .hm-fan a { transition:none !important; }
+    .hm-reveal.hm-hide { opacity:1; transform:none; }
+  }
+
+  /* Tablet: smaller fan */
+  @media (max-width: 820px) {
+    .hm-fan { height:300px; max-width:520px; }
+    .hm-fan a { width:140px !important; }
+    .hm-fan .f1 { left:calc(50% - 250px); }
+    .hm-fan .f2 { left:calc(50% - 140px); }
+    .hm-fan .f3 { left:calc(50% - 4px); }
+    .hm-fan .f4 { left:calc(50% + 110px); }
+  }
+  /* Phone */
+  @media (max-width: 520px) {
+    .hm-hero { padding-top:120px; padding-left:20px; padding-right:20px; }
+    .hm-lead { font-size:16px; }
+    .hm-hero-btns .hm-btn { flex:1 1 100%; }
+    .hm-fan { height:220px; max-width:360px; margin-top:36px; }
+    .hm-fan a { width:96px !important; border-radius:14px; }
+    .hm-fan .f1 { --r:rotate(-10deg) translate(-8px,14px); left:calc(50% - 168px); }
+    .hm-fan .f2 { --r:rotate(-3deg) translate(-4px,-2px); left:calc(50% - 88px); }
+    .hm-fan .f3 { --r:rotate(3deg) translate(4px,-2px); left:calc(50% - 8px); }
+    .hm-fan .f4 { --r:rotate(10deg) translate(8px,14px); left:calc(50% + 72px); }
+    .hm-pick:last-child:nth-child(odd) { grid-column:1 / -1; }
+    .hm-serv-body em { font-size:11.5px; padding:5px 10px; }
+    .hm-serv:last-child:nth-child(odd) { grid-column:1 / -1; aspect-ratio:16 / 9; }
+    .hm-serv-ws .hm-ws-word { top:18%; font-size:28px; }
+    .hm-ticker .hm-track { font-size:17px; }
+    .hm-picks { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .hm-pick { min-height:0; padding:18px 14px; }
+    .hm-services { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .hm-serv { border-radius:18px; }
+    .hm-serv-body { left:12px; right:12px; bottom:12px; }
+    .hm-serv-body b { font-size:16px; }
+    .hm-serv-body span { font-size:12px; }
+    .hm-section { padding-top:80px; }
+    .hm-visit { padding:32px 22px; margin-left:0; margin-right:0; }
+    .hm-visit-btns { flex-basis:100%; }
+    .hm-logo { width:140px; height:84px; }
+  }
 </style>
 </head>
 
@@ -92,154 +249,152 @@ https://templatemo.com/tm-560-astro-motion
       </div>        
     </div>
 
-    <!-- Cloud Scroll Intro -->
-    <div id="cloudIntro">
-      <div id="cloudIntroSticky">
+    <div class="container-fluid tm-content-container hm-page">
 
-        <div class="cloud-layer" id="cloudBack"  style="transform:translate(-80%,-30%) scale(0.75); opacity:.35; filter:blur(3px) brightness(.6);"><img src="img/Cloud Scroll.png" alt=""></div>
-        <div class="cloud-layer" id="cloudBack2" style="transform:translate(10%,-55%) scale(0.65) scaleX(-1); opacity:.3; filter:blur(3px) brightness(.55);"><img src="img/Cloud Scroll.png" alt=""></div>
-        <div class="cloud-layer" id="cloudMid"   style="transform:translate(-120%,40%) scale(0.95) scaleX(-1); opacity:.65; filter:brightness(.8);"><img src="img/Cloud Scroll.png" alt=""></div>
-        <div class="cloud-layer" id="cloudMid2"  style="transform:translate(60%,55%) scale(1.0); opacity:.7; filter:brightness(.85);"><img src="img/Cloud Scroll.png" alt=""></div>
-        <div class="cloud-layer" id="cloudFront" style="transform:translate(-50%,120%) scale(1.5); opacity:1; filter:brightness(1);"><img src="img/Cloud Scroll.png" alt=""></div>
-        <div class="cloud-layer" id="cloudFront2" style="transform:translate(-50%,-150%) scale(1.5) scaleX(-1); opacity:1; filter:brightness(1);"><img src="img/Cloud Scroll.png" alt=""></div>
-
-        <div class="ci-overlay">
-          <div class="ci-block" id="ciIntroText">
-            <h1 class="fontbebas">DAKWAT SPACE</h1>
-            <p>Creative Print &amp; Workspace</p>
-          </div>
-
-          <div class="ci-block" id="ciLogo">
-            <img src="img/OFFICIAL LOGO CHROME.png" alt="Dakwat Logo">
-          </div>
-
-          <div class="ci-block" id="ciOutroText">
-            <h2 class="fontbebas">More Than Just Printing</h2>
-            <p>A creative hub where ideas turn into visuals, content, 3D, photography, and digital experiences.</p>
-            <a href="about Us.html" class="btn-text box2 btn" style="width: auto; display: inline-block;">Get in Touch</a>
+      <!-- HERO -->
+      <section class="hm-hero">
+        <div class="hm-cloud c1" aria-hidden="true"></div>
+        <div class="hm-cloud c2" aria-hidden="true"></div>
+        <div class="hm-cloud c3" aria-hidden="true"></div>
+        <div class="hm-hero-inner">
+          <img class="hm-hero-logo hm-in" src="img/OFFICIAL LOGO CHROME.png" alt="">
+          <span class="hm-eyebrow hm-in d1" style="letter-spacing:4px;">Creative Print &amp; Workspace</span>
+          <h1 class="hm-h1 hm-in d1">More than just printing.</h1>
+          <p class="hm-lead hm-in d2">A creative hub where ideas turn into visuals, content, 3D, photography and digital experiences.</p>
+          <div class="hm-hero-btns hm-in d3">
+            <a href="#pick" class="hm-btn hm-btn-main">Apa yang anda perlukan?</a>
+            <a href="https://wa.me/60145800098?text=Hi%20Dakwat%20Space" target="_blank" rel="noopener" class="hm-btn hm-btn-ghost">WhatsApp kami</a>
           </div>
         </div>
-
-        <div id="cloudScrollHint">Scroll Down ↓</div>
-      </div>
-    </div>
-
-    <div class="container-fluid tm-content-container">
-
-      <div class="d-flex position-relative tm-border-top intro-container text-center"></div>
-
-      <div class="row align-items-center text-center">
-        <div class="title"><h1 class="fontbebas">MORE THAN JUST PRINTING</h1></div>
-          <p class="image-text-home" style="text-align: center;">
-          A creative hub where ideas turn into visuals, content, 3D, photography, and digital experiences.
-          </p> 
-
-          <div class="d-flex justify-content-center align-items-center w-100 gap-3">
-          <a href="about Us.html"><h3 class="btn-text box2 btn" style="width: auto; display: inline-block;">
-              Get in Touch
-          </h3></a>
-          <a href="#services"><h3 class=" box3 btn-text btn" style="width: auto; display: inline-block;">
-              View Services
-          </h3></a>
-          </div>
-      </div>
-        
-      <!-- Services Slider -->
-      <div class=" text-center gfx-orbit-wrap">
-        <div class="gfx-orbit-deco" aria-hidden="true">
-          <span class="gfx-orbit-ring gfx-orbit-ring-1"></span>
-          <span class="gfx-orbit-ring gfx-orbit-ring-2"></span>
-          <span class="gfx-orbit-dot gfx-orbit-dot-1"></span>
-          <span class="gfx-orbit-dot gfx-orbit-dot-2"></span>
+        <div class="hm-fan hm-in d4">
+          <a href="web&app.html" class="f1" aria-label="Website &amp; App"><img src="img/General/website.webp" alt=""></a>
+          <a href="3D.html" class="f2" aria-label="3D Design"><img src="img/General/3D design.webp" alt=""></a>
+          <a href="photography.html" class="f3" aria-label="Photography"><img src="img/General/photography.webp" alt=""></a>
+          <a href="printing.html" class="f4" aria-label="Printing"><img src="img/General/printing.webp" alt=""></a>
         </div>
-        <div class="title" id="services"><h1 class="fontbebas">Where Ideas Happen</h1></div>
-        <div class="carousel fade-in-section">
-          <button class="carousel-btn prev">‹</button>
-          <div class="carousel-track">
-            <div class="carousel-slide">
-              <a href="web&app.html" class="slide-link">
-                <img src="img/General/website.webp" alt="Website & App" loading="lazy">
-                <div class="carousel-glass"></div>
-                <div class="overlay">
-                  <span>Explore More</span>
-                </div>
-              </a>
-            </div>
-            <div class="carousel-slide">
-              <a href="3D.html" class="slide-link">
-                <img src="img/General/3D design.webp" alt="3D Design" loading="lazy">
-                <div class="overlay">
-                  <span>Explore More</span>
-                </div>
-              </a>
-            </div>
-            <div class="carousel-slide">
-              <a href="photography.html" class="slide-link">
-                <img src="img/General/photography.webp" alt="Photography" loading="lazy">
-                <div class="overlay">
-                  <span>Explore More</span>
-                </div>
-              </a>
-            </div>
-            <div class="carousel-slide">
-              <a href="printing.html" class="slide-link">
-                <img src="img/General/printing.webp" alt="Printing" loading="lazy">
-                <div class="overlay">
-                  <span>Explore More</span>
-                </div>
-              </a>
-            </div>
-            <!--<div class="carousel-slide">
-              <a href="marketing.html" class="slide-link">
-                <img src="img/General/DigitalMarketing.webp" alt="Marketing" loading="lazy">
-                <div class="overlay">
-                  <span>Explore More</span>
-                </div>
-              </a>
-            </div>-->
-          </div>
-          <button class="carousel-btn next">›</button>
-        </div>
-      </div>
-      <!-- End Services Slider -->
+      </section>
 
-      <div class="row justify-content-center fade-slide-down">
-        <div class="row align-items-center" style="padding-top: 60px;">
-          <div class="col-lg-5">
-              <img class="hero-image" src="img/About us/DAKWAT PIXEL.jpeg">
-          </div>
-
-          <div class="col-lg-7 hero-text">
-            <h1 class="fontbebas image-text">About Dakwat Space</h1>
-            <p class="image-text-home">
-              It all started with a designer struggling with last-minute 
-              printing at the worst possible hours.
-              </br></br>
-              That problem became an idea and that idea became Dakwat Space.
-              </br></br>
-              Now, it’s a creative hub for students, creators, 
-              and anyone who needs things done fast, creative, and simple
-            </p>
-          </div>
+      <!-- TICKER -->
+      <div class="hm-ticker" aria-hidden="true">
+        <div class="hm-track">
+          <span>Printing ✦ 3D Design ✦ Photography ✦ Website &amp; App ✦ Workspace ✦ Sticker ✦ Business Card ✦ Plan Printing ✦</span>
+          <span>Printing ✦ 3D Design ✦ Photography ✦ Website &amp; App ✦ Workspace ✦ Sticker ✦ Business Card ✦ Plan Printing ✦</span>
         </div>
       </div>
 
-      <div class="tm-border-bottom text-center">
-        <div class="title"><h1 class="fontbebas">Who We’ve Worked With</h1></div>
-        <div class="row client-logos fade-in-section">
-          <img src="img/General/client 10 Camp.webp" alt="10 Camp" class="client-logo" loading="lazy">
-          <img src="img/General/client AAK.png" alt="AAK" class="client-logo" loading="lazy">
-          <img src="img/General/client JKR.webp" alt="JKR" class="client-logo" loading="lazy">
-          <img src="img/General/client GPS.png" alt="GPS" class="client-logo" loading="lazy">
-          <img src="img/General/client Melodius.webp" alt="Melodius" class="client-logo" loading="lazy">
-          <img src="img/General/client ipoh awning.png" alt="ipoh awning" class="client-logo" loading="lazy">
-          <img src="img/General/client ATH.webp" alt="ATH" class="client-logo" loading="lazy">
-          <img src="img/General/client mizuki.webp" alt="mizuki" class="client-logo" loading="lazy">
-          <img src="img/General/client rc.webp" alt="RC" class="client-logo" loading="lazy">
-          <img src="img/General/client bangsudu.webp" alt="bangsudu" class="client-logo" loading="lazy">
-          <img src="img/General/client bank rakyat.webp" alt="bank rakyat" class="client-logo" loading="lazy">
+      <!-- QUICK PICKER -->
+      <section id="pick" class="hm-wrap hm-section">
+        <div class="hm-head-center hm-reveal">
+          <span class="hm-eyebrow">Mula di sini</span>
+          <h2 class="hm-h2">Saya nak…</h2>
         </div>
-      </div>
+        <div class="hm-picks">
+          <a class="hm-pick hm-glass hm-lift hm-reveal" href="printing.html">
+            <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#9FD8F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M6 14h12v7H6z"></path></svg>
+            <b>Print sekarang</b><span>Sticker, business card, plan &amp; banyak lagi</span>
+          </a>
+          <a class="hm-pick hm-glass hm-lift hm-reveal" href="photography.html#convocation">
+            <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#9FD8F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path></svg>
+            <b>Tempah convocation</b><span>Pilih tarikh &amp; slot terus online</span>
+          </a>
+          <a class="hm-pick hm-glass hm-lift hm-reveal" href="web&app.html">
+            <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#9FD8F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+            <b>Buat website</b><span>Siap dalam 3 hari</span>
+          </a>
+          <a class="hm-pick hm-glass hm-lift hm-reveal" href="3D.html">
+            <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#9FD8F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"></path><path d="M3 7l9 5 9-5M12 12v10"></path></svg>
+            <b>Projek 3D</b><span>Render, animasi &amp; character</span>
+          </a>
+          <a class="hm-pick hm-glass hm-lift hm-reveal" href="workspace.html">
+            <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#9FD8F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="12" rx="2"></rect><path d="M2 20h20"></path></svg>
+            <b>Guna workspace</b><span>Check-in &amp; guna PC</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="hm-wrap hm-section">
+        <div class="hm-serv-head hm-reveal">
+          <div>
+            <span class="hm-eyebrow">Servis kami</span>
+            <h2 class="hm-h2">Where ideas happen</h2>
+          </div>
+          <p>Semua harga di bawah ialah harga bermula. Tekan kad untuk tengok pakej penuh.</p>
+        </div>
+        <div class="hm-services">
+          <a class="hm-serv hm-lift hm-reveal" href="printing.html">
+            <img src="img/General/printing.webp" alt="" loading="lazy"><span class="hm-serv-shade"></span>
+            <span class="hm-serv-body"><b>Printing</b><span>Sticker, business card, plan printing</span><em>Dari RM0.30</em></span>
+          </a>
+          <a class="hm-serv hm-lift hm-reveal" href="photography.html">
+            <img src="img/General/photography.webp" alt="" loading="lazy"><span class="hm-serv-shade"></span>
+            <span class="hm-serv-body"><b>Photography</b><span>Convocation, wedding, event &amp; video</span><em>Dari RM55/pax</em></span>
+          </a>
+          <a class="hm-serv hm-lift hm-reveal" href="3D.html">
+            <img src="img/General/3D design.webp" alt="" loading="lazy"><span class="hm-serv-shade"></span>
+            <span class="hm-serv-body"><b>3D Design</b><span>Architecture, interior, character &amp; animation</span><em class="is-ghost">Tanya harga</em></span>
+          </a>
+          <a class="hm-serv hm-lift hm-reveal" href="web&app.html">
+            <img src="img/General/website.webp" alt="" loading="lazy"><span class="hm-serv-shade"></span>
+            <span class="hm-serv-body"><b>Website &amp; App</b><span>Landing page, corporate, e-commerce</span><em>Dari RM699</em></span>
+          </a>
+          <a class="hm-serv hm-serv-ws hm-lift hm-reveal" href="workspace.html">
+            <span class="hm-ws-word" aria-hidden="true">Workspace</span>
+            <span class="hm-serv-body"><b>Workspace</b><span>Ruang kerja &amp; PC untuk guna sendiri</span></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="hm-wrap hm-section">
+        <div class="hm-about">
+          <div class="hm-about-img hm-reveal">
+            <img src="img/About us/DAKWAT-PIXEL-web.webp" alt="Kedai Dakwat Space dalam gaya pixel art" loading="lazy">
+          </div>
+          <div class="hm-about-text hm-reveal">
+            <span class="hm-eyebrow">About Dakwat Space</span>
+            <h2 class="hm-h2" style="margin-top:0;">Bermula dari printing last-minute.</h2>
+            <p>It all started with a designer struggling with last-minute printing at the worst possible hours.</p>
+            <p>That problem became an idea, and that idea became Dakwat Space.</p>
+            <p>Now, it's a creative hub for students, creators, and anyone who needs things done fast, creative and simple.</p>
+            <a href="About Us.html" class="hm-btn hm-btn-ghost" style="align-self:flex-start; margin-top:8px;">Kenali kami</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENTS -->
+      <section class="hm-section">
+        <h2 class="hm-h2 hm-reveal" style="text-align:center; margin-bottom:28px;">Who we've worked with</h2>
+        <div class="hm-clients-mask">
+          <div class="hm-track" id="hmLogos">
+            <span class="hm-logo"><img src="img/General/client 10 Camp.webp" alt="10 Camp" loading="lazy"></span>
+            <span class="hm-logo"><img src="img/General/client AAK.png" alt="AAK" loading="lazy"></span>
+            <span class="hm-logo"><img src="img/General/client ATH.webp" alt="ATH" loading="lazy"></span>
+            <span class="hm-logo"><img src="img/General/client GPS.png" alt="GPS" loading="lazy"></span>
+            <span class="hm-logo"><img src="img/General/client JKR.webp" alt="JKR" loading="lazy"></span>
+            <span class="hm-logo"><img src="img/General/client Melodius.webp" alt="Melodius" loading="lazy"></span>
+            <span class="hm-logo"><img src="img/General/client bangsudu.webp" alt="Bangsudu" loading="lazy"></span>
+            <span class="hm-logo"><img src="img/General/client bank rakyat.webp" alt="Bank Rakyat" loading="lazy"></span>
+            <span class="hm-logo"><img src="img/General/client ipoh awning.png" alt="Ipoh Awning" loading="lazy"></span>
+            <span class="hm-logo"><img src="img/General/client mizuki.webp" alt="Mizuki Cakes" loading="lazy"></span>
+            <span class="hm-logo"><img src="img/General/client rc.webp" alt="RC by Skin Experts" loading="lazy"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISIT -->
+      <section id="visit" class="hm-wrap hm-section">
+        <div class="hm-visit hm-reveal">
+          <div style="flex:1 1 420px; min-width:0;">
+            <h2>Jom singgah Dakwat Space.</h2>
+            <p>No.38-2, Jalan Dataran Suria 15/8, Seksyen 15, 42300 Puncak Alam, Selangor</p>
+          </div>
+          <div class="hm-visit-btns">
+            <a class="wa" href="https://wa.me/60145800098?text=Hi%20Dakwat%20Space" target="_blank" rel="noopener">WhatsApp kami</a>
+            <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Dakwat+Space+No.38-2+Jalan+Dataran+Suria+15%2F8+Puncak+Alam" target="_blank" rel="noopener">Buka di Google Maps</a>
+          </div>
+        </div>
+      </section>
 
     </div>
 
@@ -297,109 +452,40 @@ https://templatemo.com/tm-560-astro-motion
 <script src="js/templatemo-script.js"></script>
 <script src="js/glass-enhance.js"></script>
 <script>
-const track = document.querySelector('.carousel-track');
-const slides = Array.from(document.querySelectorAll('.carousel-slide'));
-const prevBtn = document.querySelector('.carousel-btn.prev');
-const nextBtn = document.querySelector('.carousel-btn.next');
-
-let currentIndex = 1; 
-let slideWidth = slides[0].offsetWidth + 30; 
-let isDragging = false;
-let startX = 0;
-let currentTranslate = 0;
-let prevTranslate = 0;
-let animationID;
-
-function setPosition() {
-  const slide = slides[currentIndex];
-
-  const slideWidth = slide.getBoundingClientRect().width;
-  const containerWidth = track.parentElement.getBoundingClientRect().width;
-
-  const offset = (containerWidth - slideWidth) / 2;
-
-  const slideLeft = slide.offsetLeft;
-
-  track.style.transform = `translateX(${offset - slideLeft}px)`;
-}
-
-setPosition();
-
-// --- Buttons ---
-prevBtn.addEventListener('click', () => {
-  currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-  setPosition();
-  updateFocus();
-});
-nextBtn.addEventListener('click', () => {
-  currentIndex = (currentIndex + 1) % slides.length;
-  setPosition();
-  updateFocus();
-});
-
-
-// --- Swipe (touch) ---
-track.addEventListener('touchstart', touchStart);
-track.addEventListener('touchmove', touchMove);
-track.addEventListener('touchend', touchEnd);
-
-function touchStart(e) {
-  isDragging = true;
-  startX = e.touches[0].clientX;
-  prevTranslate = getTranslateX();
-  track.style.transition = "none"; 
-}
-
-function touchMove(e) {
-  if (!isDragging) return;
-  const currentX = e.touches[0].clientX;
-  const diff = currentX - startX;
-  currentTranslate = prevTranslate + diff;
-  track.style.transform = `translateX(${currentTranslate}px)`;
-}
-
-function touchEnd(e) {
-  isDragging = false;
-  track.style.transition = "transform 0.6s ease";
-
-  const movedBy = currentTranslate - prevTranslate;
-
-  if (movedBy < -50) {
-    currentIndex = (currentIndex + 1) % slides.length;
-  }
-  if (movedBy > 50) {
-    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+(function () {
+  // Duplicate the client logos once so the strip loops without a gap.
+  var logos = document.getElementById('hmLogos');
+  if (logos) {
+    Array.prototype.slice.call(logos.children).forEach(function (n) {
+      var c = n.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      var img = c.querySelector('img'); if (img) img.alt = '';
+      logos.appendChild(c);
+    });
   }
 
-  setPosition();
-  updateFocus();
-}
-
-
-function getTranslateX() {
-  const matrix = window.getComputedStyle(track).transform;
-  if (matrix === "none") return 0;
-  return parseFloat(matrix.split(',')[4]);
-}
-
-// --- Focus effect ---
-function updateFocus() {
-  slides.forEach((slide, i) => {
-    slide.classList.remove('focused', 'side', 'far');
-    if (i === currentIndex) {
-      slide.classList.add('focused');
-    } else if (Math.abs(i - currentIndex) === 1) {
-      slide.classList.add('side');
-    } else {
-      slide.classList.add('far');
-    }
+  // Scroll reveal: fade blocks up as they reach the screen.
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var vh = window.innerHeight;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var t = e.target;
+      t.classList.remove('hm-hide');
+      io.unobserve(t);
+      setTimeout(function () { t.style.transitionDelay = ''; }, 1400); // hover effects then respond instantly
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+  document.querySelectorAll('.hm-page .hm-reveal').forEach(function (el) {
+    if (el.getBoundingClientRect().top <= vh * 0.92) return; // already on screen
+    el.classList.add('hm-hide');
+    var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('hm-reveal'); });
+    var i = sibs.indexOf(el);
+    if (i > 0) el.style.transitionDelay = Math.min(i, 5) * 0.08 + 's';
+    io.observe(el);
   });
-}
-updateFocus();
-window.addEventListener('resize', () => {
-  setTimeout(setPosition, 100);
-});
-
+})();
 </script>
 
 <script>
@@ -420,85 +506,19 @@ for (i = 0; i < acc.length; i++) {
   </script>
 
 <script>
+// Fix for iOS Safari: 100vh includes the area under the address bar, which
+// causes extra blank space / cut-off content on iPhone. Use the real visible
+// height instead, kept in sync on resize/orientation change.
 (function(){
-  var intro = document.getElementById('cloudIntro');
-  if (!intro) return;
-  var hint = document.getElementById('cloudScrollHint');
-  var siteNav = document.querySelector('.cd-slider-nav');
-
-  var layers = [
-    { el: document.getElementById('cloudBack'),   base:[-55,-20],  speed:[20, 35]  },
-    { el: document.getElementById('cloudBack2'),  base:[15,-35],   speed:[-20, 40] },
-    { el: document.getElementById('cloudMid'),    base:[-70,25],   speed:[-40, -25]},
-    { el: document.getElementById('cloudMid2'),   base:[45,35],    speed:[40, -30] },
-    { el: document.getElementById('cloudFront'),  base:[-50,75],   speed:[0, -90]  },
-    { el: document.getElementById('cloudFront2'), base:[-50,-95],  speed:[0, 90]   }
-  ].filter(function(L){ return L.el; });
-
-  var scales = { cloudBack:0.75, cloudBack2:0.65, cloudMid:0.95, cloudMid2:1.0, cloudFront:1.5, cloudFront2:1.5 };
-  var flips = { cloudBack2:true, cloudMid:true, cloudFront2:true };
-
-  function fadeWindow(p, inStart, inEnd, outStart, outEnd){
-    if (p <= inStart || p >= outEnd) return 0;
-    if (p < inEnd) return (p - inStart) / (inEnd - inStart);
-    if (p < outStart) return 1;
-    return 1 - (p - outStart) / (outEnd - outStart);
+  function setRealVH(){
+    document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
   }
-
-  var introText = document.getElementById('ciIntroText');
-  var ciLogo = document.getElementById('ciLogo');
-  var outroText = document.getElementById('ciOutroText');
-
-  function onScroll() {
-    var rect = intro.getBoundingClientRect();
-    var vh = window.innerHeight || 800;
-    var total = intro.offsetHeight - vh;
-    var progress = total > 0 ? (-rect.top) / total : 0;
-    progress = Math.max(0, Math.min(1, progress));
-
-    layers.forEach(function(L){
-      var id = L.el.id;
-      var dx = L.base[0] + L.speed[0] * progress;
-      var dy = L.base[1] + L.speed[1] * progress;
-      var scale = scales[id] + progress * 0.25;
-      var flip = flips[id] ? ' scaleX(-1)' : '';
-      L.el.style.transform = 'translate(' + dx + '%,' + dy + '%) scale(' + scale + ')' + flip;
-    });
-
-    if (introText) {
-      var introOpacity = fadeWindow(progress, 0.0, 0.10, 0.16, 0.26);
-      introText.style.opacity = introOpacity;
-      introText.style.transform = 'translate(-50%,-50%) translateY(' + (-(1-introOpacity) * 20) + 'px)';
-    }
-
-    if (ciLogo) {
-      var logoOpacity = fadeWindow(progress, 0.28, 0.40, 0.55, 0.68);
-      ciLogo.style.opacity = logoOpacity;
-      ciLogo.style.transform = 'translate(-50%,-50%) scale(' + (0.9 + logoOpacity * 0.1) + ')';
-    }
-
-    if (outroText) {
-      var outroOpacity = fadeWindow(progress, 0.72, 0.85, 0.97, 1.0);
-      outroText.style.opacity = outroOpacity;
-      outroText.style.transform = 'translate(-50%,-50%) translateY(' + ((1-outroOpacity) * 20) + 'px)';
-    }
-
-    if (hint) hint.style.opacity = String(Math.max(0, 1 - progress * 6));
-
-    // Hide the site nav (logo + menu) while the cloud intro is playing,
-    // fade it back in only once the intro has nearly finished.
-    if (siteNav) {
-      var navOpacity = progress < 0.92 ? 0 : (progress - 0.92) / 0.08;
-      navOpacity = Math.max(0, Math.min(1, navOpacity));
-      siteNav.style.opacity = String(navOpacity);
-      siteNav.style.pointerEvents = navOpacity < 0.5 ? 'none' : 'auto';
-    }
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
+  setRealVH();
+  window.addEventListener('resize', setRealVH);
+  window.addEventListener('orientationchange', function(){ setTimeout(setRealVH, 150); });
 })();
 </script>
+
+
 </body>
 </html>
