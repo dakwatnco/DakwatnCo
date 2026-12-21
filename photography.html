@@ -19,18 +19,16 @@ TemplateMo 560 Astro Motion
 https://templatemo.com/tm-560-astro-motion
 
 -->
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
   /* ===== Photography page (scoped to .ph-page) ===== */
-  @font-face { font-family:'PhBebas'; src:url('webfonts/BebasNeue-Regular.otf') format('opentype'); font-weight:400; font-display:swap; }
   .ph-page { color:#F4F1EA; font-family:'Poppins',system-ui,sans-serif; font-size:16px; line-height:1.6; padding:0; }
   .ph-page *, .ph-page *::before, .ph-page *::after { box-sizing:border-box; }
   .ph-page p { color:inherit; margin:0; line-height:1.6; }
   .ph-page h1, .ph-page h2, .ph-page h3 { color:inherit; }
   .ph-page a { text-decoration:none; }
   .ph-wrap { max-width:1160px; margin:0 auto; padding-left:24px; padding-right:24px; }
-  .ph-display { font-family:'PhBebas','Bebas Neue',sans-serif; font-weight:400; letter-spacing:1px; margin:0; line-height:1; text-shadow:0 4px 24px rgba(0,0,0,.45); }
-  .ph-script { font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:500; }
+  .ph-display { font-family:'Poppins',sans-serif; font-weight:700; letter-spacing:-1px; margin:0; line-height:1.1; text-shadow:0 4px 24px rgba(0,0,0,.45); }
+  .ph-script { font-family:'Poppins',sans-serif; font-weight:600; }
   .ph-sub { color:#DDE3EE !important; max-width:640px; margin:0 auto !important; text-align:center; }
   .ph-section { padding-top:88px; }
   .ph-center { text-align:center; }
@@ -39,8 +37,8 @@ https://templatemo.com/tm-560-astro-motion
 
   /* Hero + section chips */
   .ph-hero { padding-top:48px; padding-bottom:8px; display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; }
-  .ph-h1 { font-size:clamp(56px,8vw,104px); letter-spacing:2px; }
-  .ph-h2 { font-size:clamp(44px,6vw,72px); }
+  .ph-h1 { font-size:clamp(40px,6vw,72px); letter-spacing:-1.5px; }
+  .ph-h2 { font-size:clamp(30px,4vw,48px); }
   .ph-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:8px; }
   .ph-chip { padding:10px 18px; border-radius:999px; border:1px solid rgba(195,232,252,.55); background:rgba(11,16,32,.35); color:#F4F1EA !important; font-size:14px; min-height:44px; display:inline-flex; align-items:center; transition:all .2s ease; }
   .ph-chip:hover, .ph-chip.is-first { background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020 !important; border-color:transparent; }
@@ -55,11 +53,11 @@ https://templatemo.com/tm-560-astro-motion
   /* Packages */
   .ph-pkg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:18px; }
   .ph-pkg { border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:12px; text-align:left; }
-  .ph-pkg-name { font-size:22px; }
-  .ph-price { font-family:'PhBebas','Bebas Neue',sans-serif; font-size:48px; line-height:1; color:#C3E8FC; }
+  .ph-pkg-name { font-size:19px; }
+  .ph-price { font-family:'Poppins',sans-serif; font-weight:700; font-size:36px; letter-spacing:-1px; line-height:1.1; color:#C3E8FC; }
   .ph-price small { font-family:'Poppins',sans-serif; font-size:14px; color:#C9CFDD; }
   .ph-tier { display:flex; justify-content:space-between; align-items:baseline; font-size:14px; color:#C9CFDD; }
-  .ph-tier b { font-family:'PhBebas','Bebas Neue',sans-serif; font-weight:400; font-size:30px; color:#C3E8FC; }
+  .ph-tier b { font-family:'Poppins',sans-serif; font-weight:700; font-size:20px; color:#C3E8FC; }
   .ph-pkg ul { margin:0; padding-left:18px; font-size:14px; color:#DDE3EE; }
   .ph-transport { margin:18px auto 0 !important; max-width:760px; text-align:center; font-size:14px; color:#F4F1EA !important; background:rgba(255,255,255,.08); border:1px solid rgba(195,232,252,.3); border-radius:14px; padding:12px 18px; }
 
@@ -98,7 +96,7 @@ https://templatemo.com/tm-560-astro-motion
   .ph-pax-n { font-size:22px; font-weight:700; min-width:32px; text-align:center; }
   .ph-total { border-top:1px solid rgba(255,255,255,.12); padding-top:16px; display:flex; justify-content:space-between; align-items:baseline; }
   .ph-total span { font-size:14px; color:#C9CFDD; }
-  .ph-total b { font-family:'PhBebas','Bebas Neue',sans-serif; font-weight:400; font-size:44px; line-height:1; color:#C3E8FC; }
+  .ph-total b { font-family:'Poppins',sans-serif; font-weight:700; font-size:32px; line-height:1; color:#C3E8FC; }
   .ph-wa { display:flex; align-items:center; justify-content:center; min-height:54px; border-radius:999px; background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020 !important; font-weight:700; box-shadow:0 10px 25px rgba(105,102,183,.29), inset 0 2px 5px rgba(255,255,255,.8), inset 0 -3px 8px rgba(66,66,102,.6); }
   .ph-wa:hover { background:linear-gradient(180deg,#e6e6e6,#9fd8f5); }
   .ph-wa-off { display:flex; align-items:center; justify-content:center; min-height:54px; border-radius:999px; border:1px dashed rgba(255,255,255,.3); color:#B9C2D3; font-size:14px; }
@@ -127,12 +125,12 @@ https://templatemo.com/tm-560-astro-motion
   .ph-duo { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px; }
   .ph-duo-card { border-radius:24px; padding:20px; display:flex; gap:20px; align-items:center; text-align:left; }
   .ph-duo-card .ph-vid { flex:0 0 160px; width:160px; }
-  .ph-duo-card h2 { font-size:40px; margin-bottom:8px; }
+  .ph-duo-card h2 { font-size:28px; margin-bottom:8px; }
   .ph-duo-card p { font-size:15px; color:#DDE3EE !important; }
 
   /* CTA */
   .ph-cta { margin:88px auto 72px; background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; border-radius:24px; padding:48px 40px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px; box-shadow:0 20px 50px rgba(0,0,0,.35); max-width:1112px; text-align:left; }
-  .ph-cta h2 { font-family:'PhBebas','Bebas Neue',sans-serif; font-weight:400; font-size:clamp(40px,5vw,60px); line-height:.95; margin:0; color:#0B1020; }
+  .ph-cta h2 { font-family:'Poppins',sans-serif; font-weight:700; letter-spacing:-1px; font-size:clamp(28px,3.4vw,42px); line-height:1.1; margin:0; color:#0B1020; }
   .ph-cta p { margin-top:10px !important; font-weight:500; color:#0B1020 !important; }
   .ph-cta a { background:#0B1020; color:#F4F1EA !important; font-weight:700; padding:16px 30px; border-radius:999px; min-height:52px; display:inline-flex; align-items:center; }
 
@@ -243,7 +241,7 @@ https://templatemo.com/tm-560-astro-motion
       <!-- CONVOCATION -->
       <section id="convocation" class="ph-wrap ph-section">
         <div class="ph-center ph-reveal">
-          <div class="ph-script" style="font-size:22px; color:#C3E8FC;">Pre &amp; Post</div>
+          <div class="ph-script" style="font-size:18px; color:#C3E8FC;">Pre &amp; Post</div>
           <h2 class="ph-display ph-h2">Convocation</h2>
           <p class="ph-sub" style="margin-top:10px !important;">Your graduation only comes once, so let's make it count. Solo portraits, family moments, or group shots with your closest friends.</p>
         </div>
@@ -314,7 +312,7 @@ https://templatemo.com/tm-560-astro-motion
         <!-- Booking -->
         <div class="ph-book ph-reveal" id="convoBooking">
           <div class="ph-book-cal">
-            <h3 class="ph-script" style="margin:0 0 4px; font-size:28px;">Tempah tarikh anda</h3>
+            <h3 class="ph-script" style="margin:0 0 4px; font-size:24px;">Tempah tarikh anda</h3>
             <p style="margin:0 0 20px; font-size:14px; color:#C9CFDD;">Pilih tarikh, kemudian slot pagi, petang atau malam.</p>
             <div class="ph-cal-head">
               <button type="button" class="ph-round" id="calPrev" aria-label="Bulan sebelum">&#8249;</button>
@@ -420,11 +418,11 @@ https://templatemo.com/tm-560-astro-motion
       <!-- EVENT -->
       <section id="event" class="ph-wrap ph-section">
         <div class="ph-center ph-reveal">
-          <h2 class="ph-display ph-h2" style="font-size:clamp(36px,5vw,60px);">10 Camp Cerita Kita Event</h2>
+          <h2 class="ph-display ph-h2" style="font-size:clamp(26px,3.4vw,40px);">10 Camp Cerita Kita Event</h2>
         </div>
         <button type="button" class="ph-vid ph-reveal ph-vid-wide" data-yt="3I0sfI_GFx4" aria-label="Main video 10 Camp Cerita Kita Event"><img src="https://i.ytimg.com/vi/3I0sfI_GFx4/hqdefault.jpg" alt="" loading="lazy"><span class="ph-play"><span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0B1020"><path d="M8 5v14l11-7z"></path></svg></span></span></button>
         <div class="ph-center ph-reveal" style="margin-top:72px;">
-          <h2 class="ph-display ph-h2" style="font-size:clamp(36px,5vw,60px);">10 Camp — The Great Outdoor Expo</h2>
+          <h2 class="ph-display ph-h2" style="font-size:clamp(26px,3.4vw,40px);">10 Camp — The Great Outdoor Expo</h2>
         </div>
         <div class="ph-grid3">
           <button type="button" class="ph-shot ph-reveal" data-lb="event"><img src="img/Photography/photography 10 camp (1).webp" alt="10 Camp Great Outdoor Expo photo 1" loading="lazy"></button>
