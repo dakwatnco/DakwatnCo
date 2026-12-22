@@ -18,6 +18,121 @@ TemplateMo 560 Astro Motion
 https://templatemo.com/tm-560-astro-motion
 
 -->
+<style>
+  /* ===== Printing page (scoped to .pr-page) ===== */
+  .pr-page { color:#F4F1EA; font-family:'Poppins',system-ui,sans-serif; font-size:16px; line-height:1.6; padding:0; overflow-x:hidden; overflow-x:clip; }
+  .pr-page *, .pr-page *::before, .pr-page *::after { box-sizing:border-box; }
+  .pr-page p { color:inherit; margin:0; line-height:1.6; }
+  .pr-page h1, .pr-page h2, .pr-page h3 { color:inherit; font-family:'Poppins',sans-serif; margin:0; }
+  .pr-page a { text-decoration:none; }
+  .pr-wrap { max-width:1200px; margin:0 auto; padding:0 8px; }
+  .pr-eyebrow { font-size:13px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#9FD8F5; }
+  .pr-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 24px; border-radius:999px; font-weight:600; font-size:15px; color:#0B1020 !important; background:linear-gradient(180deg,#ffffff,#c3e8fc); box-shadow:0 10px 25px rgba(105,102,183,.29), inset 0 2px 5px rgba(255,255,255,.8), inset 0 -3px 8px rgba(66,66,102,.6); border:0; transition:transform .2s ease; }
+  .pr-btn:hover { transform:translateY(-2px); }
+
+  /* hero */
+  .pr-hero { padding:56px 0 12px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .pr-badge { display:inline-flex; align-items:center; gap:10px; padding:8px 16px; border-radius:999px; background:rgba(126,224,176,.12); border:1px solid rgba(126,224,176,.45); color:#A7F0CC; font-size:14px; font-weight:600; }
+  .pr-dot { width:9px; height:9px; border-radius:99px; background:#7EE0B0; animation:prPulse 2s ease-out infinite; }
+  @keyframes prPulse { 0%{box-shadow:0 0 0 0 rgba(126,224,176,.7)} 70%{box-shadow:0 0 0 9px rgba(126,224,176,0)} 100%{box-shadow:0 0 0 0 rgba(126,224,176,0)} }
+  .pr-hero h1 { font-weight:700; font-size:clamp(32px,5.4vw,62px); line-height:1.1; letter-spacing:-1.2px; max-width:860px; text-shadow:0 6px 30px rgba(0,0,0,.5); }
+  .pr-hero .pr-lead { font-size:clamp(15px,1.6vw,17px); color:#DDE3EE; max-width:640px; }
+  .pr-search { width:100%; max-width:620px; display:flex; align-items:center; gap:10px; background:#fff; border-radius:999px; padding:6px 6px 6px 20px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .pr-search svg { flex:0 0 auto; }
+  .pr-search input { flex:1; min-width:0; border:0; outline:none; font:inherit; font-size:16px; color:#0B1020; background:transparent; min-height:44px; }
+  .pr-search button { flex:0 0 auto; min-height:44px; padding:0 18px; border-radius:999px; border:0; background:#0B1020; color:#F4F1EA; font:inherit; font-weight:600; font-size:14px; cursor:pointer; }
+  .pr-search button[hidden] { display:none; }
+  .pr-popular { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; align-items:center; }
+  .pr-popular span { font-size:13px; color:#B9C4D6; }
+  .pr-chip { min-height:38px; padding:0 14px; border-radius:999px; border:1px solid rgba(195,232,252,.45); background:rgba(11,16,32,.45); color:#F4F1EA; font:inherit; font-size:13px; cursor:pointer; transition:background .2s ease; }
+  .pr-chip:hover { background:rgba(195,232,252,.18); }
+
+  /* products */
+  .pr-products { padding:48px 0 16px; scroll-margin-top:90px; }
+  .pr-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:8px; margin-bottom:16px; }
+  .pr-head h2 { font-weight:700; font-size:clamp(26px,3.4vw,42px); line-height:1.1; letter-spacing:-1px; margin-top:6px; }
+  .pr-count { font-size:14px; color:#C9CFDD; }
+  .pr-cats { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; margin-bottom:14px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .pr-cats::-webkit-scrollbar { display:none; }
+  .pr-cat { flex:0 0 auto; min-height:44px; padding:0 18px; border-radius:999px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; white-space:nowrap; background:rgba(11,16,32,.55); color:#F4F1EA; border:1px solid rgba(195,232,252,.4); transition:all .25s ease; }
+  .pr-cat.on { background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; border-color:#fff; box-shadow:0 8px 20px rgba(105,102,183,.29); }
+  .pr-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:14px; }
+  .pr-card { display:flex; flex-direction:column; border-radius:18px; overflow:hidden; background:rgba(11,16,32,.72); border:1px solid rgba(255,255,255,.14); color:#F4F1EA !important; transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease; }
+  .pr-card:hover { transform:translateY(-6px); box-shadow:0 24px 50px rgba(0,0,0,.5); border-color:rgba(195,232,252,.7); }
+  .pr-card img { width:100%; height:auto !important; max-width:none; aspect-ratio:4/5; object-fit:cover; display:block; background:#141c30; }
+  .pr-card .pr-info { display:flex; flex-direction:column; gap:6px; padding:12px 14px 14px; flex:1; }
+  .pr-card b { font-weight:600; font-size:15px; line-height:1.3; }
+  .pr-tag { align-self:flex-start; font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; margin-top:auto; }
+  .pr-tag.price { background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; }
+  .pr-tag.wa { background:rgba(126,224,176,.14); color:#A7F0CC; border:1px solid rgba(126,224,176,.4); }
+  .pr-tag.go { color:#C3E8FC; padding-left:0; }
+  .pr-card.pr-hide { display:none; }
+  .pr-card.pr-in { animation:prPop .4s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes prPop { from{opacity:0; transform:scale(.95) translateY(8px)} }
+  .pr-empty { text-align:center; padding:36px 16px; background:rgba(11,16,32,.6); border-radius:20px; border:1px dashed rgba(255,255,255,.25); }
+  .pr-empty[hidden] { display:none; }
+  .pr-empty b { display:block; font-weight:600; font-size:18px; }
+  .pr-empty p { margin:6px 0 16px; color:#C9CFDD; }
+
+  /* track */
+  .pr-track { padding:64px 0 16px; scroll-margin-top:90px; }
+  .pr-track-card { background:rgba(11,16,32,.74); border:1px solid rgba(195,232,252,.25); border-radius:28px; padding:32px; display:flex; flex-wrap:wrap; gap:28px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 30px 80px rgba(0,0,0,.35); }
+  .pr-track-l { flex:1 1 320px; min-width:0; }
+  .pr-track-l h2 { font-weight:700; font-size:clamp(26px,3vw,38px); line-height:1.1; letter-spacing:-1px; margin:6px 0 8px; }
+  .pr-track-l p { color:#C9CFDD; font-size:15px; margin-bottom:18px; }
+  .pr-track-l label { display:block; font-size:13px; font-weight:600; margin-bottom:8px; }
+  .pr-track-l input { width:100%; min-height:52px; border-radius:14px; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.08); color:#F4F1EA; padding:0 16px; font:inherit; font-size:16px; outline:none; }
+  .pr-track-l input:focus { border-color:#9FD8F5; box-shadow:0 0 0 3px rgba(159,216,245,.25); }
+  .pr-track-l input::placeholder { color:#9FB0C8; }
+  .pr-track-r { flex:1 1 380px; min-width:0; display:flex; flex-direction:column; gap:10px; justify-content:center; }
+  .pr-orders { display:flex; flex-direction:column; gap:10px; max-height:360px; overflow-y:auto; padding-right:2px; }
+  .pr-order { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 18px; border-radius:16px; }
+  .pr-order.ready { background:rgba(126,224,176,.1); border:1px solid rgba(126,224,176,.35); }
+  .pr-order.making { background:rgba(245,194,107,.1); border:1px solid rgba(245,194,107,.35); }
+  .pr-order small { display:block; font-size:12px; color:#B9C4D6; }
+  .pr-order .pr-id { font-weight:600; word-break:break-word; }
+  .pr-status { flex:0 0 auto; display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; font-weight:600; font-size:14px; white-space:nowrap; }
+  .pr-order.ready .pr-status { background:#7EE0B0; color:#0b2a1c; }
+  .pr-order.making .pr-status { background:#F5C26B; color:#2e1d00; }
+  .pr-order.making .pr-status i { width:8px; height:8px; border-radius:99px; background:#2e1d00; animation:prBlink 1.2s ease-in-out infinite; }
+  @keyframes prBlink { 50%{opacity:.25} }
+  .pr-note { text-align:center; color:#C9CFDD; padding:16px; font-size:15px; }
+  .pr-note.d-none { display:none; }
+
+  /* slogan */
+  .pr-cta { padding:64px 0 72px; }
+  .pr-cta-card { background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; border-radius:28px; overflow:hidden; display:flex; flex-wrap:wrap; align-items:stretch; box-shadow:0 30px 80px rgba(0,0,0,.4); }
+  .pr-cta-txt { flex:1 1 360px; min-width:0; padding:40px; display:flex; flex-direction:column; justify-content:center; gap:14px; }
+  .pr-cta-txt h2 { font-weight:700; font-size:clamp(28px,3.6vw,46px); line-height:1.1; letter-spacing:-1px; color:#0B1020; }
+  .pr-cta-txt p { font-weight:500; color:#0B1020; }
+  .pr-cta-txt a { align-self:flex-start; display:inline-flex; align-items:center; min-height:52px; padding:0 28px; border-radius:999px; background:#0B1020; color:#F4F1EA !important; font-weight:600; }
+  .pr-cta-img { flex:1 1 360px; min-width:0; display:flex; align-items:flex-end; justify-content:center; padding-top:20px; }
+  .pr-cta-img img { width:100%; max-height:360px; object-fit:contain; object-position:bottom; display:block; }
+
+  .pr-page .pr-search input:focus-visible, .pr-page button:focus-visible, .pr-page a:focus-visible { outline:3px solid #9FD8F5; outline-offset:2px; }
+
+  @media (max-width:600px) {
+    .pr-wrap { padding:0; }
+    .pr-hero { padding-top:36px; gap:14px; }
+    .pr-search { padding-left:14px; }
+    .pr-search button { padding:0 14px; }
+    .pr-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .pr-card { border-radius:14px; }
+    .pr-card .pr-info { padding:10px 10px 12px; }
+    .pr-card b { font-size:14px; }
+    .pr-track-card { padding:22px 18px; border-radius:22px; }
+    .pr-order { flex-direction:column; align-items:flex-start; gap:8px; }
+    .pr-orders { max-height:none; overflow:visible; }
+    .pr-popular { gap:6px; }
+    .pr-cta-txt { padding:28px 22px; }
+    .pr-products, .pr-track, .pr-cta { padding-top:40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pr-dot, .pr-order.making .pr-status i { animation:none; }
+    .pr-card, .pr-cat, .pr-btn { transition:none; }
+    .pr-card.pr-in { animation:none; }
+  }
+</style>
 </head>
 
 <body>
@@ -75,301 +190,204 @@ https://templatemo.com/tm-560-astro-motion
       </div>        
     </div>
 
-    <div class="container-fluid tm-content-container">
+    <div class="container-fluid tm-content-container pr-page">
+      <div class="pr-wrap">
 
-      <div class="d-flex position-relative tm-border-top intro-container text-center"></div>
-      
-      <div class="title"><h1 class="fontbebas">PRINTING 24 HOURS</h1></div>
-
-
-      <div class="d-flex position-relative tm-border-bottom intro-container">
-          <div class="row justify-content-center fade-slide-down">
-            <div class="row align-items-center" style="padding-top: 60px;">
-              <div class="col-lg-4">
-                <div class="printing_image">
-                  <img class="hero-image" src="img/About us/DAKWAT PIXEL.jpeg">
-                </div>
-              </div>
-
-              <div class="col-lg-8 hero-text">
-                <div class="printing_text">
-                  <h1 class="fontbebas image-text" style="margin-bottom: 10px; font-size: clamp(28px, 2.4vw, 45px);">WHERE IDEAS HAPPEN</h1>
-                  <p class="image-text" style="color: aliceblue; text-align: left;">
-                    24-hour printing — print anytime, no waiting for office hours. Black & white or color, documents, posters, lamination, binding, stickers, bulk jobs, or print & pickup.
-                    <br><br>
-                    Perfect for students, office workers, business owners, or anyone with a last-minute print emergency. Fast, flexible, always open.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div class="row align-items-center text-center" style="padding-top: 60px;">
-              
-              <div class="col-lg-12 hero-text">
-                <div class="title"><a href="https://wa.me/60145800098" target="_blank" style="text-decoration:none; color:inherit;"><h1 class="fontbebas2" style="margin-bottom: 50px;">Need a help? <br /> WhatsApp Us &lt;3</h1></a></div>
-              </div>
-
-              <!-- Service Items Grid System -->
-              <div class="row justify-content-center text-center mobile-tight-grid">
-                <!-- Row 1 -->
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_booklet.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail BOOKLET.webp" alt="Booklet" class="img-fluid service-img">
-                      <p class="service-label">Booklet</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <div class="service-card">
-                    <img src="img/Printing/Thumbnail/thumbnail LETTER HEAD.webp" alt="Letter Head" class="img-fluid service-img">
-                    <p class="service-label">Letter Head</p>
-                  </div>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_flyers_brochures.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail FLYERS.webp" alt="Flyers" class="img-fluid service-img">
-                      <p class="service-label">Flyers</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_flyers_brochures.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail BROCHURE.webp" alt="Brochure" class="img-fluid service-img">
-                      <p class="service-label">Brochure</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_sticker.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail STICKER.webp" alt="sticker" class="img-fluid service-img">
-                      <p class="service-label">Sticker</p>
-                    </div>
-                  </a>
-                </div>
-
-                <!-- Row 2 -->
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_money_pocket.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail MONEY POCKET.webp" alt="Money Pocket" class="img-fluid service-img">
-                      <p class="service-label">Money Pocket</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_artcard.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail ARTCARD.webp" alt="Artcard" class="img-fluid service-img">
-                      <p class="service-label">Artcard</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_sijil.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail SIJIL.webp" alt="Sijil" class="img-fluid service-img">
-                      <p class="service-label">Sijil</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_businesscard.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail BUSINESS CARD.webp" alt="Business Card" class="img-fluid service-img">
-                      <p class="service-label">Bussiness Card</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <div class="service-card">
-                    <img src="img/Printing/Thumbnail/thumbnail PASSPORT.webp" alt="Passport" class="img-fluid service-img">
-                    <p class="service-label">Passport</p>
-                  </div>
-                </div>
-
-                <!-- Row 3 -->
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_photo.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail GAMBAR.webp" alt="gambar" class="img-fluid service-img">
-                      <p class="service-label">Gambar</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_weddingcard.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail WEDDING CARD.webp" alt="Wedding Card" class="img-fluid service-img">
-                      <p class="service-label">Wedding Card</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_banner_bunting.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail BUNTING.webp" alt="Bunting" class="img-fluid service-img">
-                      <p class="service-label">Bunting</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_banner_bunting.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail BANNER.webp" alt="Banner" class="img-fluid service-img">
-                      <p class="service-label">Banner</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                <a href="print_tagging.html" target="_blank">
-                  <div class="service-card">
-                    <img src="img/Printing/Thumbnail/thumbnail TAGGING.webp" alt="Tagging" class="img-fluid service-img">
-                    <p class="service-label">Tagging</p>
-                  </div>
-                </a>
-                </div>
-
-                <!-- Row 4 -->
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_binding.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail BINDING.webp" alt="Binding" class="img-fluid service-img">
-                      <p class="service-label">Binding</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_laminate.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail LAMINATE PAPER.webp" alt="Laminate" class="img-fluid service-img">
-                      <p class="service-label">Laminate</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_planprinting.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail A3 PLAN.webp" alt="A3 Plan" class="img-fluid service-img">
-                      <p class="service-label">A3 Plan</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_bulkprint.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail BULK PRINT.webp" alt="Bulk Print" class="img-fluid service-img">
-                      <p class="service-label">Bulk Print</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <div class="service-card">
-                    <img src="img/Printing/Thumbnail/thumbnail TENT CARD.webp" alt="Tent Card" class="img-fluid service-img">
-                    <p class="service-label">Tent Card</p>
-                  </div>
-                </div>
-                
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_tagging_namecard.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail NAMECARD LANYARD.webp" alt="Namecard" class="img-fluid service-img">
-                      <p class="service-label">Namecard Lanyard</p>
-                    </div>
-                  </a>
-                </div>
-
-                <!-- Row 5: New items -->
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_voucher.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail VOUCHER COUPON.jpg" alt="Voucher & Coupon" class="img-fluid service-img">
-                      <p class="service-label">Voucher & Coupon</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <div class="service-card">
-                    <img src="img/Printing/Thumbnail/thumbnail SEWA STAND.png" alt="Sewa Stand" class="img-fluid service-img">
-                    <p class="service-label">Sewa Stand</p>
-                  </div>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_poster.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail POSTER.png" alt="Poster" class="img-fluid service-img">
-                      <p class="service-label">Poster</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_planprinting.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail PLAN PRINTING.png" alt="Plan Printing" class="img-fluid service-img">
-                      <p class="service-label">Plan Printing</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_mirrorsticker.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail MIRROR STICKER.png" alt="Custom Mirror Sticker" class="img-fluid service-img">
-                      <p class="service-label">Custom Mirror Sticker</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_photo.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail GLOSSY PAPER NEW.png" alt="Glossy Paper" class="img-fluid service-img">
-                      <p class="service-label">Glossy Paper</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="col-xl-2 col-md-4 col-6 mb-4">
-                  <a href="print_customdiecut.html" target="_blank">
-                    <div class="service-card">
-                      <img src="img/Printing/Thumbnail/thumbnail CUSTOM DIECUT.png" alt="Custom Diecut" class="img-fluid service-img">
-                      <p class="service-label">Custom Diecut</p>
-                    </div>
-                  </a>
-                </div>
-              </div>
-
-              <div class="col-lg-12 hero-text">
-                <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white">
-                  <h1 class="fontbebas mb-4 text-dark" style="font-size: 38px;">Track Your Order</h1>
-
-                  <div class="form-group mb-4">
-                    <label class="form-label-header fw-bold">Customer ID</label>
-                    <input type="text" id="searchCustomerId" class="form-control" placeholder="cth: cust 0001">
-                  </div>
-
-                  <!-- This container will be dynamically filled by Firebase -->
-                  <div id="orderTrackingList" class="d-flex flex-column gap-3">
-                    <div class="text-center text-muted py-3">Loading live orders...</div>
-                  </div>
-                  <div id="noMatchMsg" class="text-center text-muted py-3 d-none">Tiada order dijumpai untuk Customer ID tersebut.</div>
-                </div>
-              </div>
-
-              <!-- Mascot and Slogan Footer Area -->
-              <div class="row text-center mt-5">
-                <div class="col-12">
-                  <h3 class="image-text fontbebas" style="letter-spacing: 1px; font-size: clamp(28px, 2.4vw, 45px); text-align: center;">“Last Minute? Ingat Dakwat Space”</h3>
-                  <img src="img/Printing/DAKWAT SHOPFRONT.webp" alt="Dakwat Space Shopfront" class="img-fluid mt-3" style="max-height: 320px; border-radius: 12px;">
-                </div>
-              </div>
-
+        <!-- HERO -->
+        <section class="pr-hero">
+          <span class="pr-badge"><span class="pr-dot"></span>Buka 24 jam</span>
+          <h1>Print bila-bila masa. Tak perlu tunggu waktu pejabat.</h1>
+          <p class="pr-lead">Hitam putih atau warna, dokumen, poster, laminate, binding, sticker, kerja pukal, atau print &amp; pickup. Untuk student, pekerja pejabat, peniaga, dan sesiapa yang ada kecemasan print last-minute.</p>
+          <form class="pr-search" role="search" id="prSearchForm" onsubmit="return false;">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6478" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <label for="prSearch" class="visually-hidden">Cari produk</label>
+            <input id="prSearch" type="search" placeholder="Cari: sticker, banner, passport…" autocomplete="off">
+            <button type="button" id="prClear" hidden>Padam</button>
+            <button type="submit" id="prGo">Cari</button>
+          </form>
+          <div class="pr-popular">
+            <span>Popular:</span>
+            <button type="button" class="pr-chip" data-q="bulk print">Bulk Print</button>
+            <button type="button" class="pr-chip" data-q="sticker">Sticker</button>
+            <button type="button" class="pr-chip" data-q="business card">Business Card</button>
+            <button type="button" class="pr-chip" data-q="plan printing">Plan Printing</button>
+            <button type="button" class="pr-chip" data-q="passport">Passport</button>
           </div>
+        </section>
 
-        </div>
+        <!-- PRODUCTS -->
+        <section class="pr-products" id="produk">
+          <div class="pr-head">
+            <div>
+              <span class="pr-eyebrow">Semua produk</span>
+              <h2>Apa yang anda nak print?</h2>
+            </div>
+            <div class="pr-count" id="prCount" aria-live="polite">28 produk</div>
+          </div>
+          <div class="pr-cats" role="tablist" aria-label="Kategori produk">
+            <button type="button" class="pr-cat on" role="tab" aria-selected="true" data-cat="all">Semua (28)</button>
+            <button type="button" class="pr-cat" role="tab" aria-selected="false" data-cat="doc">Dokumen (7)</button>
+            <button type="button" class="pr-cat" role="tab" aria-selected="false" data-cat="card">Kad &amp; Kertas (8)</button>
+            <button type="button" class="pr-cat" role="tab" aria-selected="false" data-cat="sticker">Sticker (3)</button>
+            <button type="button" class="pr-cat" role="tab" aria-selected="false" data-cat="display">Banner &amp; Marketing (6)</button>
+            <button type="button" class="pr-cat" role="tab" aria-selected="false" data-cat="event">Majlis (2)</button>
+            <button type="button" class="pr-cat" role="tab" aria-selected="false" data-cat="photo">Gambar (2)</button>
+          </div>
+          <div class="pr-grid" id="prGrid">
+            <a class="pr-card" href="print_bulkprint.html" target="_blank" rel="noopener" data-cat="doc" data-name="bulk print">
+              <img src="img/Printing/Thumbnail/web/bulk-print.webp" alt="Bulk Print" width="540" height="675" decoding="async">
+              <span class="pr-info"><b>Bulk Print</b><span class="pr-tag price">Dari RM0.30</span></span>
+            </a>
+            <a class="pr-card" href="print_planprinting.html" target="_blank" rel="noopener" data-cat="doc" data-name="plan printing">
+              <img src="img/Printing/Thumbnail/web/plan-printing.webp" alt="Plan Printing" width="540" height="675" decoding="async">
+              <span class="pr-info"><b>Plan Printing</b><span class="pr-tag price">Dari RM3</span></span>
+            </a>
+            <a class="pr-card" href="print_planprinting.html" target="_blank" rel="noopener" data-cat="doc" data-name="a3 plan">
+              <img src="img/Printing/Thumbnail/web/a3-plan.webp" alt="A3 Plan" width="540" height="675" decoding="async">
+              <span class="pr-info"><b>A3 Plan</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_binding.html" target="_blank" rel="noopener" data-cat="doc" data-name="binding">
+              <img src="img/Printing/Thumbnail/web/binding.webp" alt="Binding" width="540" height="675" decoding="async">
+              <span class="pr-info"><b>Binding</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_laminate.html" target="_blank" rel="noopener" data-cat="doc" data-name="laminate">
+              <img src="img/Printing/Thumbnail/web/laminate-paper.webp" alt="Laminate" width="540" height="675" decoding="async">
+              <span class="pr-info"><b>Laminate</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_booklet.html" target="_blank" rel="noopener" data-cat="doc" data-name="booklet">
+              <img src="img/Printing/Thumbnail/web/booklet.webp" alt="Booklet" width="540" height="675" decoding="async">
+              <span class="pr-info"><b>Booklet</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="https://wa.me/60145800098?text=Hi%20Dakwat%20Space%2C%20saya%20nak%20tanya%20tentang%20Letter%20Head." target="_blank" rel="noopener" data-cat="doc" data-name="letter head">
+              <img src="img/Printing/Thumbnail/web/letter-head.webp" alt="Letter Head" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Letter Head</b><span class="pr-tag wa">Tanya di WhatsApp</span></span>
+            </a>
+            <a class="pr-card" href="print_sticker.html" target="_blank" rel="noopener" data-cat="sticker" data-name="sticker">
+              <img src="img/Printing/Thumbnail/web/sticker.webp" alt="Sticker" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Sticker</b><span class="pr-tag price">Dari RM7</span></span>
+            </a>
+            <a class="pr-card" href="print_customdiecut.html" target="_blank" rel="noopener" data-cat="sticker" data-name="custom diecut">
+              <img src="img/Printing/Thumbnail/web/custom-diecut.webp" alt="Custom Diecut" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Custom Diecut</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_mirrorsticker.html" target="_blank" rel="noopener" data-cat="sticker" data-name="custom mirror sticker">
+              <img src="img/Printing/Thumbnail/web/mirror-sticker.webp" alt="Custom Mirror Sticker" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Custom Mirror Sticker</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_businesscard.html" target="_blank" rel="noopener" data-cat="card" data-name="business card">
+              <img src="img/Printing/Thumbnail/web/business-card.webp" alt="Business Card" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Business Card</b><span class="pr-tag price">Dari RM18</span></span>
+            </a>
+            <a class="pr-card" href="print_artcard.html" target="_blank" rel="noopener" data-cat="card" data-name="artcard">
+              <img src="img/Printing/Thumbnail/web/artcard.webp" alt="Artcard" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Artcard</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_photo.html" target="_blank" rel="noopener" data-cat="card" data-name="glossy paper">
+              <img src="img/Printing/Thumbnail/web/glossy-paper-new.webp" alt="Glossy Paper" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Glossy Paper</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_sijil.html" target="_blank" rel="noopener" data-cat="card" data-name="sijil">
+              <img src="img/Printing/Thumbnail/web/sijil.webp" alt="Sijil" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Sijil</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_tagging_namecard.html" target="_blank" rel="noopener" data-cat="card" data-name="namecard lanyard">
+              <img src="img/Printing/Thumbnail/web/namecard-lanyard.webp" alt="Namecard Lanyard" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Namecard Lanyard</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_tagging.html" target="_blank" rel="noopener" data-cat="card" data-name="tagging">
+              <img src="img/Printing/Thumbnail/web/tagging.webp" alt="Tagging" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Tagging</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_voucher.html" target="_blank" rel="noopener" data-cat="card" data-name="voucher & coupon">
+              <img src="img/Printing/Thumbnail/web/voucher-coupon.webp" alt="Voucher &amp; Coupon" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Voucher &amp; Coupon</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="https://wa.me/60145800098?text=Hi%20Dakwat%20Space%2C%20saya%20nak%20tanya%20tentang%20Tent%20Card." target="_blank" rel="noopener" data-cat="card" data-name="tent card">
+              <img src="img/Printing/Thumbnail/web/tent-card.webp" alt="Tent Card" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Tent Card</b><span class="pr-tag wa">Tanya di WhatsApp</span></span>
+            </a>
+            <a class="pr-card" href="print_banner_bunting.html" target="_blank" rel="noopener" data-cat="display" data-name="banner">
+              <img src="img/Printing/Thumbnail/web/banner.webp" alt="Banner" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Banner</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_banner_bunting.html" target="_blank" rel="noopener" data-cat="display" data-name="bunting">
+              <img src="img/Printing/Thumbnail/web/bunting.webp" alt="Bunting" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Bunting</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_poster.html" target="_blank" rel="noopener" data-cat="display" data-name="poster">
+              <img src="img/Printing/Thumbnail/web/poster.webp" alt="Poster" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Poster</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_flyers_brochures.html" target="_blank" rel="noopener" data-cat="display" data-name="flyers">
+              <img src="img/Printing/Thumbnail/web/flyers.webp" alt="Flyers" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Flyers</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_flyers_brochures.html" target="_blank" rel="noopener" data-cat="display" data-name="brochure">
+              <img src="img/Printing/Thumbnail/web/brochure.webp" alt="Brochure" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Brochure</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="https://wa.me/60145800098?text=Hi%20Dakwat%20Space%2C%20saya%20nak%20tanya%20tentang%20Sewa%20Stand." target="_blank" rel="noopener" data-cat="display" data-name="sewa stand">
+              <img src="img/Printing/Thumbnail/web/sewa-stand.webp" alt="Sewa Stand" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Sewa Stand</b><span class="pr-tag wa">Tanya di WhatsApp</span></span>
+            </a>
+            <a class="pr-card" href="print_weddingcard.html" target="_blank" rel="noopener" data-cat="event" data-name="wedding card">
+              <img src="img/Printing/Thumbnail/web/wedding-card.webp" alt="Wedding Card" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Wedding Card</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_money_pocket.html" target="_blank" rel="noopener" data-cat="event" data-name="money pocket">
+              <img src="img/Printing/Thumbnail/web/money-pocket.webp" alt="Money Pocket" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Money Pocket</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="print_photo.html" target="_blank" rel="noopener" data-cat="photo" data-name="gambar">
+              <img src="img/Printing/Thumbnail/web/gambar.webp" alt="Gambar" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Gambar</b><span class="pr-tag go">Lihat harga ›</span></span>
+            </a>
+            <a class="pr-card" href="https://wa.me/60145800098?text=Hi%20Dakwat%20Space%2C%20saya%20nak%20tanya%20tentang%20Gambar%20Passport." target="_blank" rel="noopener" data-cat="photo" data-name="gambar passport">
+              <img src="img/Printing/Thumbnail/web/passport.webp" alt="Gambar Passport" width="540" height="675" loading="lazy" decoding="async">
+              <span class="pr-info"><b>Gambar Passport</b><span class="pr-tag price">4 pcs RM5.50</span></span>
+            </a>
+          </div>
+          <div class="pr-empty" id="prEmpty" hidden>
+            <b>Tak jumpa produk tu?</b>
+            <p>Kami boleh print macam-macam. Tanya terus di WhatsApp.</p>
+            <a class="pr-btn" href="https://wa.me/60145800098" target="_blank" rel="noopener">WhatsApp kami</a>
+          </div>
+        </section>
+
+        <!-- TRACK ORDER -->
+        <section class="pr-track" id="track">
+          <div class="pr-track-card">
+            <div class="pr-track-l">
+              <span class="pr-eyebrow">Live</span>
+              <h2>Track your order</h2>
+              <p>Masukkan Customer ID yang kami bagi di WhatsApp untuk semak status print anda.</p>
+              <label for="searchCustomerId">Customer ID</label>
+              <input type="text" id="searchCustomerId" placeholder="cth: cust 0001" autocomplete="off">
+            </div>
+            <div class="pr-track-r">
+              <div id="orderTrackingList" class="pr-orders" aria-live="polite">
+                <div class="pr-note">Loading live orders...</div>
+              </div>
+              <div id="noMatchMsg" class="pr-note d-none">Tiada order dijumpai untuk Customer ID tersebut.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLOGAN -->
+        <section class="pr-cta">
+          <div class="pr-cta-card">
+            <div class="pr-cta-txt">
+              <h2>Last minute? Ingat Dakwat Space.</h2>
+              <p>Hantar fail sekarang, kami print 24 jam.</p>
+              <a href="https://wa.me/60145800098" target="_blank" rel="noopener">WhatsApp kami</a>
+            </div>
+            <div class="pr-cta-img">
+              <img src="img/Printing/DAKWAT SHOPFRONT.webp" alt="Kedai Dakwat Space" loading="lazy">
+            </div>
+          </div>
+        </section>
+
       </div>
-
-
     </div>
 
   </div>
@@ -425,6 +443,61 @@ https://templatemo.com/tm-560-astro-motion
 <script src="js/templatemo-script.js"></script>
 <script src="js/glass-enhance.js"></script>
 
+<!-- Product search & category filter -->
+<script>
+(function () {
+  var grid = document.getElementById('prGrid');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.pr-card'));
+  var input = document.getElementById('prSearch');
+  var clearBtn = document.getElementById('prClear');
+  var countEl = document.getElementById('prCount');
+  var emptyEl = document.getElementById('prEmpty');
+  var catBtns = Array.prototype.slice.call(document.querySelectorAll('.pr-cat'));
+  var cat = 'all';
+
+  function apply(animate) {
+    var q = (input.value || '').trim().toLowerCase();
+    var n = 0;
+    cards.forEach(function (c) {
+      var ok = (cat === 'all' || c.getAttribute('data-cat') === cat) &&
+               (!q || c.getAttribute('data-name').indexOf(q) !== -1);
+      c.classList.toggle('pr-hide', !ok);
+      c.classList.remove('pr-in');
+      if (ok) {
+        if (animate) { void c.offsetWidth; c.style.animationDelay = Math.min(n, 12) * 0.03 + 's'; c.classList.add('pr-in'); }
+        n++;
+      }
+    });
+    countEl.textContent = n + ' produk';
+    emptyEl.hidden = n !== 0;
+    clearBtn.hidden = !q;
+  }
+  function setCat(k) {
+    cat = k;
+    catBtns.forEach(function (b) {
+      var on = b.getAttribute('data-cat') === k;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function goToGrid() {
+    var top = document.getElementById('produk').getBoundingClientRect().top + window.pageYOffset - 80;
+    window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  catBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setCat(b.getAttribute('data-cat')); apply(true); });
+  });
+  input.addEventListener('input', function () { if (input.value) setCat('all'); apply(false); });
+  document.getElementById('prSearchForm').addEventListener('submit', function () { apply(true); goToGrid(); input.blur(); });
+  clearBtn.addEventListener('click', function () { input.value = ''; apply(true); input.focus(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.pr-chip'), function (b) {
+    b.addEventListener('click', function () { input.value = b.getAttribute('data-q'); setCat('all'); apply(true); goToGrid(); });
+  });
+})();
+</script>
+
 <!-- Firebase (v12 modular SDK) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
@@ -458,7 +531,7 @@ https://templatemo.com/tm-560-astro-motion
     orderListContainer.innerHTML = '';
 
     if (allOrders.length === 0) {
-      orderListContainer.innerHTML = '<div class="text-center text-muted py-3">No active orders right now.</div>';
+      orderListContainer.innerHTML = '<div class="pr-note">Tiada order aktif sekarang.</div>';
       noMatchMsg.classList.add('d-none');
       return;
     }
@@ -471,22 +544,20 @@ https://templatemo.com/tm-560-astro-motion
 
     filtered.forEach((order) => {
       const isReady = order.status === 'ready';
-      const orderHtml = `
-        <div class="order-row d-flex justify-content-between align-items-center pb-3 border-bottom">
-          <div class="d-flex align-items-center gap-2">
-            <span class="text-muted fw-bold">Customer ID :</span>
-            <span class="fw-semibold text-dark">${order.customerID || 'Unnamed'}</span>
-          </div>
-          <div class="d-flex align-items-center gap-2">
-            <span class="text-muted fw-bold">Status:</span>
-            <span class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill ${isReady ? 'bg-success-subtle text-success-emphasis border border-success-subtle' : 'bg-warning-subtle text-warning-emphasis border border-warning-subtle'}">
-              ${!isReady ? '<span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true" style="width: 0.7rem; height: 0.7rem;"></span>' : ''}
-              <span class="fw-semibold">${isReady ? 'Ready to Pickup' : 'In the Making'}</span>
-            </span>
-          </div>
-        </div>
-      `;
-      orderListContainer.insertAdjacentHTML('beforeend', orderHtml);
+      const row = document.createElement('div');
+      row.className = 'pr-order ' + (isReady ? 'ready' : 'making');
+      const left = document.createElement('div');
+      const lbl = document.createElement('small');
+      lbl.textContent = 'Customer ID';
+      const id = document.createElement('div');
+      id.className = 'pr-id';
+      id.textContent = order.customerID || 'Unnamed';
+      left.appendChild(lbl); left.appendChild(id);
+      const st = document.createElement('span');
+      st.className = 'pr-status';
+      st.innerHTML = (isReady ? '' : '<i aria-hidden="true"></i>') + (isReady ? 'Ready to Pickup' : 'In the Making');
+      row.appendChild(left); row.appendChild(st);
+      orderListContainer.appendChild(row);
     });
   }
 
