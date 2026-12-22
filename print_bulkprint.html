@@ -18,6 +18,14 @@ TemplateMo 560 Astro Motion
 https://templatemo.com/tm-560-astro-motion
 
 -->
+<style>
+  .bp-rates { background: rgba(0,0,0,0.035); border-radius: 12px; padding: 12px 14px; }
+  .bp-rates-head { font-weight: 700; font-size: 13px; letter-spacing: .5px; text-transform: uppercase; color: #6c757d; margin-bottom: 6px; }
+  .bp-rate { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 8px; font-size: 14px; color: #212529; }
+  .bp-rate.on { background: linear-gradient(180deg,#ffffff,#c3e8fc); font-weight: 700; box-shadow: 0 4px 12px rgba(105,102,183,.2); }
+  .bp-tnc { font-size: 12px; color: #6c757d; margin-top: 8px; }
+  #orderBtn:disabled { opacity: .5; cursor: not-allowed; }
+</style>
 </head>
 
 <body>
@@ -207,13 +215,55 @@ https://templatemo.com/tm-560-astro-motion
                 <div class="col-lg-5">
                     <div class="order-config-card p-4 shadow-sm text-dark rounded-4">
                         <h1 class="fontbebas mb-1 text-dark" style="font-size: 38px;">Bulk Print</h1>
+                        <p class="text-secondary mb-0" style="font-size: 14px;">Black &amp; White, harga dikira ikut jumlah pages.</p>
                         <hr>
-                        <p class="text-dark" style="font-size: 15px; line-height: 1.6;">
-                          Berminat dengan Bulk Print? WhatsApp kami terus untuk dapatkan harga, saiz, material dan tempoh siap mengikut keperluan anda.
-                        </p>
-                        <a href="https://wa.me/60145800098?text=Hi%20Dakwat%2C%20saya%20berminat%20untuk%20tempah%20Bulk%20Print" target="_blank" class="box btn hover text-dark w-100 fw-bold py-3 text-uppercase shadow-sm d-block text-center" style="text-decoration:none;">
-                            WhatsApp Untuk Tempah
-                        </a>
+
+                        <form id="bulk-calculator-form">
+
+                            <div class="form-group mb-3">
+                                <label class="form-label-header" for="pakejSelect">Pakej</label>
+                                <select class="form-select custom-dropdown bg-white" name="pakej" id="pakejSelect">
+                                    <option value="saver">Saver (siap 48 jam)</option>
+                                    <option value="rush">Rush (lebih cepat)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label-header" for="sidedSelect">Print</label>
+                                <select class="form-select custom-dropdown bg-white" name="sided" id="sidedSelect">
+                                    <option value="1">1 Sided</option>
+                                    <option value="2">2 Sided</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label-header" for="pagesInput">Jumlah Pages</label>
+                                <input type="number" class="form-control bg-white" name="pages" id="pagesInput" value="100" min="1" step="1" inputmode="numeric">
+                                <div id="sheetInfo" class="text-secondary mt-1" style="font-size: 13px;"></div>
+                            </div>
+
+                            <div class="bp-rates mb-3" aria-live="polite">
+                                <div class="bp-rates-head" id="ratesTitle">Harga Saver</div>
+                                <div id="ratesList"></div>
+                                <div class="bp-tnc" id="tncText"></div>
+                            </div>
+
+                            <div id="minWarn" class="mb-3 p-3 rounded-2" style="display:none; background: rgba(220,53,69,0.08); border-left: 3px solid #dc3545;">
+                                <span class="fw-bold text-danger" style="font-size:13px;" id="minWarnText"></span>
+                            </div>
+
+                            <div class="price-summary-box p-3 mb-4 border-start border-danger border-3 rounded-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold text-secondary text-uppercase" style="font-size: 13px; letter-spacing: 0.5px;">Total:</span>
+                                    <span class="text-danger fw-bolder fs-3">RM <span id="dynamic-total-price">0.00</span></span>
+                                </div>
+                                <div class="text-secondary text-end" id="calcLine" style="font-size: 13px;"></div>
+                            </div>
+
+                            <button type="submit" id="orderBtn" class="box btn hover text-dark w-100 fw-bold py-3 text-uppercase shadow-sm">
+                                Order Here
+                            </button>
+                        </form>
                     </div>
                 </div>
 
@@ -285,5 +335,77 @@ https://templatemo.com/tm-560-astro-motion
   });
 </script>
 
+
+<script>
+  (function () {
+    // Harga per page dalam SEN (elak masalah perpuluhan)
+    const RATES = {
+      saver: { tiers: [[1000, 10], [500, 13], [200, 15], [100, 20]], min: 100, label: 'Saver', tnc: 'Order will be ready within 48 hours.' },
+      rush:  { tiers: [[1000, 20], [500, 25]], min: 500, label: 'Rush', tnc: 'Order will start produce after payment.' }
+    };
+    const form = document.getElementById('bulk-calculator-form');
+    const pakejEl = document.getElementById('pakejSelect');
+    const sidedEl = document.getElementById('sidedSelect');
+    const pagesEl = document.getElementById('pagesInput');
+    const totalEl = document.getElementById('dynamic-total-price');
+    const lineEl = document.getElementById('calcLine');
+    const sheetEl = document.getElementById('sheetInfo');
+    const warnEl = document.getElementById('minWarn');
+    const warnTxt = document.getElementById('minWarnText');
+    const btn = document.getElementById('orderBtn');
+    const rm = (sen) => (sen / 100).toFixed(2);
+
+    function calc() {
+      const p = RATES[pakejEl.value];
+      const pages = Math.max(0, Math.floor(Number(pagesEl.value) || 0));
+      const sided = sidedEl.value;
+      const tier = p.tiers.find(t => pages >= t[0]) || null;
+
+      document.getElementById('ratesTitle').textContent = 'Harga ' + p.label + ' (Black & White)';
+      document.getElementById('tncText').textContent = p.tnc;
+      document.getElementById('ratesList').innerHTML = p.tiers.slice().reverse().map(t =>
+        '<div class="bp-rate' + (tier && tier[0] === t[0] ? ' on' : '') + '"><span>' + t[0] + '+ pages</span><span>RM' + rm(t[1]) + ' / page</span></div>'
+      ).join('');
+
+      sheetEl.textContent = pages > 0
+        ? (sided === '2' ? 'Lebih kurang ' + Math.ceil(pages / 2) + ' helai kertas (print 2 belah).' : pages + ' helai kertas (print 1 belah).')
+        : '';
+
+      if (!tier) {
+        warnTxt.textContent = 'Minimum ' + p.min + ' pages untuk pakej ' + p.label + '.' +
+          (pakejEl.value === 'rush' && pages >= 100 ? ' Untuk ' + pages + ' pages, pilih pakej Saver.' : '');
+        warnEl.style.display = 'block';
+        totalEl.textContent = '0.00';
+        lineEl.textContent = '';
+        btn.disabled = true;
+        return null;
+      }
+      warnEl.style.display = 'none';
+      btn.disabled = false;
+      const totalSen = pages * tier[1];
+      totalEl.textContent = rm(totalSen);
+      lineEl.textContent = pages + ' pages × RM' + rm(tier[1]);
+      return { p, pages, sided, tier, totalSen };
+    }
+
+    [pakejEl, sidedEl].forEach(el => el.addEventListener('change', calc));
+    pagesEl.addEventListener('input', calc);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const r = calc();
+      if (!r) return;
+      const msg = 'Hi Dakwat, saya nak order Bulk Print:\n' +
+        '- Pakej: ' + r.p.label + '\n' +
+        '- Black & White, ' + (r.sided === '2' ? '2 Sided' : '1 Sided') + '\n' +
+        '- Jumlah pages: ' + r.pages + '\n' +
+        '- Harga: RM' + rm(r.tier[1]) + ' / page\n' +
+        '- Total: RM' + rm(r.totalSen);
+      window.open('https://wa.me/60145800098?text=' + encodeURIComponent(msg), '_blank');
+    });
+
+    calc();
+  })();
+</script>
 </body>
 </html>
