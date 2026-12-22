@@ -111,6 +111,10 @@
 
     .session-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; flex-wrap: wrap; gap: 10px; }
     .amount-text { font-weight: 800; font-size: 16px; color: #111; }
+    .session-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn-delete { border: 1px solid #f1b5b5; background: #fff; color: #c21818; border-radius: 999px; padding: 7px 16px; font-weight: 700; font-size: 13px; }
+    .btn-delete:hover { background: #ffe1e1; }
+    .session-phone { display: block; font-size: 13px; color: #555; font-weight: 600; margin-top: 2px; }
     .btn-pay-toggle {
       border: none;
       border-radius: 999px;
@@ -199,7 +203,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-  import { getDatabase, ref, onValue, update }
+  import { getDatabase, ref, onValue, update, remove }
     from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
 
   const firebaseConfig = {
@@ -258,6 +262,17 @@
     const blocks = Math.ceil(minutes / 30) || (minutes > 0 ? 1 : 0);
     return (blocks * PC_RATE);
   }
+  // Workspace: first hour per pax, then RM1 per extra hour (rounded up)
+  const WS_FIRST_HOUR_BY_PRICING = { ws_3_1: 3.00, ws_5_1: 5.00 };
+  const WS_NEXT_HOUR = 1.00;
+  function calcWsCost(elapsedMs, firstHour) {
+    const minutes = Math.max(0, elapsedMs / 60000);
+    if (minutes <= 60) return firstHour;
+    return firstHour + Math.ceil((minutes - 60) / 60) * WS_NEXT_HOUR;
+  }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
   function formatRM(amount) { return 'RM' + amount.toFixed(2); }
   function formatDuration(ms) {
     const totalSeconds = Math.max(0, Math.floor(ms / 1000));
@@ -291,9 +306,10 @@
   const chipTotal = document.getElementById('chipTotal');
 
   function amountFor(s) {
-    if (s.usageType !== 'pc') return null;
     const end = s.checkOutTime || Date.now();
-    return calcPcCost(end - s.checkInTime);
+    if (s.usageType === 'pc') return calcPcCost(end - s.checkInTime);
+    if (s.usageType === 'workspace' && WS_FIRST_HOUR_BY_PRICING[s.pricing] != null) return calcWsCost(end - s.checkInTime, WS_FIRST_HOUR_BY_PRICING[s.pricing]);
+    return null; // old workspace sessions were free
   }
 
   function render() {
@@ -307,7 +323,7 @@
 
     if (searchTerm) {
       const t = searchTerm.toLowerCase();
-      items = items.filter(s => (s.customerID || '').toLowerCase().includes(t));
+      items = items.filter(s => (s.customerID || '').toLowerCase().includes(t) || (s.phone || '').includes(t));
     }
 
     items.sort((a, b) => b.checkInTime - a.checkInTime);
@@ -348,8 +364,9 @@
       card.innerHTML = `
         <div class="session-top">
           <div>
-            <span class="session-name">${s.customerID || '-'}</span>
+            <span class="session-name">${esc(s.customerID || '-')}</span>
             <span class="usage-badge ${badgeClass}">${badgeText}</span>
+            ${s.phone ? `<a class="session-phone" href="https://wa.me/6${esc(s.phone)}" target="_blank" rel="noopener">${esc(s.phone)}</a>` : ''}
           </div>
           ${statusHtml}
         </div>
@@ -360,7 +377,10 @@
         </div>
         <div class="session-bottom">
           ${amountHtml}
-          ${payBtnHtml}
+          <div class="session-actions">
+            ${payBtnHtml}
+            <button class="btn-delete" data-id="${esc(s.id)}" data-name="${esc(s.customerID || '-')}">Padam</button>
+          </div>
         </div>
       `;
       sessionList.appendChild(card);
@@ -384,6 +404,20 @@
   sessionList.addEventListener('click', (e) => {
     const payBtn = e.target.closest('.btn-pay-toggle');
     const checkoutBtn = e.target.closest('.btn-staff-checkout');
+    const deleteBtn = e.target.closest('.btn-delete');
+
+    if (deleteBtn) {
+      const id = deleteBtn.getAttribute('data-id');
+      const name = deleteBtn.getAttribute('data-name');
+      if (!confirm('Padam rekod "' + name + '" dari history? Ini tak boleh dibatalkan.')) return;
+      deleteBtn.disabled = true;
+      remove(ref(database, 'workspace_sessions/' + id)).catch((err) => {
+        console.error('Delete failed:', err);
+        alert('Gagal padam, cuba lagi.');
+        deleteBtn.disabled = false;
+      });
+      return;
+    }
 
     if (payBtn) {
       const id = payBtn.getAttribute('data-id');
@@ -432,12 +466,31 @@
     render();
   });
 
+  // One-time cleanup requested by owner (22 Dis 2026): remove these test/old records.
+  // Only exact names, and only records created before the cutoff, so new customers are never touched.
+  const CLEANUP_NAMES = ['test', 'madi', 'nanda', '0147646457', 'uu'];
+  const CLEANUP_BEFORE = Date.UTC(2026, 11, 22, 14, 30); // 22 Dis 2026, 10:30 PM MYT
+  let cleanupRunning = false;
+  function cleanupOldTestRecords() {
+    if (cleanupRunning) return;
+    const targets = allSessions.filter(s =>
+      CLEANUP_NAMES.includes(String(s.customerID || '').trim().toLowerCase()) &&
+      (s.checkInTime || 0) < CLEANUP_BEFORE);
+    if (!targets.length) return;
+    cleanupRunning = true;
+    Promise.all(targets.map(s => remove(ref(database, 'workspace_sessions/' + s.id))))
+      .then(() => console.log('Cleanup: ' + targets.length + ' rekod lama dipadam.'))
+      .catch(err => console.error('Cleanup failed:', err))
+      .finally(() => { cleanupRunning = false; });
+  }
+
   function initData() {
     const sessionsRef = ref(database, 'workspace_sessions');
     onValue(sessionsRef, (snapshot) => {
       const data = snapshot.val() || {};
       allSessions = Object.keys(data).map(key => ({ id: key, ...data[key] }));
       loadingState.classList.add('d-none');
+      cleanupOldTestRecords();
       render();
     }, (err) => {
       console.error('Failed to load sessions:', err);

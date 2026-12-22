@@ -22,6 +22,17 @@
       line-height: 1;
     }
   </style>
+<style>
+  /* Phone: give the check-in card more room */
+  @media (max-width: 576px) {
+    .tm-content-container .container,
+    .tm-content-container .hero-text { padding-left: 0 !important; padding-right: 0 !important; }
+    .tm-content-container .row { margin-left: 0; margin-right: 0; }
+    .order-config-card { padding: 22px 18px !important; }
+    .order-config-card h1 { font-size: 30px !important; }
+    .usage-btn { min-width: 0; padding-left: 10px; padding-right: 10px; }
+  }
+</style>
 </head>
 
 <body>
@@ -96,8 +107,13 @@
                     <!-- Form shown before check-in -->
                     <div id="checkinForm">
                       <div class="form-group mb-3 text-start">
-                        <label class="form-label-header fw-bold">Nama / No. Telefon</label>
-                        <input type="text" id="customerNameInput" class="form-control" placeholder="cth: Aiman 0123456789">
+                        <label class="form-label-header fw-bold" for="customerNameInput">Nama <span class="text-danger">*</span></label>
+                        <input type="text" id="customerNameInput" class="form-control" placeholder="cth: Aiman" autocomplete="name" required>
+                      </div>
+                      <div class="form-group mb-3 text-start">
+                        <label class="form-label-header fw-bold" for="customerPhoneInput">No. Telefon <span class="text-danger">*</span></label>
+                        <input type="tel" id="customerPhoneInput" class="form-control" placeholder="cth: 0123456789" inputmode="tel" autocomplete="tel" required>
+                        <div class="text-danger mt-1 d-none" id="phoneError" style="font-size:13px;">Sila masukkan no. telefon yang sah (cth: 0123456789).</div>
                       </div>
 
                       <div class="text-start mb-3 p-3" style="background:#f6f6f6; border-radius:12px;">
@@ -262,12 +278,18 @@
   const usageTncBlock = document.getElementById('usageTncBlock');
   const usageTncTitle = document.getElementById('usageTncTitle');
   const usageTncList = document.getElementById('usageTncList');
+  const customerPhoneInput = document.getElementById('customerPhoneInput');
+  const phoneError = document.getElementById('phoneError');
+  customerPhoneInput.addEventListener('input', () => phoneError.classList.add('d-none'));
   const usageTncRate = document.getElementById('usageTncRate');
   const agreeUsageTncWrap = document.getElementById('agreeUsageTncWrap');
   const agreeUsageTnc = document.getElementById('agreeUsageTnc');
   const agreeUsageTncLabel = document.getElementById('agreeUsageTncLabel');
 
   const PC_RATE = 2.50; // RM per 30 minutes block, rounded up
+  const WS_FIRST_HOUR = 3.00; // RM per pax, first hour
+  const WS_NEXT_HOUR = 1.00;  // RM per extra hour, rounded up
+  const WS_PRICING = 'ws_3_1';
   const USAGE_TNC = {
     pc: {
       title: 'TERMA & SYARAT PENGGUNAAN PC',
@@ -282,9 +304,11 @@
       title: 'TERMA & SYARAT TAMBAHAN WORKSPACE',
       items: [
         'Sila jaga ketenteraman dan elakkan bunyi bising yang boleh mengganggu pelanggan lain.',
-        'Pelanggan hendaklah duduk di tempat yang telah ditetapkan oleh pihak pengurusan.'
+        'Pelanggan hendaklah duduk di tempat yang telah ditetapkan oleh pihak pengurusan.',
+        'Duduk di satu tempat sahaja. Tidak dibenarkan bertukar-tukar tempat.',
+        'Sila jaga barang peribadi anda sendiri.'
       ],
-      rate: ''
+      rate: 'Kadar: RM3.00 / pax untuk 1 jam pertama, kemudian RM1.00 / jam (genap ke atas — cth: 1 jam 10 minit dikira RM4.00)'
     }
   };
 
@@ -294,6 +318,38 @@
     const minutes = Math.max(0, elapsedMs / 60000);
     const blocks = Math.ceil(minutes / 30) || (minutes > 0 ? 1 : 0);
     return (blocks * PC_RATE);
+  }
+
+  function calcWsCost(elapsedMs, firstHour) {
+    const first = firstHour == null ? WS_FIRST_HOUR : firstHour;
+    const minutes = Math.max(0, elapsedMs / 60000);
+    if (minutes <= 60) return first;
+    return first + Math.ceil((minutes - 60) / 60) * WS_NEXT_HOUR;
+  }
+
+  // Old workspace sessions (before pricing) stay free
+  function billingType(data) {
+    if (data.usageType === 'workspace' && data.pricing === 'ws_5_1') return 'workspace_5';
+    if (data.usageType === 'workspace' && data.pricing !== WS_PRICING) return 'workspace_free';
+    return data.usageType || null;
+  }
+
+  function costFor(usageType, elapsedMs) {
+    if (usageType === 'pc') return calcPcCost(elapsedMs);
+    if (usageType === 'workspace') return calcWsCost(elapsedMs);
+    if (usageType === 'workspace_5') return calcWsCost(elapsedMs, 5.00);
+    return null;
+  }
+
+  function normalizePhone(raw) {
+    let p = (raw || '').replace(/[\s\-()]/g, '');
+    if (p.startsWith('+')) p = p.slice(1);
+    if (p.startsWith('60')) p = '0' + p.slice(2);
+    return p;
+  }
+
+  function isValidPhone(p) {
+    return /^01\d{8,9}$/.test(p);
   }
 
   function formatRM(amount) {
@@ -382,9 +438,10 @@
     summarySection.classList.remove('d-none');
     summaryName.textContent = name || '-';
     summaryDuration.textContent = formatDuration(durationMs);
-    if (usageType === 'pc') {
+    const cost = costFor(usageType, durationMs);
+    if (cost !== null) {
       summaryCostLine.classList.remove('d-none');
-      summaryCost.textContent = formatRM(calcPcCost(durationMs));
+      summaryCost.textContent = formatRM(cost);
     } else {
       summaryCostLine.classList.add('d-none');
     }
@@ -411,9 +468,10 @@
       const m = Math.floor((totalSeconds % 3600) / 60);
       const s = totalSeconds % 60;
       timerDisplay.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
-      if (usageType === 'pc') {
+      const cost = costFor(usageType, elapsed);
+      if (cost !== null) {
         pcCostLine.classList.remove('d-none');
-        pcCostValue.textContent = formatRM(calcPcCost(elapsed));
+        pcCostValue.textContent = formatRM(cost);
       } else {
         pcCostLine.classList.add('d-none');
       }
@@ -446,12 +504,12 @@
         // Already checked out (e.g. from another tab)
         stopTimer();
         localStorage.removeItem(STORAGE_KEY);
-        showSummary(data.customerID, (data.checkOutTime || Date.now()) - data.checkInTime, data.usageType);
+        showSummary(data.customerID, (data.checkOutTime || Date.now()) - data.checkInTime, billingType(data));
         return;
       }
 
       // Active session
-      activeUsageType = data.usageType || null;
+      activeUsageType = billingType(data);
       activeCustomerName.textContent = data.customerID || '-';
       checkInTimeLabel.textContent = 'Check-in pada ' + new Date(data.checkInTime).toLocaleString('ms-MY');
       startTimer(data.checkInTime, activeUsageType);
@@ -465,7 +523,7 @@
         }).then(() => {
           stopTimer();
           localStorage.removeItem(STORAGE_KEY);
-          showSummary(data.customerID, checkOutTime - data.checkInTime, data.usageType);
+          showSummary(data.customerID, checkOutTime - data.checkInTime, billingType(data));
         }).catch((err) => {
           console.error('Check-out failed:', err);
           alert('Check out gagal, cuba lagi.');
@@ -477,8 +535,16 @@
   // Check-in action
   checkInBtn.addEventListener('click', () => {
     const name = customerNameInput.value.trim();
-    if (!name) {
-      alert('Sila masukkan nama / no. telefon dahulu.');
+    const phone = normalizePhone(customerPhoneInput.value);
+    if (name.length < 2) {
+      alert('Sila masukkan nama anda dahulu.');
+      customerNameInput.focus();
+      return;
+    }
+    if (!isValidPhone(phone)) {
+      phoneError.classList.remove('d-none');
+      alert('Sila masukkan no. telefon yang sah (cth: 0123456789).');
+      customerPhoneInput.focus();
       return;
     }
     if (!agreeTnc.checked) {
@@ -500,7 +566,9 @@
 
     set(newRef, {
       customerID: name,
+      phone: phone,
       usageType: selectedUsage,
+      pricing: selectedUsage === 'workspace' ? WS_PRICING : null,
       checkInTime: checkInTime,
       checkOutTime: null,
       status: 'active'
