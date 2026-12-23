@@ -1,170 +1,161 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dakwat | Staff Dashboard </title>
-    <link rel="icon" href="img/Logo Dakwat Small.webp" type="image/x-icon" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/slick.css" type="text/css" /> 
-    <link rel="stylesheet" href="css/templatemo-style.css">
-<link rel="stylesheet" href="css/glass-theme.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dakwat | Order Status (Staff)</title>
+  <link rel="icon" href="img/Logo Dakwat Small.webp" type="image/x-icon" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    .border-dashed {
-      border-style: dashed !important;
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { font-family: 'Poppins', system-ui, sans-serif; color: #F4F1EA; background: #0d1626; font-size: 15px; line-height: 1.55; min-height: 100vh; }
+    #bg-video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    body::before { content: ""; position: fixed; inset: 0; background: rgba(8,12,24,.5); z-index: -1; }
+    a { color: #C3E8FC; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 40px; width: auto; }
+    .brand b { display: block; font-weight: 700; font-size: 20px; }
+    .brand span { font-size: 13px; color: #B9C4D6; }
+    .btn { font: inherit; font-size: 15px; font-weight: 600; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer; color: #0B1020; background: linear-gradient(180deg,#ffffff,#c3e8fc); box-shadow: 0 10px 25px rgba(105,102,183,.29), inset 0 2px 5px rgba(255,255,255,.8), inset 0 -3px 8px rgba(66,66,102,.6); }
+    .btn:disabled { opacity: .55; cursor: wait; }
+    .btn-line { font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; background: transparent; }
+    .btn-red { color: #FFB4A8; border: 1px solid rgba(255,180,168,.6); }
+    .btn-blue { color: #C3E8FC; border: 1px solid rgba(195,232,252,.5); }
+    .glass { background: rgba(11,16,32,.78); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    input { height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #F4F1EA; padding: 0 12px; font: inherit; font-size: 15px; outline: none; width: 100%; }
+    input:focus { border-color: #9FD8F5; box-shadow: 0 0 0 3px rgba(159,216,245,.25); }
+    input::placeholder { color: #9FB0C8; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .hidden { display: none !important; }
+
+    /* PIN */
+    .pin { max-width: 360px; margin: 12vh auto 0; padding: 28px; text-align: center; display: flex; flex-direction: column; gap: 14px; }
+    .pin input { text-align: center; font-size: 22px; letter-spacing: 8px; height: 56px; }
+    .pin .err { color: #FFB4A8; font-size: 13px; min-height: 20px; }
+
+    /* old banner */
+    .old { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 16px; background: rgba(255,180,168,.1); border: 1px solid rgba(255,180,168,.45); }
+
+    /* new pickup */
+    .newbox { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; padding: 20px; border-color: rgba(195,232,252,.45); }
+    .newbox .fields { flex: 1 1 380px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .newbox .err { flex-basis: 100%; color: #FFB4A8; font-size: 13px; }
+    .bignum { flex: 0 0 auto; text-align: center; padding: 14px 22px; border-radius: 18px; background: linear-gradient(180deg,#ffffff,#c3e8fc); color: #0B1020; }
+    .bignum small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #33405A; }
+    .bignum b { font-size: 36px; font-weight: 700; letter-spacing: 1px; }
+    .share { flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px; }
+    .wa { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; background: #7EE0B0; color: #0b2a1c; font-weight: 600; text-decoration: none; }
+    .share small { font-size: 12px; color: #B9C4D6; text-align: center; word-break: break-word; }
+
+    /* toolbar */
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .tab { flex: 0 0 auto; font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; white-space: nowrap; background: rgba(11,16,32,.6); color: #F4F1EA; border: 1px solid rgba(195,232,252,.35); }
+    .tab.on { background: linear-gradient(180deg,#ffffff,#c3e8fc); color: #0B1020; border-color: #fff; }
+    .search { flex: 0 1 280px; }
+
+    /* list */
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 14px 18px; }
+    .row .no { flex: 0 0 130px; display: flex; flex-direction: column; gap: 4px; }
+    .row .no b { font-size: 20px; font-weight: 700; letter-spacing: .5px; }
+    .type { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+    .type.walkin { background: rgba(159,216,245,.18); color: #C3E8FC; border: 1px solid rgba(159,216,245,.5); }
+    .type.pickup { background: rgba(200,170,255,.16); color: #DCCBFF; border: 1px solid rgba(200,170,255,.5); }
+    .row .who { flex: 1 1 200px; min-width: 0; }
+    .row .who b { font-weight: 600; display: block; overflow-wrap: anywhere; }
+    .row .who small { display: block; font-size: 12px; color: #9FB0C8; }
+    .row .acts { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .status { font: inherit; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; cursor: pointer; }
+    .status.making { background: #F5C26B; color: #2e1d00; }
+    .status.ready { background: #7EE0B0; color: #0b2a1c; }
+    .icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: transparent; cursor: pointer; font: inherit; text-decoration: none; }
+    .icon.call { border: 1px solid rgba(195,232,252,.4); color: #C3E8FC; }
+    .icon.wa2 { border: 1px solid rgba(126,224,176,.45); color: #A7F0CC; font-size: 11px; font-weight: 700; }
+    .icon.del { border: 1px solid rgba(255,180,168,.45); color: #FFB4A8; font-size: 20px; }
+    .empty { text-align: center; padding: 32px 16px; color: #C9CFDD; }
+    @media (max-width: 600px) {
+      .newbox .fields { grid-template-columns: 1fr; }
+      .row .no { flex-basis: 100%; flex-direction: row; align-items: center; justify-content: space-between; }
+      .search { flex-basis: 100%; }
     }
   </style>
 </head>
-
 <body>
-
-  <video autoplay muted loop id="bg-video">
-      <source src="video/gfp-astro-timelapse.mp4" type="video/mp4">
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="video/gfp-astro-timelapse.mp4" type="video/mp4">
   </video>
 
-  <div class="page-container">
+  <!-- PIN gate -->
+  <section id="pinGate" class="glass pin">
+    <img src="img/OFFICIAL LOGO CHROME.png" alt="Dakwat Space" style="height:44px; width:auto; align-self:center;">
+    <b style="font-size:18px;">Staff sahaja</b>
+    <label for="pinInput" style="font-size:13px;">Masukkan PIN staff</label>
+    <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
+    <button class="btn" id="pinBtn" type="button">Masuk</button>
+    <div class="err" id="pinErr" aria-live="polite"></div>
+  </section>
 
-    <div class="container-fluid">
-      <div class="row">
-        <div class="col-xs-12">
-          <div class="cd-slider-nav">
-            <nav class="navbar navbar-expand-xl" id="tm-nav">
-              <img class="logo-top" src="img/OFFICIAL LOGO CHROME.png">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-supported-content" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                  <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbar-supported-content">
-                  <ul class="navbar-nav mb-2 mb-lg-0">
-                    <li class="nav-item">
-                      <a class="nav-link" href="index.html" data-no="1">Home</a>
-                      <div class="circle"></div>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="3D.html" data-no="2">3D</a>
-                      <div class="circle"></div>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="photography.html" data-no="3">Photography</a>
-                      <div class="circle"></div>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="web&app.html" data-no="4">Website & App</a>
-                      <div class="circle"></div>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" href="printing.html" data-no="5">Printing</a>
-                      <div class="circle"></div>
-                    </li>
-                                        <li class="nav-item">
-                      <a class="nav-link" href="workspace.html" data-no="7">Workspace</a>
-                      <div class="circle"></div>
-                    </li>
-<li class="nav-item selected">
-                      <a class="nav-link" href="About Us.html" data-no="6">About Us</a>
-                      <div class="circle"></div>
-                    </li>
-                  </ul>
-                </div>
-            </nav>
-          </div>
-        </div>          
-      </div>        
+  <main class="wrap hidden" id="app">
+    <header>
+      <div class="brand">
+        <img src="img/OFFICIAL LOGO CHROME.png" alt="Dakwat Space">
+        <div><b>Order Status</b><span>Nombor tracking dijana automatik</span></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn-line btn-blue" href="qr_kaunter.html" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; text-decoration:none;">QR kaunter</a>
+        <button class="btn" id="openNewBtn" type="button">+ Order Pickup Later</button>
+      </div>
+    </header>
+
+    <div class="old hidden" id="oldBanner">
+      <span style="font-size:14px;">Ada <b id="oldCount">0</b> order lama (Customer ID taip sendiri) dari sistem sebelum ni.</span>
+      <button class="btn-line btn-red" id="clearOldBtn" type="button">Padam semua order lama</button>
     </div>
 
-    <div class="container-fluid tm-content-container">
-
-      <div class="d-flex position-relative tm-border-bottom intro-container text-center">
-        <div class="row justify-content-center fade-slide-down">
-
-          <div class="col-lg-12 hero-text">
-            <div class="container">
-              <div class="row">
-                <div class="col-lg-12 hero-text">
-                  <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white">
-                    <h1 class="fontbebas mb-4 text-dark" style="font-size: 38px;">Staff Dashboard: Order Control</h1>
-
-                    <!-- Container holding editable orders from Firebase -->
-                    <div id="staffOrderList" class="d-flex flex-column gap-3 mb-4">
-                      <div class="text-center text-muted py-3">Loading control board...</div>
-                    </div>
-
-                    <!-- Plus Button to add a new fresh row -->
-                    <div class="d-grid mt-3">
-                      <button class="btn btn-outline-dark border-dashed py-2 rounded-4 fw-bold" id="addNewOrderBtn">
-                        <span class="fs-5 me-1">＋</span> Add New Order
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+    <!-- New pickup-later order -->
+    <section class="glass newbox hidden" id="newBox" aria-live="polite">
+      <div id="newForm" style="display:contents;">
+        <div class="fields">
+          <div><label for="pName">Nama customer</label><input id="pName" type="text" maxlength="60" placeholder="cth: Hafiz"></div>
+          <div><label for="pPhone">No. telefon</label><input id="pPhone" type="tel" inputmode="tel" maxlength="20" placeholder="cth: 0187654321"></div>
         </div>
-
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="createBtn" type="button">Jana nombor</button>
+          <button class="btn-line btn-blue" id="cancelNewBtn" type="button">Batal</button>
         </div>
+        <div class="err" id="newErr"></div>
       </div>
+      <div id="newResult" class="hidden" style="display:contents;">
+        <div class="bignum"><small>NOMBOR BARU</small><b id="newNo">P-0000</b></div>
+        <div class="share">
+          <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">Share WhatsApp</a>
+          <button class="btn-line btn-blue" id="copyBtn" type="button">Salin link track</button>
+          <small id="shareText"></small>
+        </div>
+        <button class="btn-line btn-blue" id="doneNewBtn" type="button">Selesai</button>
+      </div>
+    </section>
+
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="Jenis order">
+        <button class="tab on" role="tab" aria-selected="true" data-tab="all">Semua (<span data-count="all">0</span>)</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="walkin">Walk-in (<span data-count="walkin">0</span>)</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="pickup">Pickup later (<span data-count="pickup">0</span>)</button>
+      </div>
+      <div class="search"><label for="searchInput" class="hidden">Cari</label><input id="searchInput" type="search" placeholder="Cari no. / nama / telefon"></div>
     </div>
 
-  </div>
-
-  <footer>
-    <div class="footer-nav">
-      <div class="row">
-        <div class="col-lg-2 l20">
-          <img class="logo-bottom" src="img/OFFICIAL LOGO CHROME.png"> <br>
-        </div>
-        <div class="col-lg-4 col-md-12 col-12 l20">
-          <h5><b>Dakwat Space Services (JR0183180-V)</b></h5>
-          <p style="font-size: medium;">No.38-2 , Jalan Dataran Suria 15/8, 2, Seksyen 15,<br> 42300 Puncak Alam, Selangor <br>
-          014 580 0098
-          </p>
-        </div>
-        <div class="col-lg-3 col-12 l20 m20">
-          <h5><b>NAVIGATION</b></h5>
-            <a href="index.html">Home</a><br>
-            <a href="web&app.html">Website & App</a><br>
-            <a href="3D.html">3D</a><br>
-            <a href="photography.html">Photography</a><br>
-            <a href="printing.html">Printing</a><br>
-        </div>
-        <div class="col-lg-3 col-12 l20 m20">
-          <h5><b>GET TO KNOW US</b></h5>
-            <a href="https://wa.me/60145800098">WhatsApp</a><br>
-            <a href="https://www.tiktok.com/@dakwatnco?_t=ZS-8yhL9Rgb68e&_r=1">Tik Tok</a><br>
-            <a href="https://www.instagram.com/dakwatnco?igsh=MTl2ZWFqaG5uYnRlbQ==">Instagram </a><br>
-            <a href="https://www.facebook.com/share/17CohqrQ2g/">Facebook</a>
-        </div>
-      </div>
-      <div class="row">
-        <center>
-        <div class="col-md-6 px-0" style="font-size: small;">
-          Copyright 2026 Dakwat Space Services. All rights reserved.
-        </div>
-        </center>
-      </div>
-    </div>
-    </footer>
-  
-<!-- Preloader, https://ihatetomatoes.net/create-custom-preloading-screen/ -->
-<div id="loader-wrapper">            
-  <div id="loader"></div>
-  <div class="loader-section section-left"></div>
-  <div class="loader-section section-right"></div>
-</div> 
-
-<script src="js/jquery-3.5.1.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/slick.js"></script>
-<script src="js/templatemo-script.js"></script>
-<script src="js/glass-enhance.js"></script>
-
+    <div class="list" id="list" aria-live="polite"><div class="glass empty">Sedang memuatkan order…</div></div>
+  </main>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-  import { getDatabase, ref, onValue, push, set, update, remove }
+  import { getDatabase, ref, push, set, update, remove, onValue, runTransaction }
     from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
 
   const firebaseConfig = {
@@ -176,134 +167,184 @@
     messagingSenderId: "1080839508794",
     appId: "1:1080839508794:web:1109c20b6bbe4d8d823603"
   };
-
-  // Initialize Firebase
   const app = initializeApp(firebaseConfig);
   const database = getDatabase(app);
-  const ordersRef = ref(database, 'orders');
 
-  // Variable to track which item ID we just added, so we can focus on it
-  let newlyAddedOrderId = null;
+  const STAFF_PIN = '4817';
+  const SESSION_KEY = 'dakwat_order_staff_unlocked';
+  const SITE = 'https://www.dakwat.work/printing?t=';
 
-  // 3. Listen to Firebase and Render the List Dynamically
-  onValue(ordersRef, (snapshot) => {
-    const staffOrderList = document.getElementById('staffOrderList');
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad4 = (n) => String(n).padStart(4, '0');
+  function normalizePhone(raw) {
+    let p = (raw || '').replace(/[\s\-()]/g, '');
+    if (p.startsWith('+')) p = p.slice(1);
+    if (p.startsWith('60')) p = '0' + p.slice(2);
+    return p;
+  }
+  const isValidPhone = (p) => /^01\d{8,9}$/.test(p);
+  function fmtTime(ts) {
+    if (!ts) return '';
+    const d = new Date(ts), now = new Date();
+    const t = d.toLocaleTimeString('ms-MY', { hour: 'numeric', minute: '2-digit' });
+    const sameDay = d.toDateString() === now.toDateString();
+    const y = new Date(now); y.setDate(now.getDate() - 1);
+    if (sameDay) return 'Hari ni, ' + t;
+    if (d.toDateString() === y.toDateString()) return 'Semalam, ' + t;
+    return d.toLocaleDateString('ms-MY', { day: 'numeric', month: 'short' }) + ', ' + t;
+  }
 
-    // Save info about what the staff is currently doing so the re-render doesn't interrupt typing
-    const activeElement = document.activeElement;
-    const activeId = activeElement ? activeElement.id : null;
-    const selectionStart = activeElement ? activeElement.selectionStart : null;
+  /* ---------- PIN ---------- */
+  function unlock() {
+    try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+    $('pinGate').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    startData();
+  }
+  function tryPin() {
+    if ($('pinInput').value.trim() === STAFF_PIN) unlock();
+    else { $('pinErr').textContent = 'PIN salah.'; $('pinInput').value = ''; $('pinInput').focus(); }
+  }
+  $('pinBtn').addEventListener('click', tryPin);
+  $('pinInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryPin(); });
 
-    staffOrderList.innerHTML = '';
+  /* ---------- Data ---------- */
+  let orders = [], legacy = [], tab = 'all', started = false;
 
-    // If database is empty
-    if (!snapshot.exists()) {
-      staffOrderList.innerHTML = '<div class="text-center text-muted py-3">No active orders. Click the button below to add one.</div>';
+  function startData() {
+    if (started) return; started = true;
+    onValue(ref(database, 'orders'), (snap) => {
+      const all = [];
+      snap.forEach((c) => { all.push(Object.assign({ id: c.key }, c.val())); });
+      orders = all.filter(o => o.trackingNo).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      legacy = all.filter(o => !o.trackingNo);
+      $('oldCount').textContent = legacy.length;
+      $('oldBanner').classList.toggle('hidden', legacy.length === 0);
+      render();
+    }, (err) => {
+      console.error(err);
+      $('list').innerHTML = '<div class="glass empty">Tak dapat baca data. Semak internet.</div>';
+    });
+  }
+
+  function render() {
+    ['all', 'walkin', 'pickup'].forEach(k => {
+      document.querySelector('[data-count="' + k + '"]').textContent = k === 'all' ? orders.length : orders.filter(o => o.type === k).length;
+    });
+    const q = $('searchInput').value.trim().toLowerCase();
+    const qDigits = q.replace(/\D/g, '');
+    let items = orders.filter(o => tab === 'all' || o.type === tab);
+    if (q) items = items.filter(o =>
+      (o.trackingNo || '').toLowerCase().includes(q) ||
+      (o.name || '').toLowerCase().includes(q) ||
+      (qDigits && (o.phone || '').includes(qDigits)));
+    if (!items.length) {
+      $('list').innerHTML = '<div class="glass empty">' + (orders.length ? 'Tiada order yang sepadan.' : 'Belum ada order.') + '</div>';
+      return;
     }
-
-    snapshot.forEach((childSnapshot) => {
-      const orderId = childSnapshot.key;
-      const orderData = childSnapshot.val();
-
-      // Check if the current order is marked as ready or making to apply colors
-      const isReady = orderData.status === 'ready';
-
-      const rowHtml = `
-        <div class="order-management-row d-flex flex-wrap justify-content-between align-items-center pb-3 border-bottom gap-2" id="row-${orderId}">
-          <!-- Input Text Box for Customer ID -->
-          <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 300px;">
-            <span class="text-muted fw-bold text-nowrap">Customer ID :</span>
-            <input type="text" id="input-${orderId}" class="form-control form-control-sm fw-semibold text-dark cust-input"
-                   value="${orderData.customerID || ''}" placeholder="e.g. cust 0001">
-          </div>
-
-          <!-- Controls for changing status and updating/deleting -->
-          <div class="d-flex align-items-center gap-3">
-            <div class="d-flex align-items-center gap-2">
-              <span class="text-muted fw-bold text-nowrap">Status:</span>
-              <select id="select-${orderId}" class="form-select form-select-sm fw-semibold status-select rounded-pill px-3 ${isReady ? 'bg-success-subtle text-success-emphasis border-success-subtle' : 'bg-warning-subtle text-warning-emphasis border-warning-subtle'}" onchange="changeSelectColor(this)">
-                <option value="making" ${orderData.status === 'making' ? 'selected' : ''}>In the Making</option>
-                <option value="ready" ${isReady ? 'selected' : ''}>Ready to Pickup</option>
-              </select>
-            </div>
-
-            <!-- Update Button to push data to Firebase -->
-            <button class="btn btn-sm btn-dark px-3 rounded-pill" onclick="updateOrder('${orderId}')">
-              <i class="bi bi-pencil-square me-1"></i> Update
-            </button>
-
-            <!-- Delete Button -->
-            <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="deleteOrder('${orderId}')">✕</button>
-          </div>
+    $('list').innerHTML = items.map(o => {
+      const ready = o.status === 'ready';
+      const type = o.type === 'pickup' ? 'pickup' : 'walkin';
+      const phone = o.phone || '';
+      return `
+      <div class="glass row">
+        <div class="no"><b>${esc(o.trackingNo)}</b><span class="type ${type}">${type === 'pickup' ? 'Pickup later' : 'Walk-in'}</span></div>
+        <div class="who">
+          <b>${esc(o.name || '-')}</b>
+          ${phone ? `<a href="tel:${esc(phone)}">${esc(phone)}</a>` : ''}
+          <small>${esc(fmtTime(o.createdAt))}</small>
         </div>
-      `;
-      staffOrderList.insertAdjacentHTML('beforeend', rowHtml);
-    });
+        <div class="acts">
+          <button class="status ${ready ? 'ready' : 'making'}" data-act="toggle" data-id="${esc(o.id)}" data-ready="${ready ? 1 : 0}">${ready ? 'Ready to Pickup' : 'In the Making'}</button>
+          ${phone ? `<a class="icon call" href="tel:${esc(phone)}" aria-label="Call ${esc(o.name || '')}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></a>
+          <a class="icon wa2" href="${esc(waUrl(phone, o.trackingNo, ready))}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(o.name || '')}">WA</a>` : ''}
+          <button class="icon del" data-act="del" data-id="${esc(o.id)}" data-no="${esc(o.trackingNo)}" aria-label="Padam order ${esc(o.trackingNo)}">×</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
 
-    // Fix: If a brand-new row was added, instantly put the cursor in it
-    if (newlyAddedOrderId) {
-      const newInp = document.getElementById(`input-${newlyAddedOrderId}`);
-      if (newInp) {
-        newInp.focus();
-        newlyAddedOrderId = null; // reset tracker
-        return;
-      }
-    }
+  function waUrl(phone, no, ready) {
+    const msg = ready
+      ? 'Hi, order Dakwat Space anda (' + no + ') dah siap! Boleh datang ambil bila-bila masa. Status: ' + SITE + no
+      : 'Hi, terima kasih kerana order dengan Dakwat Space. Nombor tracking anda: ' + no + '. Semak status di sini: ' + SITE + no;
+    return 'https://wa.me/6' + normalizePhone(phone) + '?text=' + encodeURIComponent(msg);
+  }
 
-    // Fix: Keep cursor position stable if staff was already editing an existing text field
-    if (activeId) {
-      const currentActiveEl = document.getElementById(activeId);
-      if (currentActiveEl) {
-        currentActiveEl.focus();
-        if (selectionStart !== null && currentActiveEl.setSelectionRange) {
-          currentActiveEl.setSelectionRange(selectionStart, selectionStart);
-        }
-      }
+  $('list').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const id = b.getAttribute('data-id');
+    if (b.dataset.act === 'toggle') {
+      b.disabled = true;
+      update(ref(database, 'orders/' + id), { status: b.dataset.ready === '1' ? 'making' : 'ready' })
+        .catch(err => { console.error(err); alert('Gagal kemas kini, cuba lagi.'); b.disabled = false; });
+    } else if (b.dataset.act === 'del') {
+      if (!confirm('Padam order ' + b.dataset.no + '? Ini tak boleh dibatalkan.')) return;
+      b.disabled = true;
+      remove(ref(database, 'orders/' + id)).catch(err => { console.error(err); alert('Gagal padam, cuba lagi.'); b.disabled = false; });
     }
   });
 
-  // 4. Action: Add New Blank Order Row
-  document.getElementById('addNewOrderBtn').addEventListener('click', () => {
-    const newOrderRef = push(ordersRef);
-    newlyAddedOrderId = newOrderRef.key; // Grab the unique key assigned by Firebase
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    tab = t.dataset.tab;
+    document.querySelectorAll('.tab').forEach(x => { const on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    render();
+  }));
+  $('searchInput').addEventListener('input', render);
 
-    set(newOrderRef, {
-      customerID: "", // Keeps the input entirely blank
-      status: "making"  // Starts off as 'In the Making'
-    });
+  /* ---------- Legacy cleanup ---------- */
+  $('clearOldBtn').addEventListener('click', async () => {
+    if (!legacy.length) return;
+    if (!confirm('Padam ' + legacy.length + ' order lama dari sistem sebelum ni? Ini tak boleh dibatalkan.')) return;
+    const btn = $('clearOldBtn'); btn.disabled = true; btn.textContent = 'Sedang padam…';
+    try {
+      await Promise.all(legacy.map(o => remove(ref(database, 'orders/' + o.id))));
+    } catch (err) { console.error(err); alert('Ada order yang gagal dipadam. Cuba lagi.'); }
+    btn.disabled = false; btn.textContent = 'Padam semua order lama';
   });
 
-  // 5. Action: Update Details to Firebase
-  window.updateOrder = function (orderId) {
-    const nameInput = document.getElementById(`input-${orderId}`).value;
-    const statusSelect = document.getElementById(`select-${orderId}`).value;
+  /* ---------- New pickup-later ---------- */
+  function resetNew() {
+    $('pName').value = ''; $('pPhone').value = ''; $('newErr').textContent = '';
+    $('newForm').classList.remove('hidden'); $('newResult').classList.add('hidden');
+  }
+  $('openNewBtn').addEventListener('click', () => { resetNew(); $('newBox').classList.remove('hidden'); $('pName').focus(); });
+  $('cancelNewBtn').addEventListener('click', () => $('newBox').classList.add('hidden'));
+  $('doneNewBtn').addEventListener('click', () => $('newBox').classList.add('hidden'));
 
-    update(ref(database, 'orders/' + orderId), {
-      customerID: nameInput,
-      status: statusSelect
-    }).then(() => {
-      alert("Order updated successfully!");
-    }).catch((error) => {
-      console.error("Firebase update failed: ", error);
-    });
-  };
+  $('createBtn').addEventListener('click', async () => {
+    const name = $('pName').value.trim();
+    const phone = normalizePhone($('pPhone').value);
+    if (name.length < 2) { $('newErr').textContent = 'Masukkan nama customer.'; return; }
+    if (!isValidPhone(phone)) { $('newErr').textContent = 'No. telefon tak sah (cth: 0123456789).'; return; }
+    const btn = $('createBtn'); btn.disabled = true; btn.textContent = 'Sedang jana…';
+    try {
+      const res = await runTransaction(ref(database, 'order_counter'), (c) => (Number(c) || 0) + 1);
+      const no = 'P-' + pad4(res.snapshot.val());
+      await set(push(ref(database, 'orders')), { trackingNo: no, type: 'pickup', name, phone, status: 'making', createdAt: Date.now() });
+      $('newNo').textContent = no;
+      $('waLink').href = waUrl(phone, no, false);
+      $('shareText').textContent = 'Link track: ' + SITE + no;
+      $('copyBtn').dataset.link = SITE + no;
+      $('newForm').classList.add('hidden'); $('newResult').classList.remove('hidden');
+    } catch (err) {
+      console.error(err); $('newErr').textContent = 'Gagal simpan. Semak internet dan cuba lagi.';
+    } finally { btn.disabled = false; btn.textContent = 'Jana nombor'; }
+  });
 
-  // 6. Action: Delete Row Completely
-  window.deleteOrder = function (orderId) {
-    if (confirm("Are you sure you want to remove this order?")) {
-      remove(ref(database, 'orders/' + orderId));
-    }
-  };
+  $('copyBtn').addEventListener('click', async () => {
+    const link = $('copyBtn').dataset.link || '';
+    try { await navigator.clipboard.writeText(link); $('copyBtn').textContent = 'Link disalin ✓'; }
+    catch (e) { prompt('Salin link ni:', link); }
+    setTimeout(() => { $('copyBtn').textContent = 'Salin link track'; }, 2000);
+  });
 
-  // Utility: Change the background color pill immediately when staff selects a different option
-  window.changeSelectColor = function (selectElement) {
-    if (selectElement.value === 'ready') {
-      selectElement.className = "form-select form-select-sm fw-semibold status-select rounded-pill px-3 bg-success-subtle text-success-emphasis border-success-subtle";
-    } else {
-      selectElement.className = "form-select form-select-sm fw-semibold status-select rounded-pill px-3 bg-warning-subtle text-warning-emphasis border-warning-subtle";
-    }
-  };
+  /* ---------- Start ---------- */
+  let unlocked = false;
+  try { unlocked = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) {}
+  if (unlocked) unlock(); else $('pinInput').focus();
 </script>
-
 </body>
 </html>

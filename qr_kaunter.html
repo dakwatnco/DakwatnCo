@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dakwat | Poster QR Kaunter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 0; }
+    body { margin: 0; font-family: 'Poppins', sans-serif; background: #e9edf3; color: #0B1020; text-align: center; }
+    .bar { padding: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .bar button, .bar a { font: inherit; font-weight: 600; min-height: 46px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer; background: #0B1020; color: #fff; text-decoration: none; display: inline-flex; align-items: center; }
+    .bar a { background: #fff; color: #0B1020; border: 1px solid #0B1020; }
+    img { display: block; margin: 0 auto 24px; width: min(100%, 620px); height: auto; box-shadow: 0 10px 30px rgba(0,0,0,.15); background: #fff; }
+    @media print {
+      .bar { display: none; }
+      body { background: #fff; }
+      img { width: 210mm; height: 297mm; margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button type="button" onclick="window.print()">Cetak poster (A4)</button>
+    <a href="img/Printing/QR-kaunter-walkin.png" download>Muat turun gambar</a>
+  </div>
+  <img src="img/Printing/QR-kaunter-walkin.png" alt="Poster QR walk-in Dakwat Space: scan untuk dapatkan nombor tracking" width="1240" height="1754">
+</body>
+</html>

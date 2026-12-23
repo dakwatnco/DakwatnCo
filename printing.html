@@ -99,6 +99,10 @@ https://templatemo.com/tm-560-astro-motion
   .pr-note { text-align:center; color:#C9CFDD; padding:16px; font-size:15px; }
   .pr-note.d-none { display:none; }
 
+  .pr-track-row { display:flex; gap:8px; }
+  .pr-track-row input { flex:1; min-width:0; text-transform:uppercase; }
+  .pr-track-row input::placeholder { text-transform:none; }
+  .pr-track-btn { flex:0 0 auto; min-height:52px; padding:0 22px; border-radius:14px; border:0; font:inherit; font-weight:600; cursor:pointer; color:#0B1020; background:linear-gradient(180deg,#ffffff,#c3e8fc); box-shadow:0 8px 20px rgba(105,102,183,.29), inset 0 -3px 8px rgba(66,66,102,.5); }
   /* slogan */
   .pr-cta { padding:64px 0 72px; }
   .pr-cta-card { background:linear-gradient(180deg,#ffffff,#c3e8fc); color:#0B1020; border-radius:28px; overflow:hidden; display:flex; flex-wrap:wrap; align-items:stretch; box-shadow:0 30px 80px rgba(0,0,0,.4); }
@@ -360,15 +364,19 @@ https://templatemo.com/tm-560-astro-motion
             <div class="pr-track-l">
               <span class="pr-eyebrow">Live</span>
               <h2>Track your order</h2>
-              <p>Masukkan Customer ID yang kami bagi di WhatsApp untuk semak status print anda.</p>
-              <label for="searchCustomerId">Customer ID</label>
-              <input type="text" id="searchCustomerId" placeholder="cth: cust 0001" autocomplete="off">
+              <p>Masukkan nombor tracking anda (cth: W-0147 atau P-0148) untuk semak status print.</p>
+              <form id="trackForm" onsubmit="return false;">
+                <label for="trackInput">Nombor tracking</label>
+                <div class="pr-track-row">
+                  <input type="text" id="trackInput" placeholder="cth: W-0147" autocomplete="off" autocapitalize="characters" maxlength="12">
+                  <button type="submit" class="pr-track-btn">Semak</button>
+                </div>
+              </form>
             </div>
             <div class="pr-track-r">
-              <div id="orderTrackingList" class="pr-orders" aria-live="polite">
-                <div class="pr-note">Loading live orders...</div>
+              <div id="trackResult" class="pr-orders" aria-live="polite">
+                <div class="pr-note">Masukkan nombor tracking untuk lihat status.</div>
               </div>
-              <div id="noMatchMsg" class="pr-note d-none">Tiada order dijumpai untuk Customer ID tersebut.</div>
             </div>
           </div>
         </section>
@@ -501,7 +509,7 @@ https://templatemo.com/tm-560-astro-motion
 <!-- Firebase (v12 modular SDK) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-  import { getDatabase, ref, onValue }
+  import { getDatabase, ref, onValue, query, orderByChild, equalTo }
     from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
 
   const firebaseConfig = {
@@ -517,70 +525,79 @@ https://templatemo.com/tm-560-astro-motion
   const app = initializeApp(firebaseConfig);
   const database = getDatabase(app);
 
-  let allOrders = [];
-  const orderListContainer = document.getElementById('orderTrackingList');
-  const noMatchMsg = document.getElementById('noMatchMsg');
-  const searchInput = document.getElementById('searchCustomerId');
+  const input = document.getElementById('trackInput');
+  const result = document.getElementById('trackResult');
+  let unsub = null;
 
-  function renderOrders() {
-    const query = (searchInput.value || '').trim().toLowerCase();
-    const filtered = query
-      ? allOrders.filter(o => (o.customerID || '').toLowerCase().includes(query))
-      : allOrders;
-
-    orderListContainer.innerHTML = '';
-
-    if (allOrders.length === 0) {
-      orderListContainer.innerHTML = '<div class="pr-note">Tiada order aktif sekarang.</div>';
-      noMatchMsg.classList.add('d-none');
-      return;
-    }
-
-    if (filtered.length === 0) {
-      noMatchMsg.classList.remove('d-none');
-      return;
-    }
-    noMatchMsg.classList.add('d-none');
-
-    filtered.forEach((order) => {
-      const isReady = order.status === 'ready';
-      const row = document.createElement('div');
-      row.className = 'pr-order ' + (isReady ? 'ready' : 'making');
-      const left = document.createElement('div');
-      const lbl = document.createElement('small');
-      lbl.textContent = 'Customer ID';
-      const id = document.createElement('div');
-      id.className = 'pr-id';
-      id.textContent = order.customerID || 'Unnamed';
-      left.appendChild(lbl); left.appendChild(id);
-      const st = document.createElement('span');
-      st.className = 'pr-status';
-      st.innerHTML = (isReady ? '' : '<i aria-hidden="true"></i>') + (isReady ? 'Ready to Pickup' : 'In the Making');
-      row.appendChild(left); row.appendChild(st);
-      orderListContainer.appendChild(row);
-    });
+  // "w147", "W 0147", "w-0147" -> "W-0147"
+  function normalizeNo(raw) {
+    const m = String(raw || '').toUpperCase().replace(/\s+/g, '').match(/^([WP])-?(\d{1,6})$/);
+    return m ? m[1] + '-' + m[2].padStart(4, '0') : null;
   }
 
-  onValue(ref(database, 'orders'), (snapshot) => {
-    const orders = [];
-    snapshot.forEach((childSnapshot) => {
-      orders.push({
-        id: childSnapshot.key,
-        ...childSnapshot.val()
-      });
-    });
+  function note(text) {
+    result.innerHTML = '';
+    const d = document.createElement('div');
+    d.className = 'pr-note';
+    d.textContent = text;
+    result.appendChild(d);
+  }
 
-    orders.sort((a, b) => {
-      if (a.status === 'ready' && b.status !== 'ready') return -1;
-      if (a.status !== 'ready' && b.status === 'ready') return 1;
-      return 0;
-    });
+  function renderOrder(o) {
+    const isReady = o.status === 'ready';
+    result.innerHTML = '';
+    const row = document.createElement('div');
+    row.className = 'pr-order ' + (isReady ? 'ready' : 'making');
+    const left = document.createElement('div');
+    const lbl = document.createElement('small');
+    lbl.textContent = o.type === 'pickup' ? 'Pickup later' : 'Walk-in';
+    const id = document.createElement('div');
+    id.className = 'pr-id';
+    id.style.fontSize = '22px';
+    id.textContent = o.trackingNo;
+    left.appendChild(lbl); left.appendChild(id);
+    const st = document.createElement('span');
+    st.className = 'pr-status';
+    st.innerHTML = (isReady ? '' : '<i aria-hidden="true"></i>') + (isReady ? 'Ready to Pickup' : 'In the Making');
+    row.appendChild(left); row.appendChild(st);
+    result.appendChild(row);
+    const sub = document.createElement('div');
+    sub.className = 'pr-note';
+    sub.style.padding = '4px 0 0';
+    sub.style.textAlign = 'left';
+    sub.textContent = isReady ? 'Order anda dah siap. Datang ambil bila-bila masa, kami buka 24 jam.' : 'Staff sedang siapkan order anda. Status ni update sendiri.';
+    result.appendChild(sub);
+  }
 
-    allOrders = orders;
-    renderOrders();
-  });
+  function track(raw, updateUrl) {
+    const no = normalizeNo(raw);
+    if (unsub) { unsub(); unsub = null; }
+    if (!no) { note('Nombor tak sah. Contoh: W-0147 atau P-0148.'); return; }
+    input.value = no;
+    note('Sedang semak ' + no + '…');
+    if (updateUrl) {
+      try { history.replaceState(null, '', location.pathname + '?t=' + encodeURIComponent(no) + '#track'); } catch (e) {}
+    }
+    unsub = onValue(query(ref(database, 'orders'), orderByChild('trackingNo'), equalTo(no)), (snap) => {
+      let found = null;
+      snap.forEach((c) => { if (!found) found = c.val(); });
+      if (found) renderOrder(found);
+      else note('Tiada order dengan nombor ' + no + '. Order mungkin dah selesai, atau semak semula nombor anda.');
+    }, () => note('Tak dapat semak sekarang. Cuba lagi sebentar.'));
+  }
 
-  searchInput.addEventListener('input', renderOrders);
+  document.getElementById('trackForm').addEventListener('submit', () => { track(input.value, true); input.blur(); });
+
+  // Auto-semak dari link (?t=P-0148) atau nombor walk-in yang disimpan dalam phone
+  const fromUrl = new URLSearchParams(location.search).get('t');
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('dakwat_walkin_order') || 'null'); } catch (e) {}
+  if (fromUrl) {
+    track(fromUrl, false);
+    setTimeout(() => { const t = document.getElementById('track'); if (t) t.scrollIntoView({ block: 'start' }); }, 400);
+  } else if (saved && saved.trackingNo) {
+    track(saved.trackingNo, false);
+  }
 </script>
 
 </body>

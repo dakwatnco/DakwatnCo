@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Dakwat Space | Nombor Tracking Walk-in</title>
+  <link rel="icon" href="img/Logo Dakwat Small.webp" type="image/x-icon" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { font-family: 'Poppins', system-ui, sans-serif; color: #F4F1EA; background: #0d1626; font-size: 15px; line-height: 1.55; }
+    #bg-video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    body::before { content: ""; position: fixed; inset: 0; background: rgba(8,12,24,.45); z-index: -1; }
+    .wrap { max-width: 440px; margin: 0 auto; padding: 18px 18px 40px; display: flex; flex-direction: column; gap: 16px; min-height: 100vh; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+    header img { height: 38px; width: auto; }
+    .chip { padding: 6px 12px; border-radius: 999px; background: rgba(159,216,245,.14); border: 1px solid rgba(159,216,245,.45); color: #C3E8FC; font-size: 12px; font-weight: 600; }
+    h1 { margin: 0; font-weight: 700; font-size: 28px; line-height: 1.15; letter-spacing: -.5px; }
+    .lead { margin: 6px 0 0; color: #C9CFDD; font-size: 14px; }
+    .card { background: rgba(11,16,32,.76); border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    label .req { color: #FFB4A8; }
+    input { width: 100%; height: 50px; border-radius: 12px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #F4F1EA; padding: 0 14px; font: inherit; font-size: 16px; outline: none; }
+    input:focus { border-color: #9FD8F5; box-shadow: 0 0 0 3px rgba(159,216,245,.25); }
+    input::placeholder { color: #9FB0C8; }
+    .err { color: #FFB4A8; font-size: 13px; margin-top: 6px; display: none; }
+    .err.show { display: block; }
+    .btn { font: inherit; font-size: 16px; font-weight: 600; min-height: 54px; border-radius: 999px; border: 0; cursor: pointer; color: #0B1020; background: linear-gradient(180deg,#ffffff,#c3e8fc); box-shadow: 0 10px 25px rgba(105,102,183,.29), inset 0 2px 5px rgba(255,255,255,.8), inset 0 -3px 8px rgba(66,66,102,.6); width: 100%; }
+    .btn:disabled { opacity: .55; cursor: wait; }
+    .btn-ghost { font: inherit; font-size: 14px; min-height: 44px; border: 0; background: transparent; color: #C3E8FC; cursor: pointer; text-decoration: underline; }
+    .note { margin: 0; font-size: 12px; color: #9FB0C8; text-align: center; }
+    .num { text-align: center; padding: 22px 16px; border-radius: 24px; background: linear-gradient(180deg,#ffffff,#c3e8fc); color: #0B1020; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    .num small { display: block; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #33405A; }
+    .num b { display: block; font-size: 56px; font-weight: 700; letter-spacing: 2px; line-height: 1.1; margin: 6px 0; }
+    .num span { font-size: 13px; color: #33405A; }
+    .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .steps li { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); opacity: .5; }
+    .steps li i { flex: 0 0 auto; width: 14px; height: 14px; border-radius: 99px; background: rgba(255,255,255,.25); }
+    .steps li b { display: block; font-weight: 600; font-size: 15px; }
+    .steps li span { font-size: 12px; color: #B9C4D6; }
+    .steps li.on.making { opacity: 1; background: rgba(245,194,107,.12); border-color: rgba(245,194,107,.5); }
+    .steps li.on.making i { background: #F5C26B; }
+    .steps li.on.ready { opacity: 1; background: rgba(126,224,176,.14); border-color: rgba(126,224,176,.55); }
+    .steps li.on.ready i { background: #7EE0B0; }
+    .hidden { display: none !important; }
+    .center { text-align: center; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="video/gfp-astro-timelapse.mp4" type="video/mp4">
+  </video>
+
+  <main class="wrap">
+    <header>
+      <img src="img/OFFICIAL LOGO CHROME.png" alt="Dakwat Space">
+      <span class="chip">Walk-in</span>
+    </header>
+
+    <!-- Loading -->
+    <section id="viewLoading" class="card center"><span>Sedang memuatkan…</span></section>
+
+    <!-- Not from QR -->
+    <section id="viewNoKey" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <h1>Scan QR di kaunter</h1>
+      <p class="lead">Nombor tracking walk-in hanya boleh didapati dengan scan QR di kaunter Dakwat Space.</p>
+      <a class="btn" href="printing.html#track" style="display:flex; align-items:center; justify-content:center; text-decoration:none;">Semak status order</a>
+    </section>
+
+    <!-- Form -->
+    <section id="viewForm" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+      <div>
+        <h1>Dapatkan nombor tracking anda</h1>
+        <p class="lead">Isi nama &amp; no. telefon. Kami akan call kalau perlu, dan anda boleh semak status bila-bila masa.</p>
+      </div>
+      <form id="walkinForm" class="card" novalidate>
+        <div>
+          <label for="nameInput">Nama <span class="req">*</span></label>
+          <input id="nameInput" type="text" placeholder="cth: Aina" autocomplete="name" maxlength="60" required>
+          <div class="err" id="nameErr">Sila masukkan nama anda.</div>
+        </div>
+        <div>
+          <label for="phoneInput">No. Telefon <span class="req">*</span></label>
+          <input id="phoneInput" type="tel" placeholder="cth: 0123456789" inputmode="tel" autocomplete="tel" maxlength="20" required>
+          <div class="err" id="phoneErr">Sila masukkan no. telefon yang sah (cth: 0123456789).</div>
+        </div>
+        <button class="btn" type="submit" id="getBtn">Dapatkan nombor</button>
+        <div class="err" id="saveErr">Maaf, tak dapat simpan. Semak internet dan cuba lagi.</div>
+      </form>
+      <p class="note">Page ni dibuka dari QR di kaunter Dakwat Space.</p>
+    </section>
+
+    <!-- Number + status -->
+    <section id="viewDone" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="num">
+        <small>NOMBOR TRACKING ANDA</small>
+        <b id="trackNo">-</b>
+        <span>Tunjuk nombor ni kepada staff di kaunter.</span>
+      </div>
+      <ol class="steps" aria-label="Status order" aria-live="polite">
+        <li id="stMaking" class="making"><i></i><div><b>In the Making</b><span>Staff sedang siapkan order anda</span></div></li>
+        <li id="stReady" class="ready"><i></i><div><b>Ready to Pickup</b><span>Sila ambil di kaunter</span></div></li>
+      </ol>
+      <p class="note" style="font-size:13px; color:#C9CFDD;">Nombor ni disimpan dalam phone anda. Buka semula page ni bila-bila masa untuk semak status.</p>
+      <button type="button" class="btn-ghost" id="newBtn">Dapatkan nombor baru (order lain)</button>
+    </section>
+
+    <!-- Order removed -->
+    <section id="viewGone" class="hidden card center">
+      <b style="font-size:18px;">Order <span id="goneNo"></span> dah tamat</b>
+      <p class="lead" style="margin:0;">Order ni dah selesai atau dipadam oleh staff.</p>
+      <button type="button" class="btn" id="againBtn">Dapatkan nombor baru</button>
+    </section>
+  </main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+  import { getDatabase, ref, push, set, onValue, runTransaction }
+    from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC6Laa9uAGqUPYPVaAKLeapG-8Ug-Qbh6A",
+    authDomain: "order-tracking-c30b6.firebaseapp.com",
+    databaseURL: "https://order-tracking-c30b6-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "order-tracking-c30b6",
+    storageBucket: "order-tracking-c30b6.firebasestorage.app",
+    messagingSenderId: "1080839508794",
+    appId: "1:1080839508794:web:1109c20b6bbe4d8d823603"
+  };
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+
+  // Kod dalam QR kaunter. Tukar di sini DAN jana QR baru kalau nak tukar.
+  const COUNTER_KEY = 'kaunter24';
+  const STORE = 'dakwat_walkin_order';
+
+  const $ = (id) => document.getElementById(id);
+  const views = ['viewLoading', 'viewNoKey', 'viewForm', 'viewDone', 'viewGone'];
+  function show(id) { views.forEach(v => $(v).classList.toggle('hidden', v !== id)); }
+
+  const params = new URLSearchParams(location.search);
+  const hasKey = params.get('k') === COUNTER_KEY;
+  let unsub = null;
+
+  function getSaved() {
+    try { return JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { return null; }
+  }
+  function setSaved(v) {
+    try { v ? localStorage.setItem(STORE, JSON.stringify(v)) : localStorage.removeItem(STORE); } catch (e) {}
+  }
+
+  function normalizePhone(raw) {
+    let p = (raw || '').replace(/[\s\-()]/g, '');
+    if (p.startsWith('+')) p = p.slice(1);
+    if (p.startsWith('60')) p = '0' + p.slice(2);
+    return p;
+  }
+  const isValidPhone = (p) => /^01\d{8,9}$/.test(p);
+  const pad4 = (n) => String(n).padStart(4, '0');
+
+  function watch(saved) {
+    if (unsub) unsub();
+    $('trackNo').textContent = saved.trackingNo;
+    show('viewDone');
+    unsub = onValue(ref(database, 'orders/' + saved.key), (snap) => {
+      const o = snap.val();
+      if (!o) {
+        $('goneNo').textContent = saved.trackingNo;
+        setSaved(null);
+        show(hasKey ? 'viewGone' : 'viewNoKey');
+        if (!hasKey) $('viewNoKey').querySelector('h1').textContent = 'Order ' + saved.trackingNo + ' dah tamat';
+        return;
+      }
+      const ready = o.status === 'ready';
+      $('stMaking').classList.toggle('on', !ready);
+      $('stReady').classList.toggle('on', ready);
+    });
+  }
+
+  function startForm() {
+    if (unsub) { unsub(); unsub = null; }
+    show(hasKey ? 'viewForm' : 'viewNoKey');
+  }
+
+  $('phoneInput').addEventListener('input', () => $('phoneErr').classList.remove('show'));
+  $('nameInput').addEventListener('input', () => $('nameErr').classList.remove('show'));
+
+  $('walkinForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = $('nameInput').value.trim();
+    const phone = normalizePhone($('phoneInput').value);
+    let ok = true;
+    if (name.length < 2) { $('nameErr').classList.add('show'); ok = false; }
+    if (!isValidPhone(phone)) { $('phoneErr').classList.add('show'); ok = false; }
+    if (!ok) return;
+
+    const btn = $('getBtn');
+    btn.disabled = true; btn.textContent = 'Sedang jana nombor…';
+    $('saveErr').classList.remove('show');
+    try {
+      const res = await runTransaction(ref(database, 'order_counter'), (c) => (Number(c) || 0) + 1);
+      const trackingNo = 'W-' + pad4(res.snapshot.val());
+      const newRef = push(ref(database, 'orders'));
+      await set(newRef, { trackingNo, type: 'walkin', name, phone, status: 'making', createdAt: Date.now() });
+      const saved = { key: newRef.key, trackingNo };
+      setSaved(saved);
+      $('walkinForm').reset();
+      watch(saved);
+    } catch (err) {
+      console.error(err);
+      $('saveErr').classList.add('show');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Dapatkan nombor';
+    }
+  });
+
+  $('newBtn').addEventListener('click', () => {
+    if (!confirm('Dapatkan nombor baru? Nombor sekarang masih boleh disemak di page Printing.')) return;
+    setSaved(null);
+    startForm();
+  });
+  $('againBtn').addEventListener('click', startForm);
+
+  const saved = getSaved();
+  if (saved && saved.key) watch(saved); else startForm();
+</script>
+</body>
+</html>
