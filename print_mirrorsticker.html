@@ -18,6 +18,16 @@ TemplateMo 560 Astro Motion
 https://templatemo.com/tm-560-astro-motion
 
 -->
+<style>
+  .ms-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ms-opts.ms-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-opt { position: relative; margin: 0; cursor: pointer; }
+  .ms-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ms-opt span { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 10px; border-radius: 12px; border: 1px solid #cfd6e2; background: #fff; color: #0B1020; font-weight: 600; font-size: 15px; transition: all .2s ease; }
+  .ms-opt input:checked + span { background: linear-gradient(180deg,#ffffff,#c3e8fc); border-color: #6aa9d8; box-shadow: 0 6px 16px rgba(105,102,183,.25), inset 0 -3px 8px rgba(66,66,102,.25); }
+  .ms-opt input:focus-visible + span { outline: 3px solid #6aa9d8; outline-offset: 2px; }
+  .ms-sw { width: 18px; height: 18px; border-radius: 99px; border: 1px solid #9aa4b5; flex: 0 0 auto; }
+</style>
 </head>
 
 <body>
@@ -205,6 +215,9 @@ https://templatemo.com/tm-560-astro-motion
                             <img src="img/Printing/Content/CUSTOM MIRROR STICKER/4.jpg" class="img-thumbnail">
                             <img src="img/Printing/Content/CUSTOM MIRROR STICKER/5.jpg" class="img-thumbnail">
                             <img src="img/Printing/Content/CUSTOM MIRROR STICKER/6.jpg" class="img-thumbnail">
+                            <img src="img/Printing/Content/CUSTOM MIRROR STICKER/7.jpg" class="img-thumbnail" alt="Mirror sticker hitam: Celebrating the union of Lewis Ronan &amp; Jia Mae Hue">
+                            <img src="img/Printing/Content/CUSTOM MIRROR STICKER/8.jpg" class="img-thumbnail" alt="Mirror sticker gold: monogram S/Z dengan bunga">
+                            <img src="img/Printing/Content/CUSTOM MIRROR STICKER/9.jpg" class="img-thumbnail" alt="Mirror sticker gold berkilat: The wedding of S/Z">
                         </div>
                     </div>
                 </div>
@@ -214,11 +227,31 @@ https://templatemo.com/tm-560-astro-motion
                         <h1 class="fontbebas mb-1 text-dark" style="font-size: 38px;">Custom Mirror Sticker</h1>
                         <hr>
                         <p class="text-dark" style="font-size: 15px; line-height: 1.6;">
-                          Berminat dengan Custom Mirror Sticker? WhatsApp kami terus untuk dapatkan harga, saiz, material dan tempoh siap mengikut keperluan anda.
+                          Pilih warna vinyl dan pakej, kemudian WhatsApp kami untuk dapatkan harga, saiz dan tempoh siap mengikut design anda.
                         </p>
-                        <a href="https://wa.me/60145800098?text=Hi%20Dakwat%2C%20saya%20berminat%20untuk%20tempah%20Custom%20Mirror%20Sticker" target="_blank" class="box btn hover text-dark w-100 fw-bold py-3 text-uppercase shadow-sm d-block text-center" style="text-decoration:none;">
-                            WhatsApp Untuk Tempah
-                        </a>
+
+                        <form id="mirror-form" onsubmit="return false;">
+                            <div class="form-group mb-3">
+                                <label class="form-label-header" id="vinylLabel">Warna Vinyl</label>
+                                <div class="ms-opts" role="radiogroup" aria-labelledby="vinylLabel">
+                                    <label class="ms-opt"><input type="radio" name="vinyl" value="White" checked><span><i class="ms-sw" style="background:#ffffff;"></i>White</span></label>
+                                    <label class="ms-opt"><input type="radio" name="vinyl" value="Gold"><span><i class="ms-sw" style="background:linear-gradient(135deg,#f7e08a,#c9952b 55%,#f3d470);"></i>Gold</span></label>
+                                    <label class="ms-opt"><input type="radio" name="vinyl" value="Black"><span><i class="ms-sw" style="background:#111111;"></i>Black</span></label>
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label-header" id="pakejLabel">Pakej</label>
+                                <div class="ms-opts ms-two" role="radiogroup" aria-labelledby="pakejLabel">
+                                    <label class="ms-opt"><input type="radio" name="pakej" value="Rush" checked><span>Rush</span></label>
+                                    <label class="ms-opt"><input type="radio" name="pakej" value="Saver"><span>Saver</span></label>
+                                </div>
+                            </div>
+
+                            <a href="#" id="mirrorWaBtn" target="_blank" rel="noopener" class="box btn hover text-dark w-100 fw-bold py-3 text-uppercase shadow-sm d-block text-center" style="text-decoration:none;">
+                                WhatsApp Untuk Tempah
+                            </a>
+                        </form>
                     </div>
                 </div>
 
@@ -290,5 +323,21 @@ https://templatemo.com/tm-560-astro-motion
   });
 </script>
 
+
+<script>
+  (function () {
+    var btn = document.getElementById('mirrorWaBtn');
+    function pick(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+    function updateLink() {
+      var msg = 'Hi Dakwat, saya berminat untuk tempah Custom Mirror Sticker:\n' +
+                '- Warna vinyl: ' + pick('vinyl') + '\n' +
+                '- Pakej: ' + pick('pakej');
+      btn.href = 'https://wa.me/60145800098?text=' + encodeURIComponent(msg);
+    }
+    document.querySelectorAll('#mirror-form input[type="radio"]').forEach(function (el) { el.addEventListener('change', updateLink); });
+    updateLink();
+  })();
+</script>
 </body>
 </html>
+
