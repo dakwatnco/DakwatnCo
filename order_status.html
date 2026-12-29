@@ -80,7 +80,7 @@
     .empty { text-align: center; padding: 32px 16px; color: #C9CFDD; }
     /* section tabs */
     .backlink { display: inline-flex; align-items: center; min-height: 40px; color: #C3E8FC; font-weight: 600; font-size: 14px; text-decoration: none; }
-    .sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 6px; border-radius: 999px; }
+    .sections { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 6px; border-radius: 999px; }
     .sec { font: inherit; font-size: 15px; font-weight: 600; min-height: 48px; border-radius: 999px; border: 0; cursor: pointer; background: transparent; color: #F4F1EA; white-space: nowrap; }
     .sec.on { background: linear-gradient(180deg,#ffffff,#c3e8fc); color: #0B1020; box-shadow: 0 6px 16px rgba(105,102,183,.3); }
     .sec small { font-size: 12px; font-weight: 700; margin-left: 4px; }
@@ -127,6 +127,7 @@
     @media (max-width: 600px) {
       .formcard { grid-template-columns: 1fr; }
       .sec { font-size: 13px; }
+      .sections { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 26px; }
       .rec .amt { flex-basis: 100%; display: flex; justify-content: space-between; align-items: baseline; }
       .newbox .fields { grid-template-columns: 1fr; }
       .row .no { flex-basis: 100%; flex-direction: row; align-items: center; justify-content: space-between; }
@@ -154,7 +155,7 @@
     <header>
       <div class="brand">
         <img src="img/OFFICIAL LOGO CHROME.png" alt="Dakwat Space">
-        <div><b>Production Dakwat</b><span>Order, refund request &amp; COD tracking</span></div>
+        <div><b>Production Dakwat</b><span>Order, refund, COD &amp; daily cash</span></div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;" id="orderActions">
         <a class="btn-line btn-blue" href="qr_kaunter.html" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; text-decoration:none;">QR kaunter</a>
@@ -166,6 +167,7 @@
       <button class="sec on" role="tab" aria-selected="true" data-sec="order" type="button">Order</button>
       <button class="sec" role="tab" aria-selected="false" data-sec="refund" type="button">Refund Request<small id="refundBadge"></small></button>
       <button class="sec" role="tab" aria-selected="false" data-sec="cod" type="button">COD Tracking</button>
+      <button class="sec" role="tab" aria-selected="false" data-sec="cash" type="button">Daily Cash</button>
     </nav>
 
     <div id="secOrder" style="display:flex; flex-direction:column; gap:16px;">
@@ -236,6 +238,31 @@
         </div>
       </div>
       <div class="list" id="rfList" aria-live="polite"><div class="glass empty">Sedang memuatkan…</div></div>
+    </div>
+
+    <!-- ================= DAILY CASH ================= -->
+    <div id="secCash" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+      <form class="glass formcard" id="cashForm" novalidate>
+        <h3 id="dcTitle">Daily cash</h3>
+        <div><label for="dcDate">Tarikh</label><input id="dcDate" type="date"></div>
+        <div><label for="dcAmount">Amount (RM)</label><div class="rm"><span>RM</span><input id="dcAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div></div>
+        <div class="err" id="dcErr" aria-live="polite"></div>
+        <div class="full" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" type="submit" id="dcSave">Simpan</button>
+          <button class="btn-line btn-blue hidden" type="button" id="dcCancel">Batal edit</button>
+        </div>
+      </form>
+
+      <div class="filter">
+        <label for="dcMonth" style="margin:0; font-size:13px;">Tempoh</label>
+        <select id="dcMonth"></select>
+      </div>
+      <div class="sums">
+        <div class="glass sum"><small>Jumlah cash</small><b id="dcSum">RM0.00</b></div>
+        <div class="glass sum"><small>Bilangan hari direkod</small><b id="dcDays">0</b></div>
+        <div class="glass sum"><small>Purata sehari</small><b id="dcAvg">RM0.00</b></div>
+      </div>
+      <div class="list" id="dcList" aria-live="polite"><div class="glass empty">Sedang memuatkan…</div></div>
     </div>
 
     <!-- ================= COD TRACKING ================= -->
@@ -335,7 +362,7 @@
 
   function startData() {
     if (started) return; started = true;
-    startRefund(); startCod();
+    startRefund(); startCod(); startCash();
     onValue(ref(database, 'orders'), (snap) => {
       const all = [];
       snap.forEach((c) => { all.push(Object.assign({ id: c.key }, c.val())); });
@@ -464,7 +491,7 @@
   });
 
   /* ---------- Bahagian (Order / Refund / COD) ---------- */
-  const SECS = { order: 'secOrder', refund: 'secRefund', cod: 'secCod' };
+  const SECS = { order: 'secOrder', refund: 'secRefund', cod: 'secCod', cash: 'secCash' };
   function showSec(name) {
     if (!SECS[name]) name = 'order';
     Object.keys(SECS).forEach(k => $(SECS[k]).classList.toggle('hidden', k !== name));
@@ -481,7 +508,7 @@
   const fmtDate = (s) => { if (!s) return '-'; const d = new Date(s + 'T00:00:00'); return isNaN(d) ? s : d.toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' }); };
   const readAmount = (el) => { const v = Math.round(parseFloat(el.value) * 100) / 100; return isFinite(v) && v > 0 ? v : null; };
   function listOf(snap) { const a = []; snap.forEach(c => { a.push(Object.assign({ id: c.key }, c.val())); }); return a; }
-  $('rfDate').value = todayStr(); $('cdDate').value = todayStr();
+  $('rfDate').value = todayStr(); $('cdDate').value = todayStr(); $('dcDate').value = todayStr();
 
   /* ---------- Refund Request ---------- */
   let refunds = [], rfFilter = 'all';
@@ -608,6 +635,83 @@
     if (!confirm('Padam rekod COD ni? Ini tak boleh dibatalkan.')) return;
     b.disabled = true;
     remove(ref(database, 'cod_tracking/' + b.dataset.cdDel)).catch(err => { console.error(err); alert('Gagal padam.'); b.disabled = false; });
+  });
+
+  /* ---------- Daily Cash (satu rekod setiap tarikh) ---------- */
+  let cash = [];
+  function fillCashMonths() {
+    const sel = $('dcMonth'), cur = sel.value || monthKey(todayStr());
+    const months = Array.from(new Set([monthKey(todayStr())].concat(cash.map(c => monthKey(c.date)).filter(Boolean)))).sort().reverse();
+    sel.innerHTML = months.map(m => {
+      const d = new Date(m + '-01T00:00:00');
+      return `<option value="${esc(m)}">${esc(d.toLocaleDateString('ms-MY', { month: 'long', year: 'numeric' }))}</option>`;
+    }).join('') + '<option value="all">Semua</option>';
+    sel.value = months.includes(cur) || cur === 'all' ? cur : months[0];
+  }
+  function startCash() {
+    onValue(ref(database, 'daily_cash'), (snap) => {
+      cash = listOf(snap).map(c => Object.assign({ date: c.id }, c)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      fillCashMonths(); renderCash();
+    }, () => { $('dcList').innerHTML = '<div class="glass empty">Tak dapat baca data daily cash.</div>'; });
+  }
+  function renderCash() {
+    const m = $('dcMonth').value;
+    const items = cash.filter(c => m === 'all' || monthKey(c.date) === m);
+    const total = items.reduce((t, c) => t + (Number(c.amount) || 0), 0);
+    $('dcSum').textContent = rm(total);
+    $('dcDays').textContent = items.length;
+    $('dcAvg').textContent = rm(items.length ? total / items.length : 0);
+    if (!items.length) { $('dcList').innerHTML = '<div class="glass empty">Tiada rekod daily cash untuk tempoh ni.</div>'; return; }
+    $('dcList').innerHTML = items.map(c => {
+      const d = new Date(c.date + 'T00:00:00');
+      const day = isNaN(d) ? '' : d.toLocaleDateString('ms-MY', { weekday: 'long' });
+      return `<div class="glass rec" style="align-items:center;">
+        <div class="amt"><b>${esc(rm(c.amount))}</b></div>
+        <div class="body"><b style="font-weight:600;">${esc(fmtDate(c.date))}</b> <span style="color:#9FB0C8;">${esc(day)}</span></div>
+        <div class="acts">
+          <button class="btn-line btn-blue" type="button" data-dc-edit="${esc(c.date)}">Edit</button>
+          <button class="icon del" type="button" data-dc-del="${esc(c.date)}" aria-label="Padam daily cash ${esc(fmtDate(c.date))}">×</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  function resetCashForm() {
+    $('cashForm').reset(); $('dcDate').value = todayStr(); $('dcErr').textContent = '';
+    $('dcTitle').textContent = 'Daily cash'; $('dcSave').textContent = 'Simpan'; $('dcCancel').classList.add('hidden');
+    $('dcDate').disabled = false;
+  }
+  $('dcMonth').addEventListener('change', renderCash);
+  $('dcCancel').addEventListener('click', resetCashForm);
+  $('cashForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const date = $('dcDate').value, amount = Math.round(parseFloat($('dcAmount').value) * 100) / 100;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { $('dcErr').textContent = 'Sila pilih tarikh.'; return; }
+    if (!isFinite(amount) || amount < 0) { $('dcErr').textContent = 'Sila isi amount.'; return; }
+    const editing = $('dcDate').disabled;
+    const existing = cash.find(c => c.date === date);
+    if (existing && !editing && !confirm(fmtDate(date) + ' dah ada ' + rm(existing.amount) + '. Ganti dengan ' + rm(amount) + '?')) return;
+    $('dcErr').textContent = '';
+    const btn = $('dcSave'); btn.disabled = true; btn.textContent = 'Sedang simpan…';
+    try {
+      await set(ref(database, 'daily_cash/' + date), { amount, updatedAt: Date.now() });
+      resetCashForm();
+      $('dcMonth').value = monthKey(date); renderCash();
+    } catch (err) { console.error(err); $('dcErr').textContent = 'Gagal simpan. Semak internet dan cuba lagi.'; btn.textContent = editing ? 'Kemas kini' : 'Simpan'; }
+    btn.disabled = false;
+  });
+  $('dcList').addEventListener('click', (e) => {
+    const ed = e.target.closest('button[data-dc-edit]');
+    if (ed) {
+      const c = cash.find(x => x.date === ed.dataset.dcEdit); if (!c) return;
+      $('dcDate').value = c.date; $('dcDate').disabled = true; $('dcAmount').value = Number(c.amount).toFixed(2);
+      $('dcTitle').textContent = 'Edit daily cash: ' + fmtDate(c.date); $('dcSave').textContent = 'Kemas kini'; $('dcCancel').classList.remove('hidden');
+      $('cashForm').scrollIntoView({ block: 'start', behavior: 'smooth' }); $('dcAmount').focus();
+      return;
+    }
+    const b = e.target.closest('button[data-dc-del]'); if (!b) return;
+    if (!confirm('Padam daily cash ' + fmtDate(b.dataset.dcDel) + '? Ini tak boleh dibatalkan.')) return;
+    b.disabled = true;
+    remove(ref(database, 'daily_cash/' + b.dataset.dcDel)).catch(err => { console.error(err); alert('Gagal padam.'); b.disabled = false; });
   });
 
   /* ---------- Start ---------- */
