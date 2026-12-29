@@ -158,7 +158,7 @@
   <div class="backroom-wrap d-none" id="backroomContent">
 
     <div class="backroom-header">
-      <a href="workspace.html" class="back-link">&larr; Kembali ke Workspace Check-In</a>
+      <a href="backroom.html" class="back-link">&larr; Back Room Dakwat</a> <span style="color:#5f6f8f;">·</span> <a href="workspace.html" class="back-link">Workspace Check-In</a>
       <h2 class="fw-bold mt-2 mb-0">Backroom — Workspace History</h2>
       <p class="mb-0" style="color:#9fb3d9; font-size:14px;">Staff sahaja. Senarai semua sesi check-in/check-out &amp; status bayaran.</p>
     </div>
@@ -229,8 +229,13 @@
   const pinSubmitBtn = document.getElementById('pinSubmitBtn');
   const pinError = document.getElementById('pinError');
 
+  // Login dikongsi dengan Back Room Dakwat (backroom.html): PIN sekali, 7 hari
+  const SHARED_KEY = "dakwat_backroom_auth";
+  function sharedValid() { try { return Number(localStorage.getItem(SHARED_KEY) || 0) > Date.now(); } catch (e) { return false; } }
+
   function unlock() {
     sessionStorage.setItem(SESSION_KEY, '1');
+    try { if (!sharedValid()) localStorage.setItem(SHARED_KEY, String(Date.now() + 7 * 864e5)); } catch (e) {}
     pinGate.classList.add('d-none');
     backroomContent.classList.remove('d-none');
     initData();
@@ -249,11 +254,6 @@
   pinSubmitBtn.addEventListener('click', tryPin);
   pinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryPin(); });
 
-  if (sessionStorage.getItem(SESSION_KEY) === '1') {
-    unlock();
-  } else {
-    pinInput.focus();
-  }
 
   // ---------------- DATA ----------------
   const PC_RATE = 2.50;
@@ -496,6 +496,13 @@
       console.error('Failed to load sessions:', err);
       loadingState.textContent = 'Gagal memuatkan data.';
     });
+  }
+
+  // Semak login di hujung, selepas semua pemboleh ubah dah sedia
+  if (sessionStorage.getItem(SESSION_KEY) === '1' || sharedValid()) {
+    unlock();
+  } else {
+    pinInput.focus();
   }
 </script>
 

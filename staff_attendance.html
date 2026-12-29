@@ -232,6 +232,11 @@
               <div class="row justify-content-center">
                 <div class="col-lg-7 hero-text">
 
+                  <!-- Link balik ke Back Room (keluar bila peranti dah login Back Room) -->
+                  <div id="backroomLinkWrap" class="text-start mb-3" style="display:none;">
+                    <a href="backroom.html" style="display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:999px; background:rgba(11,16,32,.6); border:1px solid rgba(195,232,252,.5); color:#C3E8FC; font-weight:600; text-decoration:none;">&larr; Back Room Dakwat</a>
+                  </div>
+
                   <!-- Staff schedule -->
                   <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white mb-4">
                     <h4 class="fontbebas2 mb-1 text-dark">Jadual Dakwat Space Crew</h4>
@@ -846,5 +851,12 @@
   });
 </script>
 
+<script>
+  try {
+    if (Number(localStorage.getItem('dakwat_backroom_auth') || 0) > Date.now()) {
+      document.getElementById('backroomLinkWrap').style.display = 'block';
+    }
+  } catch (e) {}
+</script>
 </body>
 </html>

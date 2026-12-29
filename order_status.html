@@ -78,7 +78,56 @@
     .icon.wa2 { border: 1px solid rgba(126,224,176,.45); color: #A7F0CC; font-size: 11px; font-weight: 700; }
     .icon.del { border: 1px solid rgba(255,180,168,.45); color: #FFB4A8; font-size: 20px; }
     .empty { text-align: center; padding: 32px 16px; color: #C9CFDD; }
+    /* section tabs */
+    .backlink { display: inline-flex; align-items: center; min-height: 40px; color: #C3E8FC; font-weight: 600; font-size: 14px; text-decoration: none; }
+    .sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 6px; border-radius: 999px; }
+    .sec { font: inherit; font-size: 15px; font-weight: 600; min-height: 48px; border-radius: 999px; border: 0; cursor: pointer; background: transparent; color: #F4F1EA; white-space: nowrap; }
+    .sec.on { background: linear-gradient(180deg,#ffffff,#c3e8fc); color: #0B1020; box-shadow: 0 6px 16px rgba(105,102,183,.3); }
+    .sec small { font-size: 12px; font-weight: 700; margin-left: 4px; }
+
+    /* refund & cod */
+    .formcard { padding: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .formcard h3 { grid-column: 1 / -1; margin: 0; font-size: 18px; font-weight: 700; }
+    .formcard .full { grid-column: 1 / -1; }
+    .formcard .err { grid-column: 1 / -1; color: #FFB4A8; font-size: 13px; min-height: 0; }
+    .formcard .ok { grid-column: 1 / -1; color: #A7F0CC; font-size: 13px; }
+    textarea { width: 100%; min-height: 90px; border-radius: 12px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #F4F1EA; padding: 10px 12px; font: inherit; font-size: 15px; outline: none; resize: vertical; }
+    textarea:focus { border-color: #9FD8F5; box-shadow: 0 0 0 3px rgba(159,216,245,.25); }
+    input[type="date"] { color-scheme: dark; }
+    .rm { position: relative; }
+    .rm span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #B9C4D6; font-weight: 600; pointer-events: none; }
+    .rm input { padding-left: 46px; }
+    .pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pick label { margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border-radius: 12px; border: 1px solid rgba(195,232,252,.35); cursor: pointer; font-size: 14px; font-weight: 600; }
+    .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .pick input:checked + span { color: #0B1020; }
+    .pick label:has(input:checked) { background: linear-gradient(180deg,#ffffff,#c3e8fc); color: #0B1020; border-color: #fff; }
+    .pick label:has(input:focus-visible) { outline: 3px solid #9FD8F5; outline-offset: 2px; }
+    .sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .sum { padding: 14px 16px; }
+    .sum small { display: block; font-size: 12px; color: #B9C4D6; }
+    .sum b { font-size: 22px; font-weight: 700; }
+    .rec { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-start; padding: 16px 18px; }
+    .rec .amt { flex: 0 0 130px; }
+    .rec .amt b { display: block; font-size: 20px; font-weight: 700; }
+    .rec .amt small { font-size: 12px; color: #9FB0C8; }
+    .rec .body { flex: 1 1 260px; min-width: 0; font-size: 14px; }
+    .rec .body p { margin: 0 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .rec .body .acc { font-size: 13px; color: #C9CFDD; }
+    .rec .acts { flex: 0 0 auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+    .pill.cash { background: rgba(245,194,107,.16); color: #F5D08F; border: 1px solid rgba(245,194,107,.5); }
+    .pill.online { background: rgba(159,216,245,.16); color: #C3E8FC; border: 1px solid rgba(159,216,245,.5); }
+    .st { font: inherit; font-size: 13px; font-weight: 600; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer; }
+    .st.pending { background: #F5C26B; color: #2e1d00; }
+    .st.done { background: #7EE0B0; color: #0b2a1c; }
+    .filter { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    select { height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.28); background: rgba(11,16,32,.8); color: #F4F1EA; padding: 0 12px; font: inherit; font-size: 14px; }
+
     @media (max-width: 600px) {
+      .formcard { grid-template-columns: 1fr; }
+      .sec { font-size: 13px; }
+      .rec .amt { flex-basis: 100%; display: flex; justify-content: space-between; align-items: baseline; }
       .newbox .fields { grid-template-columns: 1fr; }
       .row .no { flex-basis: 100%; flex-direction: row; align-items: center; justify-content: space-between; }
       .search { flex-basis: 100%; }
@@ -101,17 +150,25 @@
   </section>
 
   <main class="wrap hidden" id="app">
+    <a class="backlink" href="backroom.html">&larr; Back Room Dakwat</a>
     <header>
       <div class="brand">
         <img src="img/OFFICIAL LOGO CHROME.png" alt="Dakwat Space">
-        <div><b>Order Status</b><span>Nombor tracking dijana automatik</span></div>
+        <div><b>Production Dakwat</b><span>Order, refund request &amp; COD tracking</span></div>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;" id="orderActions">
         <a class="btn-line btn-blue" href="qr_kaunter.html" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; text-decoration:none;">QR kaunter</a>
         <button class="btn" id="openNewBtn" type="button">+ Order Pickup Later</button>
       </div>
     </header>
 
+    <nav class="glass sections" role="tablist" aria-label="Bahagian">
+      <button class="sec on" role="tab" aria-selected="true" data-sec="order" type="button">Order</button>
+      <button class="sec" role="tab" aria-selected="false" data-sec="refund" type="button">Refund Request<small id="refundBadge"></small></button>
+      <button class="sec" role="tab" aria-selected="false" data-sec="cod" type="button">COD Tracking</button>
+    </nav>
+
+    <div id="secOrder" style="display:flex; flex-direction:column; gap:16px;">
     <div class="old hidden" id="oldBanner">
       <span style="font-size:14px;">Ada <b id="oldCount">0</b> order lama (Customer ID taip sendiri) dari sistem sebelum ni.</span>
       <button class="btn-line btn-red" id="clearOldBtn" type="button">Padam semua order lama</button>
@@ -151,6 +208,65 @@
     </div>
 
     <div class="list" id="list" aria-live="polite"><div class="glass empty">Sedang memuatkan order…</div></div>
+    </div>
+
+    <!-- ================= REFUND REQUEST ================= -->
+    <div id="secRefund" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+      <form class="glass formcard" id="refundForm" novalidate>
+        <h3>Refund request baru</h3>
+        <div><label for="rfAmount">Amount (RM)</label><div class="rm"><span>RM</span><input id="rfAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div></div>
+        <div><label for="rfDate">Tarikh</label><input id="rfDate" type="date"></div>
+        <div class="full"><label for="rfReason">Kenapa refund</label><textarea id="rfReason" maxlength="1000" placeholder="cth: Banner tersalah saiz, customer minta refund penuh"></textarea></div>
+        <div><label for="rfBank">Nama bank</label><input id="rfBank" type="text" maxlength="60" placeholder="cth: Maybank"></div>
+        <div><label for="rfAccNo">No. akaun</label><input id="rfAccNo" type="text" inputmode="numeric" maxlength="30" placeholder="cth: 1640 1234 5678"></div>
+        <div class="full"><label for="rfAccName">Nama pemilik akaun</label><input id="rfAccName" type="text" maxlength="80" placeholder="Nama penuh seperti dalam akaun bank"></div>
+        <div class="err" id="rfErr" aria-live="polite"></div>
+        <div class="full"><button class="btn" type="submit" id="rfSave">Simpan refund request</button></div>
+      </form>
+
+      <div class="sums">
+        <div class="glass sum"><small>Belum refund</small><b id="rfSumPending">RM0.00</b></div>
+        <div class="glass sum"><small>Dah refund</small><b id="rfSumDone">RM0.00</b></div>
+      </div>
+      <div class="filter">
+        <div class="tabs" role="tablist" aria-label="Status refund">
+          <button class="tab on" type="button" data-rf="all">Semua</button>
+          <button class="tab" type="button" data-rf="pending">Belum refund</button>
+          <button class="tab" type="button" data-rf="done">Dah refund</button>
+        </div>
+      </div>
+      <div class="list" id="rfList" aria-live="polite"><div class="glass empty">Sedang memuatkan…</div></div>
+    </div>
+
+    <!-- ================= COD TRACKING ================= -->
+    <div id="secCod" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+      <form class="glass formcard" id="codForm" novalidate>
+        <h3>Rekod COD baru</h3>
+        <div><label for="cdAmount">Amount (RM)</label><div class="rm"><span>RM</span><input id="cdAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div></div>
+        <div><label for="cdDate">Tarikh</label><input id="cdDate" type="date"></div>
+        <div class="full"><label for="cdItems">Details barang yang sampai</label><textarea id="cdItems" maxlength="1000" placeholder="cth: 2 kotak kertas A4, 1 roll vinyl"></textarea></div>
+        <fieldset class="full" style="border:0; padding:0; margin:0;">
+          <legend style="font-size:12px; font-weight:600; margin-bottom:4px; padding:0;">Cara bayaran</legend>
+          <div class="pick">
+            <label><input type="radio" name="cdMethod" value="online" checked><span>Online bank in</span></label>
+            <label><input type="radio" name="cdMethod" value="cash"><span>Cash</span></label>
+          </div>
+        </fieldset>
+        <div class="err" id="cdErr" aria-live="polite"></div>
+        <div class="full"><button class="btn" type="submit" id="cdSave">Simpan rekod COD</button></div>
+      </form>
+
+      <div class="filter">
+        <label for="cdMonth" style="margin:0; font-size:13px;">Tempoh</label>
+        <select id="cdMonth"></select>
+      </div>
+      <div class="sums">
+        <div class="glass sum"><small>Jumlah COD</small><b id="cdSumAll">RM0.00</b></div>
+        <div class="glass sum"><small>Online bank in</small><b id="cdSumOnline">RM0.00</b></div>
+        <div class="glass sum"><small>Cash</small><b id="cdSumCash">RM0.00</b></div>
+      </div>
+      <div class="list" id="cdList" aria-live="polite"><div class="glass empty">Sedang memuatkan…</div></div>
+    </div>
   </main>
 
 <script type="module">
@@ -196,8 +312,13 @@
   }
 
   /* ---------- PIN ---------- */
+  // Login dikongsi dengan Back Room Dakwat (backroom.html): PIN sekali, 7 hari
+  const SHARED_KEY = 'dakwat_backroom_auth';
+  function sharedValid() { try { return Number(localStorage.getItem(SHARED_KEY) || 0) > Date.now(); } catch (e) { return false; } }
+
   function unlock() {
     try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+    try { if (!sharedValid()) localStorage.setItem(SHARED_KEY, String(Date.now() + 7 * 864e5)); } catch (e) {}
     $('pinGate').classList.add('hidden');
     $('app').classList.remove('hidden');
     startData();
@@ -214,6 +335,7 @@
 
   function startData() {
     if (started) return; started = true;
+    startRefund(); startCod();
     onValue(ref(database, 'orders'), (snap) => {
       const all = [];
       snap.forEach((c) => { all.push(Object.assign({ id: c.key }, c.val())); });
@@ -341,9 +463,156 @@
     setTimeout(() => { $('copyBtn').textContent = 'Salin link track'; }, 2000);
   });
 
+  /* ---------- Bahagian (Order / Refund / COD) ---------- */
+  const SECS = { order: 'secOrder', refund: 'secRefund', cod: 'secCod' };
+  function showSec(name) {
+    if (!SECS[name]) name = 'order';
+    Object.keys(SECS).forEach(k => $(SECS[k]).classList.toggle('hidden', k !== name));
+    document.querySelectorAll('.sec').forEach(b => { const on = b.dataset.sec === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    $('orderActions').classList.toggle('hidden', name !== 'order');
+    if (name !== 'order') $('newBox').classList.add('hidden');
+    try { history.replaceState(null, '', name === 'order' ? location.pathname : '#' + name); } catch (e) {}
+  }
+  document.querySelectorAll('.sec').forEach(b => b.addEventListener('click', () => showSec(b.dataset.sec)));
+  showSec((location.hash || '').replace('#', '') || 'order');
+
+  const rm = (n) => 'RM' + (Number(n) || 0).toFixed(2);
+  const todayStr = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  const fmtDate = (s) => { if (!s) return '-'; const d = new Date(s + 'T00:00:00'); return isNaN(d) ? s : d.toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const readAmount = (el) => { const v = Math.round(parseFloat(el.value) * 100) / 100; return isFinite(v) && v > 0 ? v : null; };
+  function listOf(snap) { const a = []; snap.forEach(c => { a.push(Object.assign({ id: c.key }, c.val())); }); return a; }
+  $('rfDate').value = todayStr(); $('cdDate').value = todayStr();
+
+  /* ---------- Refund Request ---------- */
+  let refunds = [], rfFilter = 'all';
+  function startRefund() {
+    onValue(ref(database, 'refund_requests'), (snap) => {
+      refunds = listOf(snap).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+      renderRefund();
+    }, () => { $('rfList').innerHTML = '<div class="glass empty">Tak dapat baca data refund.</div>'; });
+  }
+  function renderRefund() {
+    const pend = refunds.filter(r => r.status !== 'done');
+    $('rfSumPending').textContent = rm(pend.reduce((t, r) => t + (Number(r.amount) || 0), 0));
+    $('rfSumDone').textContent = rm(refunds.filter(r => r.status === 'done').reduce((t, r) => t + (Number(r.amount) || 0), 0));
+    $('refundBadge').textContent = pend.length ? '(' + pend.length + ')' : '';
+    const items = refunds.filter(r => rfFilter === 'all' || (rfFilter === 'done' ? r.status === 'done' : r.status !== 'done'));
+    if (!items.length) { $('rfList').innerHTML = '<div class="glass empty">Tiada refund request.</div>'; return; }
+    $('rfList').innerHTML = items.map(r => {
+      const done = r.status === 'done';
+      return `<div class="glass rec">
+        <div class="amt"><b>${esc(rm(r.amount))}</b><small>${esc(fmtDate(r.date))}</small></div>
+        <div class="body">
+          <p>${esc(r.reason || '-')}</p>
+          <div class="acc"><b>${esc(r.bankName || '-')}</b> · ${esc(r.accountNo || '-')}<br>${esc(r.accountName || '-')}</div>
+          ${done && r.doneAt ? `<small style="color:#9FB0C8;">Dah refund: ${esc(fmtTime(r.doneAt))}</small>` : ''}
+        </div>
+        <div class="acts">
+          <button class="st ${done ? 'done' : 'pending'}" type="button" data-rf-act="toggle" data-id="${esc(r.id)}" data-done="${done ? 1 : 0}">${done ? 'Dah refund' : 'Belum refund'}</button>
+          <button class="icon del" type="button" data-rf-act="del" data-id="${esc(r.id)}" aria-label="Padam refund ${esc(rm(r.amount))}">×</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  document.querySelectorAll('[data-rf]').forEach(t => t.addEventListener('click', () => {
+    rfFilter = t.dataset.rf;
+    document.querySelectorAll('[data-rf]').forEach(x => x.classList.toggle('on', x === t));
+    renderRefund();
+  }));
+  $('refundForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const amount = readAmount($('rfAmount')), date = $('rfDate').value, reason = $('rfReason').value.trim();
+    const bankName = $('rfBank').value.trim(), accountNo = $('rfAccNo').value.replace(/\s+/g, ' ').trim(), accountName = $('rfAccName').value.trim();
+    const miss = [];
+    if (!amount) miss.push('amount'); if (!date) miss.push('tarikh'); if (!reason) miss.push('sebab refund');
+    if (!bankName) miss.push('nama bank'); if (!accountNo) miss.push('no. akaun'); if (!accountName) miss.push('nama pemilik akaun');
+    if (miss.length) { $('rfErr').textContent = 'Sila isi: ' + miss.join(', ') + '.'; return; }
+    $('rfErr').textContent = '';
+    const btn = $('rfSave'); btn.disabled = true; btn.textContent = 'Sedang simpan…';
+    try {
+      await set(push(ref(database, 'refund_requests')), { amount, date, reason, bankName, accountNo, accountName, status: 'pending', createdAt: Date.now() });
+      $('refundForm').reset(); $('rfDate').value = todayStr();
+    } catch (err) { console.error(err); $('rfErr').textContent = 'Gagal simpan. Semak internet dan cuba lagi.'; }
+    btn.disabled = false; btn.textContent = 'Simpan refund request';
+  });
+  $('rfList').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-rf-act]'); if (!b) return;
+    const id = b.dataset.id;
+    if (b.dataset.rfAct === 'toggle') {
+      const toDone = b.dataset.done !== '1';
+      b.disabled = true;
+      update(ref(database, 'refund_requests/' + id), toDone ? { status: 'done', doneAt: Date.now() } : { status: 'pending', doneAt: null })
+        .catch(err => { console.error(err); alert('Gagal kemas kini.'); b.disabled = false; });
+    } else if (confirm('Padam refund request ni? Ini tak boleh dibatalkan.')) {
+      b.disabled = true;
+      remove(ref(database, 'refund_requests/' + id)).catch(err => { console.error(err); alert('Gagal padam.'); b.disabled = false; });
+    }
+  });
+
+  /* ---------- COD Tracking ---------- */
+  let cods = [];
+  function monthKey(s) { return (s || '').slice(0, 7); }
+  function fillMonths() {
+    const sel = $('cdMonth'), cur = sel.value || monthKey(todayStr());
+    const months = Array.from(new Set([monthKey(todayStr())].concat(cods.map(c => monthKey(c.date)).filter(Boolean)))).sort().reverse();
+    sel.innerHTML = months.map(m => {
+      const d = new Date(m + '-01T00:00:00');
+      return `<option value="${esc(m)}">${esc(d.toLocaleDateString('ms-MY', { month: 'long', year: 'numeric' }))}</option>`;
+    }).join('') + '<option value="all">Semua</option>';
+    sel.value = months.includes(cur) || cur === 'all' ? cur : months[0];
+  }
+  function startCod() {
+    onValue(ref(database, 'cod_tracking'), (snap) => {
+      cods = listOf(snap).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+      fillMonths(); renderCod();
+    }, () => { $('cdList').innerHTML = '<div class="glass empty">Tak dapat baca data COD.</div>'; });
+  }
+  function renderCod() {
+    const m = $('cdMonth').value;
+    const items = cods.filter(c => m === 'all' || monthKey(c.date) === m);
+    const sum = (arr) => arr.reduce((t, c) => t + (Number(c.amount) || 0), 0);
+    $('cdSumAll').textContent = rm(sum(items));
+    $('cdSumOnline').textContent = rm(sum(items.filter(c => c.method === 'online')));
+    $('cdSumCash').textContent = rm(sum(items.filter(c => c.method === 'cash')));
+    if (!items.length) { $('cdList').innerHTML = '<div class="glass empty">Tiada rekod COD untuk tempoh ni.</div>'; return; }
+    $('cdList').innerHTML = items.map(c => `<div class="glass rec">
+        <div class="amt"><b>${esc(rm(c.amount))}</b><small>${esc(fmtDate(c.date))}</small></div>
+        <div class="body">
+          <span class="pill ${c.method === 'cash' ? 'cash' : 'online'}">${c.method === 'cash' ? 'Cash' : 'Online bank in'}</span>
+          <p style="margin-top:6px;">${esc(c.items || '-')}</p>
+        </div>
+        <div class="acts">
+          <button class="icon del" type="button" data-cd-del="${esc(c.id)}" aria-label="Padam rekod COD ${esc(rm(c.amount))}">×</button>
+        </div>
+      </div>`).join('');
+  }
+  $('cdMonth').addEventListener('change', renderCod);
+  $('codForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const amount = readAmount($('cdAmount')), date = $('cdDate').value, items = $('cdItems').value.trim();
+    const method = (document.querySelector('input[name="cdMethod"]:checked') || {}).value || 'online';
+    const miss = [];
+    if (!amount) miss.push('amount'); if (!date) miss.push('tarikh'); if (!items) miss.push('details barang');
+    if (miss.length) { $('cdErr').textContent = 'Sila isi: ' + miss.join(', ') + '.'; return; }
+    $('cdErr').textContent = '';
+    const btn = $('cdSave'); btn.disabled = true; btn.textContent = 'Sedang simpan…';
+    try {
+      await set(push(ref(database, 'cod_tracking')), { amount, date, items, method, createdAt: Date.now() });
+      $('codForm').reset(); $('cdDate').value = todayStr();
+      $('cdMonth').value = monthKey(date); renderCod();
+    } catch (err) { console.error(err); $('cdErr').textContent = 'Gagal simpan. Semak internet dan cuba lagi.'; }
+    btn.disabled = false; btn.textContent = 'Simpan rekod COD';
+  });
+  $('cdList').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-cd-del]'); if (!b) return;
+    if (!confirm('Padam rekod COD ni? Ini tak boleh dibatalkan.')) return;
+    b.disabled = true;
+    remove(ref(database, 'cod_tracking/' + b.dataset.cdDel)).catch(err => { console.error(err); alert('Gagal padam.'); b.disabled = false; });
+  });
+
   /* ---------- Start ---------- */
   let unlocked = false;
-  try { unlocked = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) {}
+  try { unlocked = sessionStorage.getItem(SESSION_KEY) === '1' || sharedValid(); } catch (e) {}
   if (unlocked) unlock(); else $('pinInput').focus();
 </script>
 </body>
