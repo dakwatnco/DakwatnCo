@@ -165,6 +165,27 @@
       }
     }
   </style>
+<style>
+  .att-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .att-chip { font: inherit; font-size: 13px; font-weight: 600; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #cfd6e2; background: #fff; color: #0B1020; cursor: pointer; }
+  .att-chip.on { background: linear-gradient(180deg,#ffffff,#c3e8fc); border-color: #6aa9d8; box-shadow: 0 4px 12px rgba(105,102,183,.2); }
+  .att-range { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .att-range .form-control, .att-range .form-select { min-height: 44px; }
+  .att-summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; text-align: left; }
+  .att-sum { padding: 12px 14px; border-radius: 14px; background: linear-gradient(180deg,#ffffff,#eaf6fd); border: 1px solid #cfe3f2; }
+  .att-sum b { display: block; font-size: 15px; color: #0B1020; overflow-wrap: anywhere; }
+  .att-sum span { display: block; font-size: 20px; font-weight: 700; color: #0B1020; }
+  .att-sum small { color: #5b6478; }
+  #attendanceTotals { display: none; } /* jumlah kini dalam kad ringkasan di atas jadual */
+  @media (max-width: 576px) {
+    .att-range { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .att-range > div:last-child { grid-column: 1 / -1; }
+    .att-range input[type="date"] { padding-left: 8px; padding-right: 4px; font-size: 14px; }
+    .tm-content-container .container, .tm-content-container .hero-text { padding-left: 0 !important; padding-right: 0 !important; }
+    .tm-content-container .row { margin-left: 0; margin-right: 0; }
+    .order-config-card { padding: 20px 14px !important; }
+  }
+</style>
 </head>
 
 <body>
@@ -365,8 +386,25 @@
 
                   <!-- This month's attendance list (auto-resets every 1st of a new month) -->
                   <div class="order-config-card p-4 shadow-sm text-dark rounded-4 bg-white mt-4">
-                    <h4 class="fontbebas2 mb-1 text-dark">Kehadiran Bulan Ini</h4>
-                    <p class="text-muted small mb-3">Senarai akan reset automatik setiap 1hb bulan baru</p>
+                    <h4 class="fontbebas2 mb-1 text-dark">Kehadiran Staff</h4>
+                    <p class="text-muted small mb-3">Semua rekod dipaparkan. Pilih tarikh kalau nak tapis dan kira jam kerja.</p>
+
+                    <div class="att-filter mb-3">
+                      <div class="att-presets" role="group" aria-label="Tempoh cepat">
+                        <button type="button" class="att-chip on" data-preset="all">Semua</button>
+                        <button type="button" class="att-chip" data-preset="thisMonth">Bulan ini</button>
+                        <button type="button" class="att-chip" data-preset="lastMonth">Bulan lepas</button>
+                        <button type="button" class="att-chip" data-preset="thisWeek">Minggu ini</button>
+                        <button type="button" class="att-chip" data-preset="today">Hari ni</button>
+                      </div>
+                      <div class="att-range">
+                        <div><label for="attFrom" class="form-label-header small mb-1">Dari</label><input type="date" id="attFrom" class="form-control"></div>
+                        <div><label for="attTo" class="form-label-header small mb-1">Hingga</label><input type="date" id="attTo" class="form-control"></div>
+                        <div><label for="attStaff" class="form-label-header small mb-1">Staff</label><select id="attStaff" class="form-select"><option value="">Semua staff</option></select></div>
+                      </div>
+                      <div id="attRangeLabel" class="small text-secondary mt-2" aria-live="polite"></div>
+                    </div>
+                    <div id="attSummary" class="att-summary mb-3" aria-live="polite"></div>
                     <div class="table-responsive">
                       <table class="table attendance-table">
                         <thead>
@@ -752,54 +790,109 @@
     return `${parts[2]}/${parts[1]}`;
   }
 
-  // --- This month's attendance table (auto-resets on the 1st of every new month) ---
-  onValue(attendanceRef, (snapshot) => {
-    const thisMonth = currentMonthStr();
-    const records = [];
-    snapshot.forEach((child) => {
-      const val = child.val();
-      if (val && typeof val.date === 'string' && val.date.startsWith(thisMonth)) {
-        records.push(val);
-      }
-    });
+  // --- Attendance table with date filter (default: this month) ---
+  const attFrom = document.getElementById('attFrom');
+  const attTo = document.getElementById('attTo');
+  const attStaff = document.getElementById('attStaff');
+  const attRangeLabel = document.getElementById('attRangeLabel');
+  let allRecords = [];
+
+  const escHtml = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function niceDate(str) {
+    const d = new Date(str + 'T00:00:00');
+    return isNaN(d) ? str : d.toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function setPreset(p) {
+    const now = new Date();
+    let from, to;
+    if (p === 'lastMonth') { from = new Date(now.getFullYear(), now.getMonth() - 1, 1); to = new Date(now.getFullYear(), now.getMonth(), 0); }
+    else if (p === 'thisWeek') { const day = (now.getDay() + 6) % 7; from = new Date(now); from.setDate(now.getDate() - day); to = new Date(from); to.setDate(from.getDate() + 6); }
+    else if (p === 'today') { from = now; to = now; }
+    else if (p === 'all') { from = null; to = null; }
+    else { from = new Date(now.getFullYear(), now.getMonth(), 1); to = new Date(now.getFullYear(), now.getMonth() + 1, 0); }
+    attFrom.value = from ? ymd(from) : ''; attTo.value = to ? ymd(to) : '';
+    document.querySelectorAll('.att-chip').forEach(c => c.classList.toggle('on', c.dataset.preset === p));
+    renderAttendance();
+  }
+  document.querySelectorAll('.att-chip').forEach(c => c.addEventListener('click', () => setPreset(c.dataset.preset)));
+  [attFrom, attTo].forEach(el => el.addEventListener('change', () => {
+    document.querySelectorAll('.att-chip').forEach(c => c.classList.remove('on'));
+    renderAttendance();
+  }));
+  attStaff.addEventListener('change', renderAttendance);
+
+  function fillStaffOptions() {
+    const cur = attStaff.value;
+    const names = Array.from(new Set(allRecords.map(r => (r.staffName || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+    attStaff.innerHTML = '<option value="">Semua staff</option>' + names.map(n => `<option value="${escHtml(n)}">${escHtml(n)}</option>`).join('');
+    attStaff.value = names.includes(cur) ? cur : '';
+  }
+
+  function renderAttendance() {
+    let from = attFrom.value, to = attTo.value;
+    if (from && to && from > to) { const t = from; from = to; to = t; }
+    const who = attStaff.value;
+    const records = allRecords.filter(r =>
+      typeof r.date === 'string' &&
+      (!from || r.date >= from) && (!to || r.date <= to) &&
+      (!who || (r.staffName || '').trim() === who));
+
+    attRangeLabel.textContent = (from && to ? niceDate(from) + ' hingga ' + niceDate(to) : from ? 'Dari ' + niceDate(from) : to ? 'Hingga ' + niceDate(to) : 'Semua tarikh') +
+      (who ? ' · ' + who : '') + ' · ' + records.length + ' rekod';
 
     attendanceTableBody.innerHTML = '';
-
     if (records.length === 0) {
-      attendanceTableBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-3">Tiada kehadiran lagi bulan ini.</td></tr>';
+      attendanceTableBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-3">Tiada kehadiran untuk tempoh ni.</td></tr>';
       attendanceTotals.innerHTML = '';
+      document.getElementById('attSummary').innerHTML = '';
       return;
     }
-
-    // Sort by date + clock-in time, most recent first
     records.sort((a, b) => b.clockInTime - a.clockInTime);
-
     const totalsByName = {};
-
+    const daysByName = {};
     records.forEach((r) => {
       const outTime = r.clockOutTime || Date.now();
       const durationMs = outTime - r.clockInTime;
-      totalsByName[r.staffName] = (totalsByName[r.staffName] || 0) + durationMs;
-
+      const name = (r.staffName || '-').trim();
+      totalsByName[name] = (totalsByName[name] || 0) + durationMs;
+      (daysByName[name] = daysByName[name] || new Set()).add(r.date);
       const rowHtml = `
         <tr>
-          <td><img src="${r.clockInSelfie || ''}" class="attendance-thumb" onclick="window.__showSelfie('${(r.clockInSelfie || '').replace(/'/g, "\\'")}')"></td>
-          <td class="fw-semibold">${r.staffName}</td>
-          <td>${formatDateLabel(r.date)}</td>
+          <td>${r.clockInSelfie ? `<img src="${escHtml(r.clockInSelfie)}" class="attendance-thumb" alt="Selfie ${escHtml(name)}" data-selfie="1">` : '<span class="text-muted">-</span>'}</td>
+          <td class="fw-semibold">${escHtml(name)}</td>
+          <td>${escHtml(formatDateLabel(r.date))}</td>
           <td>${formatClock(r.clockInTime)}</td>
           <td>${r.clockOutTime ? formatClock(r.clockOutTime) : '<span class="text-warning fw-semibold">Sedang bekerja</span>'}</td>
-          <td>${formatDuration(durationMs)}</td>
+          <td class="fw-semibold">${formatDuration(durationMs)}</td>
         </tr>
       `;
       attendanceTableBody.insertAdjacentHTML('beforeend', rowHtml);
     });
 
-    let totalsHtml = '<tr><td colspan="6" class="pt-3"><strong>Jumlah Jam Bulan Ini:</strong></td></tr>';
-    Object.keys(totalsByName).forEach((name) => {
-      totalsHtml += `<tr><td colspan="5" class="text-end">${name}</td><td class="fw-bold">${formatDuration(totalsByName[name])}</td></tr>`;
+    let totalsHtml = '<tr><td colspan="6" class="pt-3"><strong>Jumlah jam (tempoh dipilih):</strong></td></tr>';
+    Object.keys(totalsByName).sort((a, b) => a.localeCompare(b)).forEach((name) => {
+      totalsHtml += `<tr><td colspan="5" class="text-end">${escHtml(name)} <span class="text-muted small">(${daysByName[name].size} hari)</span></td><td class="fw-bold">${formatDuration(totalsByName[name])}</td></tr>`;
     });
     attendanceTotals.innerHTML = totalsHtml;
+    document.getElementById('attSummary').innerHTML = Object.keys(totalsByName).sort((a, b) => a.localeCompare(b)).map(name => {
+      const mins = Math.max(0, Math.round(totalsByName[name] / 60000));
+      return `<div class="att-sum"><b>${escHtml(name)}</b><span>${Math.floor(mins / 60)} jam ${mins % 60} min</span><small>${daysByName[name].size} hari bekerja</small></div>`;
+    }).join('');
+  }
+
+  attendanceTableBody.addEventListener('click', (e) => {
+    const img = e.target.closest('img[data-selfie]');
+    if (img && img.getAttribute('src')) window.__showSelfie(img.getAttribute('src'));
   });
+
+  onValue(attendanceRef, (snapshot) => {
+    allRecords = [];
+    snapshot.forEach((child) => { const v = child.val(); if (v && typeof v.date === 'string') allRecords.push(v); });
+    fillStaffOptions();
+    renderAttendance();
+  });
+  setPreset('all');
 
   window.__showSelfie = function (src) {
     if (!src) return;
@@ -860,3 +953,4 @@
 </script>
 </body>
 </html>
+
