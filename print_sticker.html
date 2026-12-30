@@ -212,6 +212,8 @@ https://templatemo.com/tm-560-astro-motion
                             <img src="img/Printing/Content/STICKER/10.webp" class="img-thumbnail">
                             <img src="img/Printing/Content/STICKER/11.webp" class="img-thumbnail">
                             <img src="img/Printing/Content/STICKER/12.webp" class="img-thumbnail">
+                            <img src="img/Printing/Content/STICKER/13.webp" class="img-thumbnail" alt="Sticker sheet kiss cut: Ukasan Perahu Sticker">
+                            <img src="img/Printing/Content/STICKER/14.webp" class="img-thumbnail" alt="Sticker sheet kiss cut: watak pixel budak sekolah">
                         </div>
                     </div>
                 </div>
@@ -258,6 +260,15 @@ https://templatemo.com/tm-560-astro-motion
                                     <option value="holographic">Holographic</option>
                                     <option value="pvc">PVC</option>
                                 </select>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label class="form-label-header" for="cuttingSelect">Cutting</label>
+                                <select class="form-select custom-dropdown bg-white" name="cutting" id="cuttingSelect" aria-describedby="cuttingHelp">
+                                    <option value="Diecut">Diecut</option>
+                                    <option value="Kisscut">Kisscut</option>
+                                </select>
+                                <div id="cuttingHelp" class="text-secondary mt-1" style="font-size: 13px;">Diecut: setiap sticker dipotong berasingan ikut bentuk. Kisscut: dipotong ikut bentuk tapi kekal atas satu sheet.</div>
                             </div>
 
                             <p class="text-muted mb-3" style="font-size: 12px;">Harga yang dinyatakan adalah untuk 1 design sahaja.</p>
@@ -529,6 +540,7 @@ document.addEventListener("DOMContentLoaded", function () {
         message += "Size: " + sizeLabel + "\n";
         message += "Quantity: " + qty + " pcs\n";
         message += "Material: " + materialLabel + "\n";
+        message += "Cutting: " + document.getElementById("cuttingSelect").value + "\n";
         message += "(" + serviceTnc + ")\n";
         message += "Total: RM " + total;
 
