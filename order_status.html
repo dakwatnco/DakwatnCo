@@ -80,7 +80,7 @@
     .empty { text-align: center; padding: 32px 16px; color: #C9CFDD; }
     /* section tabs */
     .backlink { display: inline-flex; align-items: center; min-height: 40px; color: #C3E8FC; font-weight: 600; font-size: 14px; text-decoration: none; }
-    .sections { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 6px; border-radius: 999px; }
+    .sections { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 6px; border-radius: 999px; }
     .sec { font: inherit; font-size: 15px; font-weight: 600; min-height: 48px; border-radius: 999px; border: 0; cursor: pointer; background: transparent; color: #F4F1EA; white-space: nowrap; }
     .sec.on { background: linear-gradient(180deg,#ffffff,#c3e8fc); color: #0B1020; box-shadow: 0 6px 16px rgba(105,102,183,.3); }
     .sec small { font-size: 12px; font-weight: 700; margin-left: 4px; }
@@ -124,10 +124,81 @@
     .filter { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     select { height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.28); background: rgba(11,16,32,.8); color: #F4F1EA; padding: 0 12px; font: inherit; font-size: 14px; }
 
+    /* ===== Papan Kerja ===== */
+    .duty { flex: 1 1 420px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 14px 18px; }
+    .duty .lbl { font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #9FD8F5; }
+    .duty .who { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(126,224,176,.14); border: 1px solid rgba(126,224,176,.45); font-size: 14px; font-weight: 600; }
+    .duty .who i { width: 8px; height: 8px; border-radius: 99px; background: #7EE0B0; }
+    .counts { flex: 1 1 380px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .cnt { padding: 12px 14px; border-radius: 18px; }
+    .cnt small { display: block; font-size: 12px; }
+    .cnt b { font-size: 26px; font-weight: 700; }
+    .cnt.late { background: rgba(255,120,100,.14); border: 1px solid rgba(255,140,120,.55); color: #FFB4A8; }
+    .cnt.today { background: rgba(245,194,107,.12); border: 1px solid rgba(245,194,107,.5); color: #F5D08F; }
+    .cnt.free { background: rgba(11,16,32,.78); border: 1px dashed rgba(195,232,252,.5); color: #C3E8FC; }
+    .me { display: flex; align-items: center; gap: 8px; }
+    .me label { margin: 0; font-size: 13px; white-space: nowrap; }
+    .me select { min-width: 150px; }
+    .board-wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+    .cols { flex: 999 1 640px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: start; }
+    .col h2 { margin: 0 0 10px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+    .col h2 i { width: 10px; height: 10px; border-radius: 99px; }
+    .col.late h2 { color: #FF9C8A; } .col.late h2 i { background: #FF9C8A; animation: jbBlink 1.4s ease-in-out infinite; }
+    .col.today h2 { color: #F5C26B; } .col.today h2 i { background: #F5C26B; }
+    .col.soon h2 { color: #9FD8F5; } .col.soon h2 i { background: #9FD8F5; }
+    .col.nodate h2 { color: #C9CFDD; } .col.nodate h2 i { background: #C9CFDD; }
+    @keyframes jbBlink { 50% { opacity: .35; } }
+    .col .stack { display: flex; flex-direction: column; gap: 10px; }
+    .jc { display: block; width: 100%; text-align: left; font: inherit; color: #F4F1EA; cursor: pointer; padding: 14px; border-radius: 16px; background: rgba(11,16,32,.82); border: 1px solid rgba(159,216,245,.35); transition: transform .25s ease, border-color .25s ease; }
+    .jc:hover { transform: translateY(-3px); }
+    .jc.late { background: rgba(70,22,22,.6); border-color: rgba(255,140,120,.6); }
+    .jc.today { border-color: rgba(245,194,107,.55); }
+    .jc.free { border-style: dashed; }
+    .jc.on { border: 2px solid #C3E8FC; }
+    .jc .top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .jc .no { font-size: 13px; font-weight: 700; letter-spacing: .5px; color: #C3E8FC; }
+    .due { flex: 0 0 auto; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .due.late { background: #FFB4A8; color: #3a0d06; } .due.today { background: #F5C26B; color: #2e1d00; }
+    .due.soon { background: rgba(159,216,245,.2); color: #C3E8FC; } .due.nodate { background: rgba(255,255,255,.12); color: #DDE3EE; }
+    .jc .ttl { display: block; font-size: 15px; font-weight: 600; margin-top: 6px; overflow-wrap: anywhere; }
+    .jc .cus { display: block; font-size: 13px; color: #B9C4D6; overflow-wrap: anywhere; }
+    .bar5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 10px 0 4px; }
+    .bar5 i { display: block; height: 6px; border-radius: 99px; background: rgba(255,255,255,.18); }
+    .bar5 i.done { background: #7EE0B0; } .bar5 i.cur { background: #F5C26B; }
+    .jc .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #DDE3EE; }
+    .jc .last { display: block; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.06); font-size: 12px; color: #C9CFDD; overflow-wrap: anywhere; }
+    .colempty { padding: 14px; border-radius: 14px; border: 1px dashed rgba(255,255,255,.18); font-size: 13px; color: #9FB0C8; text-align: center; }
+    .panel { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 22px; background: rgba(11,16,32,.88); border: 1px solid rgba(195,232,252,.35); }
+    .panel h3 { margin: 2px 0 0; font-size: 20px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+    .panel dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; }
+    .panel dt { color: #B9C4D6; } .panel dd { margin: 0; overflow-wrap: anywhere; }
+    .stepper { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .stepper li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #9FB0C8; }
+    .stepper li span { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 99px; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.12); color: #C9CFDD; }
+    .stepper li.done { color: #A7F0CC; } .stepper li.done span { background: #7EE0B0; color: #0b2a1c; }
+    .stepper li.cur { color: #F5D08F; font-weight: 700; } .stepper li.cur span { background: #F5C26B; color: #2e1d00; }
+    .pacts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pacts .btn { flex: 1 1 200px; }
+    .pacts .btn-line { flex: 1 1 140px; min-height: 48px; }
+    .log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
+    .log li { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.05); font-size: 13px; }
+    .log li small { color: #9FB0C8; }
+    .log li div { color: #DDE3EE; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .jobform { padding: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-color: rgba(195,232,252,.45); }
+    .jobform h3 { grid-column: 1 / -1; margin: 0; font-size: 18px; font-weight: 700; }
+    .jobform .full { grid-column: 1 / -1; }
+    .jobform .err { grid-column: 1 / -1; color: #FFB4A8; font-size: 13px; }
+    input[type="datetime-local"] { color-scheme: dark; }
+    @media (prefers-reduced-motion: reduce) { .jc { transition: none; } .col.late h2 i { animation: none; } }
+
     @media (max-width: 600px) {
+      .jobform { grid-template-columns: 1fr; }
+      .counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cnt b { font-size: 22px; }
       .formcard { grid-template-columns: 1fr; }
       .sec { font-size: 13px; }
       .sections { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 26px; }
+      .sections .sec[data-sec="board"] { grid-column: 1 / -1; }
       .rec .amt { flex-basis: 100%; display: flex; justify-content: space-between; align-items: baseline; }
       .newbox .fields { grid-template-columns: 1fr; }
       .row .no { flex-basis: 100%; flex-direction: row; align-items: center; justify-content: space-between; }
@@ -155,7 +226,7 @@
     <header>
       <div class="brand">
         <img src="img/OFFICIAL LOGO CHROME.png" alt="Dakwat Space">
-        <div><b>Production Dakwat</b><span>Order, refund, COD &amp; daily cash</span></div>
+        <div><b>Production Dakwat</b><span>Papan kerja, order, refund, COD &amp; daily cash</span></div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;" id="orderActions">
         <a class="btn-line btn-blue" href="qr_kaunter.html" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; text-decoration:none;">QR kaunter</a>
@@ -164,13 +235,60 @@
     </header>
 
     <nav class="glass sections" role="tablist" aria-label="Bahagian">
-      <button class="sec on" role="tab" aria-selected="true" data-sec="order" type="button">Order</button>
+      <button class="sec on" role="tab" aria-selected="true" data-sec="board" type="button">Papan Kerja<small id="boardBadge"></small></button>
+      <button class="sec" role="tab" aria-selected="false" data-sec="order" type="button">Order</button>
       <button class="sec" role="tab" aria-selected="false" data-sec="refund" type="button">Refund Request<small id="refundBadge"></small></button>
       <button class="sec" role="tab" aria-selected="false" data-sec="cod" type="button">COD Tracking</button>
       <button class="sec" role="tab" aria-selected="false" data-sec="cash" type="button">Daily Cash</button>
     </nav>
 
-    <div id="secOrder" style="display:flex; flex-direction:column; gap:16px;">
+    <!-- ================= PAPAN KERJA ================= -->
+    <div id="secBoard" style="display:flex; flex-direction:column; gap:16px;">
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <div class="glass duty" id="dutyBox" aria-live="polite"><span class="lbl">SEDANG BERTUGAS</span><span style="font-size:13px; color:#B9C4D6;">Memuatkan…</span></div>
+        <div class="counts">
+          <div class="cnt late"><small>Lewat</small><b id="cLate">0</b></div>
+          <div class="cnt today"><small>Siap hari ni</small><b id="cToday">0</b></div>
+          <div class="cnt free"><small>Belum diambil</small><b id="cFree">0</b></div>
+        </div>
+      </div>
+
+      <div class="bar">
+        <div class="tabs" role="tablist" aria-label="Tapis job">
+          <button class="tab on" type="button" data-jf="all">Semua job</button>
+          <button class="tab" type="button" data-jf="mine">Job saya</button>
+          <button class="tab" type="button" data-jf="free">Belum diambil</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div class="me"><label for="meSelect">Saya:</label><select id="meSelect"></select></div>
+          <button class="btn" id="newJobBtn" type="button">+ Job baru</button>
+        </div>
+      </div>
+
+      <form class="glass jobform hidden" id="jobForm" novalidate>
+        <h3 id="jobFormTitle">Job baru</h3>
+        <div class="full"><label for="jbTitle">Apa nak buat</label><input id="jbTitle" type="text" maxlength="100" placeholder="cth: Sticker 5cm, 200pcs"></div>
+        <div class="full"><label for="jbSpec">Spesifikasi (pilihan)</label><input id="jbSpec" type="text" maxlength="200" placeholder="cth: White PP · Kisscut"></div>
+        <div><label for="jbDue">Deadline</label><input id="jbDue" type="datetime-local"></div>
+        <div><label for="jbOwner">Pegang oleh (pilihan)</label><select id="jbOwner"></select></div>
+        <div id="jbCustWrap" style="display:contents;">
+          <div><label for="jbName">Nama customer</label><input id="jbName" type="text" maxlength="60" placeholder="cth: Kak Ros"></div>
+          <div><label for="jbPhone">No. telefon customer</label><input id="jbPhone" type="tel" inputmode="tel" maxlength="20" placeholder="cth: 0123456789"></div>
+        </div>
+        <div class="err" id="jbErr" aria-live="polite"></div>
+        <div class="full" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" type="submit" id="jbSave">Simpan job</button>
+          <button class="btn-line btn-blue" type="button" id="jbCancel">Batal</button>
+        </div>
+      </form>
+
+      <div class="board-wrap">
+        <div class="cols" id="boardCols" aria-live="polite"><div class="glass empty">Sedang memuatkan job…</div></div>
+        <aside class="panel" id="jobPanel" aria-label="Butiran job"><div class="empty" style="padding:24px 8px;">Tekan mana-mana job untuk lihat butiran.</div></aside>
+      </div>
+    </div>
+
+    <div id="secOrder" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
     <div class="old hidden" id="oldBanner">
       <span style="font-size:14px;">Ada <b id="oldCount">0</b> order lama (Customer ID taip sendiri) dari sistem sebelum ni.</span>
       <button class="btn-line btn-red" id="clearOldBtn" type="button">Padam semua order lama</button>
@@ -298,7 +416,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-  import { getDatabase, ref, push, set, update, remove, onValue, runTransaction }
+  import { getDatabase, ref, push, set, update, remove, onValue, runTransaction, query, limitToLast }
     from "https://www.gstatic.com/firebasejs/12.19.0/firebase-database.js";
 
   const firebaseConfig = {
@@ -362,7 +480,7 @@
 
   function startData() {
     if (started) return; started = true;
-    startRefund(); startCod(); startCash();
+    startRefund(); startCod(); startCash(); startDuty();
     onValue(ref(database, 'orders'), (snap) => {
       const all = [];
       snap.forEach((c) => { all.push(Object.assign({ id: c.key }, c.val())); });
@@ -371,6 +489,7 @@
       $('oldCount').textContent = legacy.length;
       $('oldBanner').classList.toggle('hidden', legacy.length === 0);
       render();
+      renderBoard();
     }, (err) => {
       console.error(err);
       $('list').innerHTML = '<div class="glass empty">Tak dapat baca data. Semak internet.</div>';
@@ -427,7 +546,9 @@
     const id = b.getAttribute('data-id');
     if (b.dataset.act === 'toggle') {
       b.disabled = true;
-      update(ref(database, 'orders/' + id), { status: b.dataset.ready === '1' ? 'making' : 'ready' })
+      const toReady = b.dataset.ready !== '1';
+      const o = orders.find(x => x.id === id) || {};
+      update(ref(database, 'orders/' + id), toReady ? { status: 'ready', stage: 4 } : { status: 'making', stage: Math.min(Number(o.stage) || 0, 3) })
         .catch(err => { console.error(err); alert('Gagal kemas kini, cuba lagi.'); b.disabled = false; });
     } else if (b.dataset.act === 'del') {
       if (!confirm('Padam order ' + b.dataset.no + '? Ini tak boleh dibatalkan.')) return;
@@ -491,17 +612,17 @@
   });
 
   /* ---------- Bahagian (Order / Refund / COD) ---------- */
-  const SECS = { order: 'secOrder', refund: 'secRefund', cod: 'secCod', cash: 'secCash' };
+  const SECS = { board: 'secBoard', order: 'secOrder', refund: 'secRefund', cod: 'secCod', cash: 'secCash' };
   function showSec(name) {
-    if (!SECS[name]) name = 'order';
+    if (!SECS[name]) name = 'board';
     Object.keys(SECS).forEach(k => $(SECS[k]).classList.toggle('hidden', k !== name));
     document.querySelectorAll('.sec').forEach(b => { const on = b.dataset.sec === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     $('orderActions').classList.toggle('hidden', name !== 'order');
     if (name !== 'order') $('newBox').classList.add('hidden');
-    try { history.replaceState(null, '', name === 'order' ? location.pathname : '#' + name); } catch (e) {}
+    try { history.replaceState(null, '', name === 'board' ? location.pathname : '#' + name); } catch (e) {}
   }
   document.querySelectorAll('.sec').forEach(b => b.addEventListener('click', () => showSec(b.dataset.sec)));
-  showSec((location.hash || '').replace('#', '') || 'order');
+  showSec((location.hash || '').replace('#', '') || 'board');
 
   const rm = (n) => 'RM' + (Number(n) || 0).toFixed(2);
   const todayStr = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
@@ -713,6 +834,268 @@
     b.disabled = true;
     remove(ref(database, 'daily_cash/' + b.dataset.dcDel)).catch(err => { console.error(err); alert('Gagal padam.'); b.disabled = false; });
   });
+
+  /* ================= PAPAN KERJA ================= */
+  const STAGES = ['Design', 'Print', 'Cutting / Finishing', 'QC', 'Ready to Pickup'];
+  const ME_KEY = 'dakwat_board_me';
+  let onDuty = [], recentStaff = [], jobFilter = 'all', selJob = null, editingId = null;
+  const getMe = () => { try { return localStorage.getItem(ME_KEY) || ''; } catch (e) { return ''; } };
+  const setMe = (n) => { try { localStorage.setItem(ME_KEY, n); } catch (e) {} };
+  const stageOf = (o) => o.status === 'ready' ? 4 : Math.max(0, Math.min(3, Number(o.stage) || 0));
+  const isOpen = (o) => o.status !== 'ready';
+
+  function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x.getTime(); }
+  function bucketOf(o) {
+    if (!o.deadline) return 'nodate';
+    const now = Date.now();
+    if (o.deadline < now) return 'late';
+    if (startOfDay(o.deadline) === startOfDay(now)) return 'today';
+    return 'soon';
+  }
+  function dueText(o) {
+    if (!o.deadline) return 'Tiada deadline';
+    const diff = o.deadline - Date.now(), mins = Math.round(Math.abs(diff) / 60000);
+    const span = mins < 60 ? mins + ' min' : mins < 1440 ? Math.round(mins / 60) + ' jam' : Math.round(mins / 1440) + ' hari';
+    if (diff < 0) return 'Lewat ' + span;
+    const b = bucketOf(o);
+    if (b === 'today') return 'Lagi ' + span;
+    const tmr = startOfDay(Date.now()) + 864e5;
+    if (startOfDay(o.deadline) === tmr) return 'Esok';
+    return new Date(o.deadline).toLocaleDateString('ms-MY', { day: 'numeric', month: 'short' });
+  }
+  function fmtDeadline(ts) {
+    if (!ts) return '-';
+    return new Date(ts).toLocaleString('ms-MY', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  }
+  function logList(o) {
+    const l = o.log ? Object.keys(o.log).map(k => o.log[k]) : [];
+    return l.sort((a, b) => (b.at || 0) - (a.at || 0));
+  }
+  function staffNames() {
+    const set = new Set();
+    onDuty.forEach(d => set.add(d.name)); recentStaff.forEach(n => set.add(n));
+    orders.forEach(o => { if (o.owner) set.add(o.owner); });
+    const me = getMe(); if (me) set.add(me);
+    return Array.from(set).filter(Boolean).sort((a, b) => a.localeCompare(b));
+  }
+  function fillMe() {
+    const me = getMe(), names = staffNames();
+    $('meSelect').innerHTML = '<option value="">Pilih nama…</option>' + names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('') + '<option value="__other">Nama lain…</option>';
+    $('meSelect').value = me && names.includes(me) ? me : '';
+  }
+  function fillOwnerSelect(cur) {
+    const names = staffNames();
+    if (cur && !names.includes(cur)) names.push(cur);
+    $('jbOwner').innerHTML = '<option value="">Belum ditetapkan</option>' + names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    $('jbOwner').value = cur || '';
+  }
+  $('meSelect').addEventListener('change', () => {
+    let v = $('meSelect').value;
+    if (v === '__other') { v = (prompt('Nama anda:') || '').trim().slice(0, 40); }
+    if (v) setMe(v);
+    fillMe(); renderBoard();
+  });
+  function requireMe() {
+    const me = getMe();
+    if (me) return me;
+    alert('Pilih nama anda dulu di "Saya:" supaya kerja direkod dengan betul.');
+    $('meSelect').focus();
+    return null;
+  }
+
+  // Staff yang sedang clock-in (HR attendance). Ambil 60 rekod terakhir sahaja (rekod ada gambar selfie).
+  function startDuty() {
+    onValue(query(ref(database, 'staff_attendance'), limitToLast(60)), (snap) => {
+      const ins = [], names = new Set();
+      snap.forEach(c => {
+        const v = c.val() || {};
+        if (v.staffName) names.add(String(v.staffName).trim());
+        if (v.status === 'in' && v.clockInTime && Date.now() - v.clockInTime < 20 * 3600e3) ins.push({ name: String(v.staffName || '').trim(), since: v.clockInTime });
+      });
+      const seen = new Set();
+      onDuty = ins.sort((a, b) => a.since - b.since).filter(d => d.name && !seen.has(d.name) && seen.add(d.name));
+      recentStaff = Array.from(names);
+      renderDuty(); fillMe();
+    }, () => { $('dutyBox').innerHTML = '<span class="lbl">SEDANG BERTUGAS</span><span style="font-size:13px; color:#B9C4D6;">Tak dapat baca attendance.</span>'; });
+  }
+  function renderDuty() {
+    $('dutyBox').innerHTML = '<span class="lbl">SEDANG BERTUGAS</span>' + (onDuty.length
+      ? onDuty.map(d => `<span class="who"><i aria-hidden="true"></i>${esc(d.name)} · sejak ${esc(new Date(d.since).toLocaleTimeString('ms-MY', { hour: 'numeric', minute: '2-digit' }))}</span>`).join('')
+      : '<span style="font-size:13px; color:#B9C4D6;">Tiada staff clock-in sekarang.</span>');
+  }
+
+  function renderBoard() {
+    const me = getMe();
+    const open = orders.filter(isOpen);
+    $('cLate').textContent = open.filter(o => bucketOf(o) === 'late').length;
+    $('cToday').textContent = open.filter(o => bucketOf(o) === 'today').length;
+    $('cFree').textContent = open.filter(o => !o.owner).length;
+    const nLate = open.filter(o => bucketOf(o) === 'late').length;
+    $('boardBadge').textContent = nLate ? '(' + nLate + ' lewat)' : '';
+    const pass = (o) => jobFilter === 'all' || (jobFilter === 'mine' ? (me && o.owner === me) : !o.owner);
+    const COLS = [['late', 'Lewat'], ['today', 'Siap hari ni'], ['soon', 'Akan datang'], ['nodate', 'Tiada deadline']];
+    const html = COLS.map(([b, t]) => {
+      const items = open.filter(o => bucketOf(o) === b && pass(o)).sort((x, y) => (x.deadline || x.createdAt || 0) - (y.deadline || y.createdAt || 0));
+      if (b === 'nodate' && !items.length) return '';
+      const cards = items.map(o => {
+        const st = stageOf(o), last = logList(o)[0];
+        return `<button type="button" class="jc ${b}${o.owner ? '' : ' free'}${selJob === o.id ? ' on' : ''}" data-job="${esc(o.id)}" aria-pressed="${selJob === o.id}">
+          <span class="top"><span class="no">${esc(o.trackingNo)}</span><span class="due ${b}">${esc(dueText(o))}</span></span>
+          <span class="ttl">${esc(o.title || 'Order ' + (o.type === 'walkin' ? 'walk-in' : 'pickup later'))}</span>
+          <span class="cus">${esc(o.name || '-')}</span>
+          <span class="bar5" aria-hidden="true">${STAGES.map((s, k) => `<i class="${k < st ? 'done' : k === st ? 'cur' : ''}"></i>`).join('')}</span>
+          <span class="meta"><span>${esc(STAGES[st])}</span><span>${esc(o.owner || 'Belum diambil')}</span></span>
+          ${last ? `<span class="last">“${esc(last.text)}” <small style="color:#9FB0C8;">- ${esc(last.who || '')}</small></span>` : ''}
+        </button>`;
+      }).join('');
+      return `<section class="col ${b}"><h2><i aria-hidden="true"></i>${t} <span style="font-weight:500; opacity:.8;">(${items.length})</span></h2><div class="stack">${cards || '<div class="colempty">Tiada job</div>'}</div></section>`;
+    }).join('');
+    $('boardCols').innerHTML = open.length ? html : '<div class="glass empty">Tiada job terbuka. Semua dah siap!</div>';
+    renderPanel();
+  }
+
+  let noteDraft = { id: null, text: '' };
+  function renderPanel() {
+    const ni = document.getElementById('noteInput');
+    if (ni && noteDraft.id === selJob) noteDraft.text = ni.value;
+    if (noteDraft.id !== selJob) noteDraft = { id: selJob, text: '' };
+    const hadFocus = ni && document.activeElement === ni;
+    const o = orders.find(x => x.id === selJob);
+    if (!o) { $('jobPanel').innerHTML = '<div class="empty" style="padding:24px 8px;">Tekan mana-mana job untuk lihat butiran.</div>'; return; }
+    const me = getMe(), st = stageOf(o), b = isOpen(o) ? bucketOf(o) : 'soon', done = st >= 4;
+    $('jobPanel').innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div><b style="font-size:13px; letter-spacing:.5px; color:#C3E8FC;">${esc(o.trackingNo)} · ${o.type === 'pickup' ? 'Pickup later' : 'Walk-in'}</b>
+          <h3>${esc(o.title || 'Belum ada butiran kerja')}</h3>
+          <span style="font-size:13px; color:#B9C4D6;">${esc(o.name || '-')}${o.phone ? ' · <a href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a>' : ''}</span></div>
+        ${done ? '<span class="due soon">Siap</span>' : `<span class="due ${b}">${esc(dueText(o))}</span>`}
+      </div>
+      <dl>
+        <dt>Spesifikasi</dt><dd>${esc(o.spec || '-')}</dd>
+        <dt>Deadline</dt><dd>${esc(fmtDeadline(o.deadline))}</dd>
+        <dt>Pegang oleh</dt><dd style="font-weight:600;">${esc(o.owner || 'Belum diambil')}</dd>
+      </dl>
+      <ol class="stepper" aria-label="Peringkat kerja">${STAGES.map((s, k) => `<li class="${k < st || done ? 'done' : k === st ? 'cur' : ''}"><span>${k < st || done ? '✓' : k + 1}</span>${esc(s)}</li>`).join('')}</ol>
+      <div class="pacts">
+        ${!done && o.owner !== me ? '<button type="button" class="btn-line btn-blue" data-p="claim">Saya ambil job ni</button>' : ''}
+        ${!done ? `<button type="button" class="btn" data-p="next">Seterusnya: ${esc(STAGES[st + 1])} ›</button>` : ''}
+        ${!done && st > 0 ? '<button type="button" class="btn-line btn-blue" data-p="back">‹ Undur peringkat</button>' : ''}
+        <button type="button" class="btn-line btn-blue" data-p="edit">Edit butiran</button>
+      </div>
+      <div>
+        <label for="noteInput" style="font-size:13px;">Nota serah tugas</label>
+        <textarea id="noteInput" maxlength="500" placeholder="cth: Dah print 150 pcs, baki 50 sambung shift malam. Kertas kat rak 2."></textarea>
+        <button type="button" class="btn-line" data-p="note" style="margin-top:8px; background:#7EE0B0; color:#0b2a1c; border:0;">Simpan nota</button>
+      </div>
+      <div>
+        <div style="font-size:12px; font-weight:600; letter-spacing:2px; color:#9FD8F5; margin-bottom:6px;">SEJARAH</div>
+        <ul class="log">${logList(o).map(l => `<li><b>${esc(l.who || '-')}</b> <small>· ${esc(fmtTime(l.at))}</small><div>${esc(l.text)}</div></li>`).join('') || '<li><div>Belum ada rekod.</div></li>'}</ul>
+      </div>`;
+    const ni2 = document.getElementById('noteInput');
+    ni2.value = noteDraft.text;
+    ni2.addEventListener('input', () => { noteDraft.text = ni2.value; });
+    if (hadFocus) { ni2.focus(); ni2.setSelectionRange(ni2.value.length, ni2.value.length); }
+  }
+
+  async function addLog(id, text) {
+    await set(push(ref(database, 'orders/' + id + '/log')), { who: getMe() || '-', at: Date.now(), text });
+  }
+
+  $('boardCols').addEventListener('click', (e) => {
+    const c = e.target.closest('[data-job]'); if (!c) return;
+    selJob = c.dataset.job; renderBoard();
+    if (window.matchMedia('(max-width: 900px)').matches) $('jobPanel').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+  $('jobPanel').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    const o = orders.find(x => x.id === selJob); if (!o) return;
+    const act = b.dataset.p;
+    if (act === 'edit') { openForm(o); return; }
+    const me = requireMe(); if (!me) return;
+    b.disabled = true;
+    try {
+      const st = stageOf(o);
+      if (act === 'claim') {
+        await update(ref(database, 'orders/' + o.id), { owner: me });
+        await addLog(o.id, o.owner ? 'Ambil alih job dari ' + o.owner + '.' : 'Ambil job ni.');
+      } else if (act === 'next') {
+        const ns = Math.min(4, st + 1);
+        await update(ref(database, 'orders/' + o.id), ns === 4 ? { stage: 4, status: 'ready', doneAt: Date.now() } : { stage: ns });
+        await addLog(o.id, STAGES[st] + ' → ' + STAGES[ns]);
+      } else if (act === 'back') {
+        const ns = Math.max(0, st - 1);
+        await update(ref(database, 'orders/' + o.id), { stage: ns, status: 'making' });
+        await addLog(o.id, 'Undur: ' + STAGES[st] + ' → ' + STAGES[ns]);
+      } else if (act === 'note') {
+        const t = ($('noteInput').value || '').trim();
+        if (!t) { alert('Tulis nota dulu.'); b.disabled = false; return; }
+        await addLog(o.id, t);
+        const ni = document.getElementById('noteInput'); if (ni) ni.value = '';
+        noteDraft = { id: o.id, text: '' }; renderPanel();
+      }
+    } catch (err) { console.error(err); alert('Gagal simpan. Semak internet dan cuba lagi.'); b.disabled = false; }
+  });
+
+  document.querySelectorAll('[data-jf]').forEach(t => t.addEventListener('click', () => {
+    jobFilter = t.dataset.jf;
+    document.querySelectorAll('[data-jf]').forEach(x => x.classList.toggle('on', x === t));
+    if (jobFilter === 'mine' && !getMe()) requireMe();
+    renderBoard();
+  }));
+
+  /* ---------- Borang job (baru / edit) ---------- */
+  function toLocalInput(ts) { if (!ts) return ''; const d = new Date(ts); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); }
+  function openForm(o) {
+    editingId = o ? o.id : null;
+    $('jobFormTitle').textContent = o ? 'Edit butiran ' + o.trackingNo : 'Job baru (nombor P- dijana automatik)';
+    $('jbTitle').value = o ? (o.title || '') : ''; $('jbSpec').value = o ? (o.spec || '') : '';
+    $('jbDue').value = o ? toLocalInput(o.deadline) : '';
+    $('jbName').value = o ? (o.name || '') : ''; $('jbPhone').value = o ? (o.phone || '') : '';
+    fillOwnerSelect(o ? o.owner : '');
+    $('jbErr').textContent = ''; $('jbSave').textContent = o ? 'Simpan perubahan' : 'Simpan job';
+    $('jobForm').classList.remove('hidden');
+    $('jobForm').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    $('jbTitle').focus();
+  }
+  $('newJobBtn').addEventListener('click', () => openForm(null));
+  $('jbCancel').addEventListener('click', () => { $('jobForm').classList.add('hidden'); editingId = null; });
+  $('jobForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = $('jbTitle').value.trim(), spec = $('jbSpec').value.trim();
+    const dueVal = $('jbDue').value, deadline = dueVal ? new Date(dueVal).getTime() : null;
+    const owner = $('jbOwner').value, name = $('jbName').value.trim(), phone = normalizePhone($('jbPhone').value);
+    if (!title) { $('jbErr').textContent = 'Isi "Apa nak buat".'; return; }
+    if (!deadline) { $('jbErr').textContent = 'Pilih deadline.'; return; }
+    if (name.length < 2) { $('jbErr').textContent = 'Isi nama customer.'; return; }
+    if (phone && !isValidPhone(phone)) { $('jbErr').textContent = 'No. telefon tak sah (cth: 0123456789).'; return; }
+    const me = requireMe(); if (!me) return;
+    const btn = $('jbSave'); btn.disabled = true;
+    try {
+      if (editingId) {
+        const o = orders.find(x => x.id === editingId) || {};
+        await update(ref(database, 'orders/' + editingId), { title, spec, deadline, owner: owner || null, name, phone: phone || null });
+        const ch = [];
+        if ((o.title || '') !== title) ch.push('kerja'); if ((o.deadline || null) !== deadline) ch.push('deadline → ' + fmtDeadline(deadline));
+        if ((o.owner || '') !== owner) ch.push('pegang oleh → ' + (owner || 'tiada'));
+        await addLog(editingId, 'Kemas kini butiran' + (ch.length ? ': ' + ch.join(', ') : '') + '.');
+        selJob = editingId;
+      } else {
+        const res = await runTransaction(ref(database, 'order_counter'), (c) => (Number(c) || 0) + 1);
+        const no = 'P-' + pad4(res.snapshot.val());
+        const nref = push(ref(database, 'orders'));
+        await set(nref, { trackingNo: no, type: 'pickup', name, phone: phone || null, status: 'making', stage: 0, title, spec, deadline, owner: owner || null, createdAt: Date.now() });
+        await addLog(nref.key, 'Job dicipta.');
+        selJob = nref.key;
+      }
+      $('jobForm').classList.add('hidden'); editingId = null;
+      renderBoard();
+    } catch (err) { console.error(err); $('jbErr').textContent = 'Gagal simpan. Semak internet dan cuba lagi.'; }
+    btn.disabled = false;
+  });
+
+  // Kemas kini masa ("Lagi 3 jam", "Lewat 2 jam") setiap minit
+  setInterval(() => { if (!$('secBoard').classList.contains('hidden')) renderBoard(); }, 60000);
+  fillMe();
 
   /* ---------- Start ---------- */
   let unlocked = false;
