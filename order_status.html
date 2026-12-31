@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Dakwat | Order Status (Staff)</title>
   <link rel="icon" href="img/Logo Dakwat Small.webp" type="image/x-icon" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Questrial&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; }
@@ -80,7 +80,7 @@
     .empty { text-align: center; padding: 32px 16px; color: #C9CFDD; }
     /* section tabs */
     .backlink { display: inline-flex; align-items: center; min-height: 40px; color: #C3E8FC; font-weight: 600; font-size: 14px; text-decoration: none; }
-    .sections { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 6px; border-radius: 999px; }
+    .sections { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; padding: 6px; border-radius: 999px; }
     .sec { font: inherit; font-size: 15px; font-weight: 600; min-height: 48px; border-radius: 999px; border: 0; cursor: pointer; background: transparent; color: #F4F1EA; white-space: nowrap; }
     .sec.on { background: linear-gradient(180deg,#ffffff,#c3e8fc); color: #0B1020; box-shadow: 0 6px 16px rgba(105,102,183,.3); }
     .sec small { font-size: 12px; font-weight: 700; margin-left: 4px; }
@@ -191,7 +191,80 @@
     input[type="datetime-local"] { color-scheme: dark; }
     @media (prefers-reduced-motion: reduce) { .jc { transition: none; } .col.late h2 i { animation: none; } }
 
+    /* ===== Admin: dokumen ===== */
+    .adm-wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+    .adm-form { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-color: rgba(195,232,252,.3); }
+    .adm-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .adm-types button { font: inherit; font-size: 15px; font-weight: 600; min-height: 48px; border-radius: 14px; cursor: pointer; background: transparent; color: #F4F1EA; border: 1px solid rgba(195,232,252,.35); }
+    .adm-types button.on { background: linear-gradient(180deg,#ffffff,#c3e8fc); color: #0B1020; border-color: #fff; }
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .g2 .full { grid-column: 1 / -1; }
+    .items { display: flex; flex-direction: column; gap: 6px; }
+    .irow { display: grid; grid-template-columns: 96px minmax(0, 1fr) 82px 70px 44px; gap: 6px; align-items: center; }
+    .irow input { padding: 0 8px; }
+    .irow input.num { text-align: right; }
+    .irow .x { width: 44px; height: 46px; border-radius: 10px; border: 1px solid rgba(255,180,168,.45); background: transparent; color: #FFB4A8; font: inherit; font-size: 18px; cursor: pointer; }
+    .ihead { display: grid; grid-template-columns: 96px minmax(0, 1fr) 82px 70px 44px; gap: 6px; font-size: 11px; color: #9FB0C8; font-weight: 600; }
+    .adm-prev { flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+    .adm-prev .lbl { font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #9FD8F5; }
+    .adm-list .rec .body b { font-weight: 600; }
+    .filter .tabs { min-width: 0; max-width: 100%; }
+    .adm-form .g2 > div { min-width: 0; }
+    .adm-form select { width: 100%; min-width: 0; }
+    .adm-list .acts { flex-wrap: wrap; flex: 1 1 100%; min-width: 0; }
+    @media (min-width: 700px) { .adm-list .acts { flex: 0 1 auto; } }
+    .pill.receipt { background: rgba(126,224,176,.16); color: #A7F0CC; border: 1px solid rgba(126,224,176,.5); }
+    .pill.invoice { background: rgba(245,194,107,.16); color: #F5D08F; border: 1px solid rgba(245,194,107,.5); }
+    .pill.quotation { background: rgba(200,170,255,.16); color: #DCCBFF; border: 1px solid rgba(200,170,255,.5); }
+
+    /* A4 sheet (pratonton + cetak) */
+    .sheet { background: #fff; color: #111; font-family: 'Questrial', 'Poppins', Arial, sans-serif; font-size: 13px; line-height: 1.45; padding: 40px 46px 46px; box-shadow: 0 20px 60px rgba(0,0,0,.45); min-height: 600px; }
+    .sheet * { color: #111; }
+    .sh-head { position: relative; display: flex; justify-content: center; }
+    .sh-co { text-align: center; display: flex; flex-direction: column; align-items: center; font-size: 10px; }
+    .sh-co img { width: 140px; height: auto; margin-bottom: 4px; }
+    .sh-co b { font-family: 'Poppins', Arial, sans-serif; font-style: italic; font-weight: 700; font-size: 17px; }
+    .sh-type { position: absolute; right: 0; top: 96px; }
+    .sh-type b { display: block; font-size: 17px; font-weight: 700; letter-spacing: .5px; }
+    .sh-type span { font-size: 10px; }
+    .sh-rule { border-top: 1.5px solid #111; margin: 16px 0 14px; }
+    .sh-cust { display: flex; justify-content: space-between; gap: 12px; }
+    .sh-cust .r { text-align: right; }
+    .sh-table { margin-top: 14px; border: 1.5px solid #111; }
+    .sh-tr { display: grid; grid-template-columns: minmax(0, 1fr) 90px 90px 90px; padding: 2px 6px; }
+    .sh-tr.h { background: #f0f0f0; border-bottom: 1.5px solid #111; font-weight: 700; font-size: 12px; padding: 3px 6px; }
+    .sh-tr.i { background: #f3f3f3; }
+    .sh-tr .c { text-align: center; } .sh-tr .rt { text-align: right; }
+    .sh-body { padding: 18px 0 14px; }
+    .sh-cat { padding: 4px 6px 0; font-weight: 700; }
+    .sh-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
+    .sh-pay { font-weight: 700; font-size: 12px; }
+    .sh-pay .bank { font-weight: 400; margin-top: 6px; }
+    .sh-sum { flex: 0 0 180px; display: grid; grid-template-columns: 1fr 76px; font-size: 12px; row-gap: 1px; }
+    .sh-sum .k { text-align: right; background: #f0f0f0; padding: 0 6px; }
+    .sh-sum .v { text-align: right; }
+    .sh-sum .k.t { background: #dcdcdc; padding: 2px 6px; font-weight: 700; font-size: 14px; }
+    .sh-sum .v.t { padding-top: 2px; }
+    .sh-terms { list-style: none; margin: 10px 0 0; padding: 0; width: 56%; font-size: 10.5px; font-style: italic; }
+    .sh-terms li { background: #f0f0f0; padding: 2px 4px; margin-bottom: 2px; }
+    .sh-thanks { border-top: 2px solid #111; margin-top: 16px; padding-top: 18px; text-align: center; font-weight: 700; }
+    #printArea { display: none; }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff !important; }
+      body::before, #bg-video, #pinGate, #app { display: none !important; }
+      #printArea { display: block !important; }
+      #printArea .sheet { box-shadow: none; padding: 0; min-height: 0; }
+    }
+
     @media (max-width: 600px) {
+      .sheet { padding: 22px 14px 26px; font-size: 11px; }
+      .sh-co img { width: 100px; }
+      .sh-type { position: static; text-align: center; margin-top: 8px; }
+      .sh-tr { grid-template-columns: minmax(0, 1fr) 62px 46px 62px; }
+      .sh-terms { width: 100%; }
+      .irow, .ihead { grid-template-columns: minmax(0, 1fr) 72px 56px 44px; }
+      .irow .cat, .ihead .cat { grid-column: 1 / -1; }
       .jobform { grid-template-columns: 1fr; }
       .counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .cnt b { font-size: 22px; }
@@ -240,6 +313,7 @@
       <button class="sec" role="tab" aria-selected="false" data-sec="refund" type="button">Refund Request<small id="refundBadge"></small></button>
       <button class="sec" role="tab" aria-selected="false" data-sec="cod" type="button">COD Tracking</button>
       <button class="sec" role="tab" aria-selected="false" data-sec="cash" type="button">Daily Cash</button>
+      <button class="sec" role="tab" aria-selected="false" data-sec="admin" type="button">Admin</button>
     </nav>
 
     <!-- ================= PAPAN KERJA ================= -->
@@ -383,6 +457,64 @@
       <div class="list" id="dcList" aria-live="polite"><div class="glass empty">Sedang memuatkan…</div></div>
     </div>
 
+    <!-- ================= ADMIN: RECEIPT / INVOICE / QUOTATION ================= -->
+    <div id="secAdmin" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+      <div class="adm-wrap">
+        <form class="glass adm-form" id="docForm" novalidate>
+          <div class="adm-types" role="radiogroup" aria-label="Jenis dokumen">
+            <button type="button" role="radio" aria-checked="true" class="on" data-dt="receipt">Receipt</button>
+            <button type="button" role="radio" aria-checked="false" data-dt="invoice">Invoice</button>
+            <button type="button" role="radio" aria-checked="false" data-dt="quotation">Quotation</button>
+          </div>
+          <div id="docEditing" class="hidden" style="font-size:13px; color:#F5D08F;"></div>
+          <div class="g2">
+            <div><label for="dNo">No. dokumen</label><input id="dNo" type="text" maxlength="20" placeholder="Auto bila simpan"></div>
+            <div><label for="dDate">Tarikh</label><input id="dDate" type="date"></div>
+            <div class="full"><label for="dCust">Customer</label><input id="dCust" type="text" maxlength="120" placeholder="Nama customer / syarikat"></div>
+            <div><label for="dPhone">No. telefon customer (pilihan)</label><input id="dPhone" type="tel" inputmode="tel" maxlength="20" placeholder="cth: 0123456789"></div>
+            <div id="dExtraWrap"><label for="dExtra" id="dExtraLbl">Tarikh akhir bayaran</label><input id="dExtra" type="date"></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><b style="font-size:14px;">Item</b></div>
+            <div class="ihead" aria-hidden="true"><span class="cat">Kategori</span><span>Description</span><span style="text-align:right;">Rate (RM)</span><span style="text-align:right;">Qty/Sqft</span><span></span></div>
+            <div class="items" id="dItems"></div>
+            <button type="button" class="btn-line btn-blue" id="dAddItem" style="margin-top:8px; border-style:dashed;">+ Tambah item</button>
+          </div>
+          <div class="g2">
+            <div><label for="dDisc">Discount (RM)</label><input id="dDisc" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div>
+            <div><label for="dDeliv">Delivery (RM)</label><input id="dDeliv" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></div>
+          </div>
+          <div class="g2" id="dPayWrap">
+            <div><label for="dMethod">Payment method</label><select id="dMethod"><option>Cash / QR Transfer</option><option>Cash</option><option>QR Transfer</option><option>Online Banking</option></select></div>
+            <div><label for="dStatus">Payment status</label><select id="dStatus"><option>Paid</option><option>Unpaid</option></select></div>
+          </div>
+          <div class="err" id="dErr" aria-live="polite" style="color:#FFB4A8; font-size:13px;"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="submit" class="btn" id="dSave" style="flex:2 1 200px;">Simpan &amp; cetak / PDF</button>
+            <button type="button" class="btn-line btn-blue" id="dWa" style="flex:1 1 120px; min-height:52px;">WhatsApp</button>
+            <button type="button" class="btn-line btn-blue" id="dNew" style="flex:1 1 120px; min-height:52px;">Kosongkan</button>
+          </div>
+          <p style="margin:0; font-size:12px; color:#9FB0C8;">Tekan "Simpan &amp; cetak / PDF", kemudian pilih printer, atau "Save as PDF" untuk dapat fail PDF.</p>
+        </form>
+
+        <div class="adm-prev">
+          <span class="lbl">PRATONTON A4</span>
+          <article class="sheet" id="docSheet" aria-label="Pratonton dokumen"></article>
+        </div>
+      </div>
+
+      <div class="filter">
+        <div class="tabs" role="tablist" aria-label="Jenis rekod">
+          <button class="tab on" type="button" data-df="all">Semua</button>
+          <button class="tab" type="button" data-df="receipt">Receipt</button>
+          <button class="tab" type="button" data-df="invoice">Invoice</button>
+          <button class="tab" type="button" data-df="quotation">Quotation</button>
+        </div>
+        <div class="search" style="flex:0 1 280px;"><label for="dSearch" class="hidden">Cari dokumen</label><input id="dSearch" type="search" placeholder="Cari no. / customer"></div>
+      </div>
+      <div class="list adm-list" id="docList" aria-live="polite"><div class="glass empty">Sedang memuatkan…</div></div>
+    </div>
+
     <!-- ================= COD TRACKING ================= -->
     <div id="secCod" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
       <form class="glass formcard" id="codForm" novalidate>
@@ -413,6 +545,7 @@
       <div class="list" id="cdList" aria-live="polite"><div class="glass empty">Sedang memuatkan…</div></div>
     </div>
   </main>
+  <div id="printArea"></div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
@@ -480,7 +613,7 @@
 
   function startData() {
     if (started) return; started = true;
-    startRefund(); startCod(); startCash(); startDuty();
+    startRefund(); startCod(); startCash(); startDuty(); startDocs();
     onValue(ref(database, 'orders'), (snap) => {
       const all = [];
       snap.forEach((c) => { all.push(Object.assign({ id: c.key }, c.val())); });
@@ -612,7 +745,7 @@
   });
 
   /* ---------- Bahagian (Order / Refund / COD) ---------- */
-  const SECS = { board: 'secBoard', order: 'secOrder', refund: 'secRefund', cod: 'secCod', cash: 'secCash' };
+  const SECS = { board: 'secBoard', order: 'secOrder', refund: 'secRefund', cod: 'secCod', cash: 'secCash', admin: 'secAdmin' };
   function showSec(name) {
     if (!SECS[name]) name = 'board';
     Object.keys(SECS).forEach(k => $(SECS[k]).classList.toggle('hidden', k !== name));
@@ -1096,6 +1229,232 @@
   // Kemas kini masa ("Lagi 3 jam", "Lewat 2 jam") setiap minit
   setInterval(() => { if (!$('secBoard').classList.contains('hidden')) renderBoard(); }, 60000);
   fillMe();
+
+  /* ================= ADMIN: RECEIPT / INVOICE / QUOTATION ================= */
+  const CO = {
+    name: 'DAKWAT SPACE', reg: '202503289663 (JR0183180-V)',
+    addr1: 'NO. 38-2 , JALAN DATARAN SURIA 15/8/2,', addr2: 'SEKSYEN 15, 42300 BANDAR PUNCAK ALAM, SELANGOR',
+    tel: '014-580 0098', email: 'dakwatnco@gmail.com', bank: 'Bank Muamalat', acc: '12140001239718', logo: 'img/Logo-Dakwat-Black.png'
+  };
+  const DOC = {
+    receipt: { title: 'RECEIPT', prefix: '', terms: ['All prices are final unless otherwise stated.', 'Revisions or reprints will incur additional charges.', 'Printed items are non-refundable once completed.', 'This receipt is generated electronically.'] },
+    invoice: { title: 'INVOICE', prefix: 'INV-', extra: 'Tarikh akhir bayaran', extraKey: 'Due', terms: ['Full payment is required by the due date stated above.', 'Please send proof of payment via WhatsApp 014-580 0098.', 'Revisions or reprints will incur additional charges.', 'This invoice is generated electronically.'] },
+    quotation: { title: 'QUOTATION', prefix: 'Q-', extra: 'Sah sehingga', extraKey: 'Valid until', terms: ['This quotation is valid until the date stated above.', 'Prices may change if quantity or specification changes.', 'Full payment is required to confirm the order.', 'This quotation is generated electronically.'] }
+  };
+  // Nombor receipt sambung dari 101 (receipt terakhir dalam PDF contoh)
+  const COUNTER_START = { receipt: 101, invoice: 0, quotation: 0 };
+  let docType = 'receipt', docs = [], docFilter = 'all', editingDoc = null, docItems = [];
+  const money = (n) => (Math.round((Number(n) || 0) * 100) / 100).toFixed(2);
+  const ddmmyyyy = (s) => { if (!s) return ''; const [y, m, d] = s.split('-'); return d + '/' + m + '/' + y; };
+  const plusDays = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  const fmtNo = (type, n) => type === 'receipt' ? String(n) : DOC[type].prefix + String(n).padStart(4, '0');
+
+  function blankItem(cat) { return { cat: cat || 'Printing', desc: '', rate: '', qty: 1 }; }
+  function renderItems() {
+    $('dItems').innerHTML = docItems.map((it, i) => `<div class="irow" data-i="${i}">
+        <input class="cat" type="text" data-f="cat" value="${esc(it.cat)}" maxlength="40" aria-label="Kategori item ${i + 1}" placeholder="Kategori">
+        <input type="text" data-f="desc" value="${esc(it.desc)}" maxlength="120" aria-label="Description item ${i + 1}" placeholder="cth: A4 Black &amp; white">
+        <input class="num" type="number" inputmode="decimal" min="0" step="0.01" data-f="rate" value="${esc(it.rate)}" aria-label="Rate item ${i + 1}" placeholder="0.00">
+        <input class="num" type="number" inputmode="decimal" min="0" step="any" data-f="qty" value="${esc(it.qty)}" aria-label="Qty item ${i + 1}">
+        <button type="button" class="x" data-del="${i}" aria-label="Buang item ${i + 1}">×</button>
+      </div>`).join('');
+  }
+  $('dItems').addEventListener('input', (e) => {
+    const row = e.target.closest('.irow'); if (!row) return;
+    const it = docItems[Number(row.dataset.i)]; it[e.target.dataset.f] = e.target.value;
+    renderSheet();
+  });
+  $('dItems').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-del]'); if (!b) return;
+    docItems.splice(Number(b.dataset.del), 1); if (!docItems.length) docItems.push(blankItem());
+    renderItems(); renderSheet();
+  });
+  $('dAddItem').addEventListener('click', () => {
+    const last = docItems[docItems.length - 1];
+    docItems.push(blankItem(last ? last.cat : 'Printing')); renderItems(); renderSheet();
+    const rows = $('dItems').querySelectorAll('.irow'); rows[rows.length - 1].querySelector('[data-f="desc"]').focus();
+  });
+
+  function setDocType(t) {
+    docType = t;
+    document.querySelectorAll('[data-dt]').forEach(b => { const on = b.dataset.dt === t; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+    const D = DOC[t];
+    $('dExtraWrap').classList.toggle('hidden', !D.extra);
+    if (D.extra) {
+      $('dExtraLbl').textContent = D.extra;
+      if (!$('dExtra').value && $('dDate').value) $('dExtra').value = plusDays($('dDate').value, t === 'invoice' ? 7 : 14);
+    }
+    $('dPayWrap').classList.toggle('hidden', t === 'quotation');
+    if (!editingDoc) $('dStatus').value = t === 'receipt' ? 'Paid' : 'Unpaid';
+    renderSheet();
+  }
+  document.querySelectorAll('[data-dt]').forEach(b => b.addEventListener('click', () => { if (docType !== b.dataset.dt) { $('dExtra').value = ''; if (!editingDoc) $('dNo').value = ''; } setDocType(b.dataset.dt); }));
+  ['dDate', 'dCust', 'dExtra', 'dDisc', 'dDeliv', 'dMethod', 'dStatus', 'dNo'].forEach(id => $(id).addEventListener('input', renderSheet));
+  ['dMethod', 'dStatus'].forEach(id => $(id).addEventListener('change', renderSheet));
+
+  function readDoc() {
+    const items = docItems.map(it => ({ cat: String(it.cat || '').trim(), desc: String(it.desc || '').trim(), rate: Math.round((parseFloat(it.rate) || 0) * 100) / 100, qty: parseFloat(it.qty) || 0 }))
+      .filter(it => it.desc || it.rate);
+    const sub = items.reduce((t, it) => t + it.rate * it.qty, 0);
+    const discount = Math.max(0, parseFloat($('dDisc').value) || 0), delivery = Math.max(0, parseFloat($('dDeliv').value) || 0);
+    return {
+      type: docType, no: $('dNo').value.trim(), date: $('dDate').value, customer: $('dCust').value.trim(), phone: normalizePhone($('dPhone').value),
+      extraDate: DOC[docType].extra ? $('dExtra').value : '', items,
+      subtotal: Math.round(sub * 100) / 100, discount, delivery, total: Math.round((sub - discount + delivery) * 100) / 100,
+      method: docType === 'quotation' ? '' : $('dMethod').value, status: docType === 'quotation' ? '' : $('dStatus').value
+    };
+  }
+
+  function sheetHtml(d) {
+    const D = DOC[d.type];
+    const groups = [];
+    d.items.forEach(it => { let g = groups.find(x => x.cat === it.cat); if (!g) { g = { cat: it.cat, items: [] }; groups.push(g); } g.items.push(it); });
+    return `
+      <div class="sh-head">
+        <div class="sh-co">
+          <img src="${CO.logo}" alt="Dakwat Space">
+          <b>${CO.name}</b><span>${CO.reg}</span><span>${CO.addr1}</span><span>${CO.addr2}</span>
+          <span>Tel : ${CO.tel} &nbsp; Email : ${CO.email}</span>
+        </div>
+        <div class="sh-type"><b>${D.title}</b><span>no: ${esc(d.no || '(auto)')}</span></div>
+      </div>
+      <div class="sh-rule"></div>
+      <div class="sh-cust"><span>Customer id: ${esc(d.customer || '-')}</span>
+        <span class="r">${esc(ddmmyyyy(d.date))}${D.extra && d.extraDate ? '<br><small>' + D.extraKey + ': ' + esc(ddmmyyyy(d.extraDate)) + '</small>' : ''}</span></div>
+      <div class="sh-table">
+        <div class="sh-tr h"><span>DESCRIPTION</span><span class="c">RATE (RM)</span><span class="c">QTY/SQFT</span><span class="rt">TOTAL (RM)</span></div>
+        <div class="sh-body">${groups.map(g => `${g.cat ? `<div class="sh-cat">${esc(g.cat)}</div>` : ''}${g.items.map(it => `<div class="sh-tr i"><span>${esc(it.desc)}</span><span class="c">RM${money(it.rate)}</span><span class="c">${esc(it.qty)}</span><span class="rt">${money(it.rate * it.qty)}</span></div>`).join('')}`).join('') || '<div class="sh-tr"><span style="color:#888;">Tiada item</span></div>'}</div>
+      </div>
+      <div class="sh-foot">
+        <div class="sh-pay">
+          ${d.type !== 'quotation' ? `<div>Payment Method : ${esc(d.method)}</div><div>Payment Status : ${esc(d.status)}</div>` : ''}
+          ${d.type !== 'receipt' ? `<div class="bank">${CO.bank} : ${CO.acc}<br>${CO.name}</div>` : ''}
+        </div>
+        <div class="sh-sum">
+          <span class="k">Sub Total :</span><span class="v">${money(d.subtotal)}</span>
+          <span class="k">Discount :</span><span class="v">${money(d.discount)}</span>
+          <span class="k">Delivery :</span><span class="v">${d.delivery ? money(d.delivery) : ''}</span>
+          <span class="k t">${d.type === 'quotation' ? 'ESTIMATE :' : 'TOTAL :'}</span><span class="v t">RM ${money(d.total)}</span>
+        </div>
+      </div>
+      <ul class="sh-terms">${D.terms.map(t => `<li>${t}</li>`).join('')}</ul>
+      <div class="sh-thanks">THANK YOU FOR YOUR BUSINESS</div>`;
+  }
+  function renderSheet() { $('docSheet').innerHTML = sheetHtml(readDoc()); }
+
+  function resetDoc() {
+    editingDoc = null; $('docEditing').classList.add('hidden');
+    ['dNo', 'dCust', 'dPhone', 'dExtra', 'dDisc', 'dDeliv'].forEach(id => { $(id).value = ''; });
+    $('dDate').value = todayStr(); $('dMethod').selectedIndex = 0;
+    docItems = [blankItem()]; renderItems(); setDocType(docType);
+    $('dSave').textContent = 'Simpan & cetak / PDF'; $('dErr').textContent = '';
+  }
+  function loadDoc(d, asType) {
+    const copy = asType && asType !== d.type;
+    editingDoc = copy ? null : d.id;
+    docType = asType || d.type;
+    $('dNo').value = copy ? '' : (d.no || ''); $('dDate').value = copy ? todayStr() : (d.date || todayStr());
+    $('dCust').value = d.customer || ''; $('dPhone').value = d.phone || '';
+    $('dExtra').value = copy ? '' : (d.extraDate || '');
+    $('dDisc').value = d.discount ? money(d.discount) : ''; $('dDeliv').value = d.delivery ? money(d.delivery) : '';
+    if (d.method) $('dMethod').value = d.method;
+    docItems = (d.items || []).map(it => ({ cat: it.cat || '', desc: it.desc || '', rate: it.rate, qty: it.qty }));
+    if (!docItems.length) docItems.push(blankItem());
+    renderItems(); setDocType(docType);
+    $('dStatus').value = copy ? (docType === 'receipt' ? 'Paid' : 'Unpaid') : (d.status || 'Unpaid');
+    $('docEditing').textContent = copy ? 'Disalin dari ' + DOC[d.type].title + ' ' + (d.no || '') + '. Nombor baru akan dijana bila simpan.' : 'Sedang edit ' + DOC[d.type].title + ' ' + (d.no || '') + '.';
+    $('docEditing').classList.remove('hidden');
+    $('dSave').textContent = copy ? 'Simpan & cetak / PDF' : 'Simpan perubahan & cetak';
+    renderSheet();
+    $('docForm').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  function printDoc(d) {
+    $('printArea').innerHTML = '<article class="sheet">' + sheetHtml(d) + '</article>';
+    const img = $('printArea').querySelector('img');
+    const go = () => { window.print(); };
+    if (img && !img.complete) { img.onload = go; img.onerror = go; } else go();
+  }
+
+  $('docForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = readDoc();
+    if (!d.customer) { $('dErr').textContent = 'Isi nama customer.'; return; }
+    if (!d.items.length) { $('dErr').textContent = 'Tambah sekurang-kurangnya satu item.'; return; }
+    if (!d.date) { $('dErr').textContent = 'Pilih tarikh.'; return; }
+    $('dErr').textContent = '';
+    const btn = $('dSave'); btn.disabled = true;
+    try {
+      if (!d.no) {
+        const res = await runTransaction(ref(database, 'doc_counter/' + d.type), (c) => (c == null ? COUNTER_START[d.type] : Number(c)) + 1);
+        d.no = fmtNo(d.type, res.snapshot.val());
+        $('dNo').value = d.no;
+      }
+      const data = Object.assign({}, d, { updatedAt: Date.now(), by: getMe() || '' });
+      if (editingDoc) await update(ref(database, 'admin_docs/' + editingDoc), data);
+      else { const nref = push(ref(database, 'admin_docs')); data.createdAt = Date.now(); await set(nref, data); editingDoc = nref.key; }
+      $('docEditing').textContent = 'Disimpan: ' + DOC[d.type].title + ' ' + d.no + '.'; $('docEditing').classList.remove('hidden');
+      $('dSave').textContent = 'Simpan perubahan & cetak';
+      renderSheet(); printDoc(d);
+    } catch (err) { console.error(err); $('dErr').textContent = 'Gagal simpan. Semak internet dan cuba lagi.'; }
+    btn.disabled = false;
+  });
+  $('dNew').addEventListener('click', resetDoc);
+  $('dWa').addEventListener('click', () => {
+    const d = readDoc();
+    const phone = d.phone;
+    const lines = d.items.map(it => '- ' + it.desc + ' x' + it.qty + ' = RM' + money(it.rate * it.qty));
+    let msg = 'Hi ' + (d.customer || '') + ', ini ' + DOC[d.type].title.toLowerCase() + (d.no ? ' ' + d.no : '') + ' dari Dakwat Space:\n' + lines.join('\n') + '\n' + (d.type === 'quotation' ? 'Anggaran' : 'Jumlah') + ': RM' + money(d.total);
+    if (d.type === 'invoice') msg += '\nBayaran ke ' + CO.bank + ' ' + CO.acc + ' (' + CO.name + ')' + (d.extraDate ? ' sebelum ' + ddmmyyyy(d.extraDate) : '') + '.';
+    if (d.type === 'quotation' && d.extraDate) msg += '\nSah sehingga ' + ddmmyyyy(d.extraDate) + '.';
+    msg += '\nTerima kasih!';
+    window.open('https://wa.me/' + (isValidPhone(phone) ? '6' + phone : '') + '?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  function startDocs() {
+    onValue(ref(database, 'admin_docs'), (snap) => {
+      docs = listOf(snap).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderDocList();
+    }, () => { $('docList').innerHTML = '<div class="glass empty">Tak dapat baca rekod dokumen.</div>'; });
+  }
+  function renderDocList() {
+    const q = $('dSearch').value.trim().toLowerCase();
+    const items = docs.filter(d => (docFilter === 'all' || d.type === docFilter) && (!q || (d.no || '').toLowerCase().includes(q) || (d.customer || '').toLowerCase().includes(q)));
+    if (!items.length) { $('docList').innerHTML = '<div class="glass empty">' + (docs.length ? 'Tiada dokumen sepadan.' : 'Belum ada dokumen disimpan.') + '</div>'; return; }
+    $('docList').innerHTML = items.map(d => {
+      const conv = d.type === 'quotation' ? ['invoice', 'Jadikan Invoice'] : d.type === 'invoice' ? ['receipt', 'Jadikan Receipt'] : null;
+      return `<div class="glass rec">
+        <div class="amt"><b>${esc('RM' + money(d.total))}</b><small>${esc(ddmmyyyy(d.date))}</small></div>
+        <div class="body"><span class="pill ${esc(d.type)}">${esc(DOC[d.type] ? DOC[d.type].title : d.type)} ${esc(d.no || '')}</span>
+          <p style="margin-top:6px;"><b>${esc(d.customer || '-')}</b>${d.status ? ' · ' + esc(d.status) : ''}</p>
+          <small style="color:#9FB0C8;">${esc((d.items || []).length)} item${d.by ? ' · oleh ' + esc(d.by) : ''}</small></div>
+        <div class="acts">
+          <button class="btn-line btn-blue" type="button" data-d-act="open" data-id="${esc(d.id)}">Buka</button>
+          <button class="btn-line btn-blue" type="button" data-d-act="print" data-id="${esc(d.id)}">Cetak</button>
+          ${conv ? `<button class="btn-line btn-blue" type="button" data-d-act="conv" data-to="${conv[0]}" data-id="${esc(d.id)}">${conv[1]}</button>` : ''}
+          <button class="icon del" type="button" data-d-act="del" data-id="${esc(d.id)}" aria-label="Padam ${esc(d.no || 'dokumen')}">×</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  $('docList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-d-act]'); if (!b) return;
+    const d = docs.find(x => x.id === b.dataset.id); if (!d) return;
+    const act = b.dataset.dAct;
+    if (act === 'open') loadDoc(d);
+    else if (act === 'print') printDoc(d);
+    else if (act === 'conv') loadDoc(d, b.dataset.to);
+    else if (act === 'del') {
+      if (!confirm('Padam ' + (DOC[d.type] ? DOC[d.type].title : '') + ' ' + (d.no || '') + '? Ini tak boleh dibatalkan.')) return;
+      b.disabled = true;
+      remove(ref(database, 'admin_docs/' + d.id)).then(() => { if (editingDoc === d.id) resetDoc(); }).catch(err => { console.error(err); alert('Gagal padam.'); b.disabled = false; });
+    }
+  });
+  document.querySelectorAll('[data-df]').forEach(t => t.addEventListener('click', () => {
+    docFilter = t.dataset.df; document.querySelectorAll('[data-df]').forEach(x => x.classList.toggle('on', x === t)); renderDocList();
+  }));
+  $('dSearch').addEventListener('input', renderDocList);
+  resetDoc();
 
   /* ---------- Start ---------- */
   let unlocked = false;
