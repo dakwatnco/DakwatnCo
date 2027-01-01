@@ -32,6 +32,7 @@
     .order-config-card h1 { font-size: 30px !important; }
     .usage-btn { min-width: 0; padding-left: 10px; padding-right: 10px; }
   }
+.pax-btn { width: 46px; height: 46px; font-size: 20px; line-height: 1; padding: 0; flex: 0 0 auto; }
 </style>
 </head>
 
@@ -148,6 +149,18 @@
                         <p class="mb-0 fw-bold text-dark" id="usageTncRate" style="font-size:13px;"></p>
                       </div>
 
+                      <!-- Pax: workspace sahaja (1 check-in untuk satu group) -->
+                      <div id="paxWrap" class="text-start mb-3 d-none">
+                        <label class="form-label-header fw-bold mb-2" for="paxInput">Bilangan pax (termasuk anda)</label>
+                        <div class="d-flex align-items-center gap-2">
+                          <button type="button" class="btn btn-outline-dark rounded-circle fw-bold pax-btn" id="paxMinus" aria-label="Kurangkan pax">&minus;</button>
+                          <input type="number" id="paxInput" class="form-control text-center fw-bold" value="1" min="1" max="30" inputmode="numeric" style="max-width:90px; font-size:20px;">
+                          <button type="button" class="btn btn-outline-dark rounded-circle fw-bold pax-btn" id="paxPlus" aria-label="Tambah pax">+</button>
+                          <span class="text-muted" style="font-size:13px;" id="paxHint">1 orang</span>
+                        </div>
+                        <p class="text-muted mb-0 mt-2" style="font-size:13px;">Datang satu group? Seorang check in sahaja dan isi bilangan pax.</p>
+                      </div>
+
                       <div class="form-check text-start mb-3 d-none" id="agreeUsageTncWrap">
                         <input class="form-check-input" type="checkbox" id="agreeUsageTnc">
                         <label class="form-check-label" for="agreeUsageTnc" style="font-size:14px;" id="agreeUsageTncLabel">
@@ -161,7 +174,8 @@
                     <!-- Shown while session is active -->
                     <div id="activeSession" class="d-none">
                       <p class="text-muted mb-1">Sedang check-in sebagai</p>
-                      <h4 class="fw-bold mb-3" id="activeCustomerName">-</h4>
+                      <h4 class="fw-bold mb-1" id="activeCustomerName">-</h4>
+                      <p class="text-muted mb-3 d-none" id="activePax"></p>
 
                       <div class="timer-display text-dark mb-2" id="timerDisplay">00:00:00</div>
                       <p class="text-muted mb-1" id="checkInTimeLabel">Check-in pada -</p>
@@ -174,6 +188,7 @@
                     <div id="summarySection" class="d-none">
                       <h4 class="fw-bold mb-2">Anda dah check out ✓</h4>
                       <p class="mb-1">Nama: <span id="summaryName" class="fw-semibold"></span></p>
+                      <p class="mb-1 d-none" id="summaryPaxLine">Bilangan pax: <span id="summaryPax" class="fw-semibold"></span></p>
                       <p class="mb-1">Jumlah masa: <span id="summaryDuration" class="fw-semibold"></span></p>
                       <p class="mb-3 d-none" id="summaryCostLine">Jumlah bayaran: <span id="summaryCost" class="fw-semibold"></span></p>
                       <button class="btn btn-dark rounded-pill px-4" id="newCheckinBtn">Check In Baru</button>
@@ -308,7 +323,7 @@
         'Duduk di satu tempat sahaja. Tidak dibenarkan bertukar-tukar tempat.',
         'Sila jaga barang peribadi anda sendiri.'
       ],
-      rate: 'Kadar: RM3.00 / pax untuk 1 jam pertama, kemudian RM1.00 / jam (genap ke atas — cth: 1 jam 10 minit dikira RM4.00)'
+      rate: 'Kadar: RM3.00 / pax untuk 1 jam pertama, kemudian RM1.00 / pax / jam (genap ke atas — cth: 1 jam 10 minit dikira RM4.00 seorang)'
     }
   };
 
@@ -334,12 +349,25 @@
     return data.usageType || null;
   }
 
-  function costFor(usageType, elapsedMs) {
+  function paxOf(data) { const n = parseInt(data && data.pax, 10); return n > 0 ? n : 1; }
+  function costFor(usageType, elapsedMs, pax) {
+    const p = pax > 0 ? pax : 1;
     if (usageType === 'pc') return calcPcCost(elapsedMs);
-    if (usageType === 'workspace') return calcWsCost(elapsedMs);
-    if (usageType === 'workspace_5') return calcWsCost(elapsedMs, 5.00);
+    if (usageType === 'workspace') return calcWsCost(elapsedMs) * p;
+    if (usageType === 'workspace_5') return calcWsCost(elapsedMs, 5.00) * p;
     return null;
   }
+
+  const paxWrap = document.getElementById('paxWrap');
+  const paxInput = document.getElementById('paxInput');
+  const paxHint = document.getElementById('paxHint');
+  const PAX_MAX = 30;
+  function readPax() { const n = parseInt(paxInput.value, 10); return Math.min(PAX_MAX, Math.max(1, isNaN(n) ? 1 : n)); }
+  function setPax(n) { paxInput.value = Math.min(PAX_MAX, Math.max(1, n)); paxHint.textContent = paxInput.value + ' orang'; }
+  document.getElementById('paxMinus').addEventListener('click', () => setPax(readPax() - 1));
+  document.getElementById('paxPlus').addEventListener('click', () => setPax(readPax() + 1));
+  paxInput.addEventListener('input', () => { paxHint.textContent = readPax() + ' orang'; });
+  paxInput.addEventListener('blur', () => setPax(readPax()));
 
   function normalizePhone(raw) {
     let p = (raw || '').replace(/[\s\-()]/g, '');
@@ -368,6 +396,7 @@
       usageSelect.classList.add('d-none');
       usageTncBlock.classList.add('d-none');
       agreeUsageTncWrap.classList.add('d-none');
+      paxWrap.classList.add('d-none');
       selectedUsage = null;
       usageBtns.forEach(b => b.classList.remove('btn-dark', 'text-white'));
       agreeUsageTnc.checked = false;
@@ -389,6 +418,7 @@
       agreeUsageTncLabel.textContent = 'I have read and agree to the additional ' + (selectedUsage === 'pc' ? 'PC' : 'Workspace') + ' terms';
 
       usageTncBlock.classList.remove('d-none');
+      paxWrap.classList.toggle('d-none', selectedUsage !== 'workspace');
       agreeUsageTncWrap.classList.remove('d-none');
       agreeUsageTnc.checked = false;
       updateCheckInEnabled();
@@ -420,6 +450,8 @@
     usageSelect.classList.add('d-none');
     usageTncBlock.classList.add('d-none');
     agreeUsageTncWrap.classList.add('d-none');
+    paxWrap.classList.add('d-none');
+    setPax(1);
     agreeUsageTnc.checked = false;
     selectedUsage = null;
     usageBtns.forEach(b => b.classList.remove('btn-dark', 'text-white'));
@@ -432,13 +464,15 @@
     summarySection.classList.add('d-none');
   }
 
-  function showSummary(name, durationMs, usageType) {
+  function showSummary(name, durationMs, usageType, pax) {
+    document.getElementById('summaryPaxLine').classList.toggle('d-none', !(pax > 1));
+    document.getElementById('summaryPax').textContent = pax + ' orang';
     checkinForm.classList.add('d-none');
     activeSession.classList.add('d-none');
     summarySection.classList.remove('d-none');
     summaryName.textContent = name || '-';
     summaryDuration.textContent = formatDuration(durationMs);
-    const cost = costFor(usageType, durationMs);
+    const cost = costFor(usageType, durationMs, pax);
     if (cost !== null) {
       summaryCostLine.classList.remove('d-none');
       summaryCost.textContent = formatRM(cost);
@@ -459,7 +493,7 @@
     return n.toString().padStart(2, '0');
   }
 
-  function startTimer(checkInTime, usageType) {
+  function startTimer(checkInTime, usageType, pax) {
     if (timerInterval) clearInterval(timerInterval);
     const tick = () => {
       const elapsed = Date.now() - checkInTime;
@@ -468,7 +502,7 @@
       const m = Math.floor((totalSeconds % 3600) / 60);
       const s = totalSeconds % 60;
       timerDisplay.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
-      const cost = costFor(usageType, elapsed);
+      const cost = costFor(usageType, elapsed, pax);
       if (cost !== null) {
         pcCostLine.classList.remove('d-none');
         pcCostValue.textContent = formatRM(cost);
@@ -504,15 +538,18 @@
         // Already checked out (e.g. from another tab)
         stopTimer();
         localStorage.removeItem(STORAGE_KEY);
-        showSummary(data.customerID, (data.checkOutTime || Date.now()) - data.checkInTime, billingType(data));
+        showSummary(data.customerID, (data.checkOutTime || Date.now()) - data.checkInTime, billingType(data), paxOf(data));
         return;
       }
 
       // Active session
       activeUsageType = billingType(data);
       activeCustomerName.textContent = data.customerID || '-';
+      const activePax = document.getElementById('activePax');
+      activePax.textContent = paxOf(data) + ' pax';
+      activePax.classList.toggle('d-none', data.usageType !== 'workspace');
       checkInTimeLabel.textContent = 'Check-in pada ' + new Date(data.checkInTime).toLocaleString('ms-MY');
-      startTimer(data.checkInTime, activeUsageType);
+      startTimer(data.checkInTime, activeUsageType, paxOf(data));
       showActive();
 
       checkOutBtn.onclick = () => {
@@ -523,7 +560,7 @@
         }).then(() => {
           stopTimer();
           localStorage.removeItem(STORAGE_KEY);
-          showSummary(data.customerID, checkOutTime - data.checkInTime, billingType(data));
+          showSummary(data.customerID, checkOutTime - data.checkInTime, billingType(data), paxOf(data));
         }).catch((err) => {
           console.error('Check-out failed:', err);
           alert('Check out gagal, cuba lagi.');
@@ -569,6 +606,7 @@
       phone: phone,
       usageType: selectedUsage,
       pricing: selectedUsage === 'workspace' ? WS_PRICING : null,
+      pax: selectedUsage === 'workspace' ? readPax() : 1,
       checkInTime: checkInTime,
       checkOutTime: null,
       status: 'active'

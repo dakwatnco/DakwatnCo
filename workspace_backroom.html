@@ -137,6 +137,41 @@
     #emptyState { color: #cbd5e1; text-align: center; padding: 40px 10px; }
     #loadingState { color: #cbd5e1; text-align: center; padding: 40px 10px; }
 
+    /* ---- Pendapatan ---- */
+    .rev-panel { background: #fff; border-radius: 18px; padding: 18px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(0,0,0,0.15); color: #111; }
+    .rev-panel h5 { font-weight: 800; margin: 0 0 12px; }
+    .rev-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .rev-chip { border: 1px solid #d6dbe6; background: #fff; color: #222; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; min-height: 38px; }
+    .rev-chip.active { background: #111; color: #fff; border-color: #111; }
+    .rev-range { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 14px; }
+    .rev-range > div { flex: 1 1 140px; min-width: 0; }
+    .rev-range label { font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px; }
+    .rev-range input { width: 100%; }
+    .rev-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .rev-stat { background: #f4f6fa; border-radius: 14px; padding: 12px 14px; min-width: 0; }
+    .rev-stat .l { font-size: 11px; font-weight: 700; color: #777; text-transform: uppercase; }
+    .rev-stat .v { font-size: 22px; font-weight: 800; color: #111; overflow-wrap: anywhere; }
+    .rev-stat .s { font-size: 12px; color: #666; }
+    .rev-stat.main { background: #111; }
+    .rev-stat.main .l, .rev-stat.main .s { color: #bbb; } .rev-stat.main .v { color: #fff; }
+    .rev-stat.paid .v { color: #0a5fa8; } .rev-stat.unpaid .v { color: #c21818; }
+    .rev-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .rev-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+    .rev-table th { text-align: right; font-size: 11px; color: #777; text-transform: uppercase; padding: 6px 8px; border-bottom: 1px solid #e3e6ee; }
+    .rev-table td { text-align: right; padding: 7px 8px; border-bottom: 1px solid #f0f1f5; }
+    .rev-table th:first-child, .rev-table td:first-child { text-align: left; }
+    .rev-table tfoot td { font-weight: 800; border-top: 2px solid #111; border-bottom: none; }
+    .rev-note { font-size: 12px; color: #777; margin: 8px 0 0; }
+    .pax-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #eee; color: #333; margin-left: 6px; vertical-align: middle; }
+    @media (max-width: 700px) {
+      .rev-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rev-panel { padding: 16px 14px; }
+    }
+    @media (max-width: 520px) {
+      .rev-table { min-width: 0; font-size: 12px; }
+      .rev-table th:nth-child(4), .rev-table td:nth-child(4), .rev-table th:nth-child(5), .rev-table td:nth-child(5) { display: none; }
+      .rev-table th, .rev-table td { padding: 7px 5px; }
+    }
   </style>
 </head>
 
@@ -182,13 +217,42 @@
       </div>
     </div>
 
+    <section class="rev-panel" aria-labelledby="revTitle">
+      <h5 id="revTitle">Pendapatan</h5>
+      <div class="rev-chips" role="group" aria-label="Pilih tempoh">
+        <button class="rev-chip active" type="button" data-range="today">Hari ni</button>
+        <button class="rev-chip" type="button" data-range="yesterday">Semalam</button>
+        <button class="rev-chip" type="button" data-range="week">Minggu ini</button>
+        <button class="rev-chip" type="button" data-range="month">Bulan ini</button>
+        <button class="rev-chip" type="button" data-range="lastmonth">Bulan lepas</button>
+        <button class="rev-chip" type="button" data-range="all">Semua</button>
+      </div>
+      <div class="rev-range">
+        <div><label for="revMonth">Pilih bulan</label><input type="month" id="revMonth" class="form-control"></div>
+        <div><label for="revFrom">Dari</label><input type="date" id="revFrom" class="form-control"></div>
+        <div><label for="revTo">Hingga</label><input type="date" id="revTo" class="form-control"></div>
+      </div>
+      <div class="rev-stats">
+        <div class="rev-stat main"><div class="l">Jumlah pendapatan</div><div class="v" id="revTotal">RM0.00</div><div class="s" id="revLabel">Hari ni</div></div>
+        <div class="rev-stat paid"><div class="l">Dah dikutip</div><div class="v" id="revPaid">RM0.00</div><div class="s" id="revPaidN">0 sesi</div></div>
+        <div class="rev-stat unpaid"><div class="l">Belum bayar</div><div class="v" id="revUnpaid">RM0.00</div><div class="s" id="revUnpaidN">0 sesi</div></div>
+        <div class="rev-stat"><div class="l">Sesi / pax</div><div class="v" id="revSessions">0</div><div class="s" id="revSplit">Workspace RM0.00 · PC RM0.00</div></div>
+      </div>
+      <div class="rev-table-wrap">
+        <table class="rev-table">
+          <thead><tr><th>Tarikh</th><th>Sesi</th><th>Pax</th><th>Workspace</th><th>PC</th><th>Jumlah</th><th>Dikutip</th></tr></thead>
+          <tbody id="revBody"></tbody>
+          <tfoot id="revFoot"></tfoot>
+        </table>
+      </div>
+      <p class="rev-note">Dikira ikut tarikh check-in, untuk sesi yang dah check out. Sesi yang masih aktif tak dikira lagi. Senarai di bawah ikut tempoh yang sama.</p>
+    </section>
+
     <div class="filter-tabs">
       <button class="filter-tab active" data-filter="all">Semua</button>
       <button class="filter-tab" data-filter="active">Sedang Aktif</button>
       <button class="filter-tab" data-filter="unpaid">Belum Bayar</button>
       <button class="filter-tab" data-filter="paid">Dah Bayar</button>
-      <button class="filter-tab" data-filter="today">Hari Ini</button>
-      <button class="filter-tab" data-filter="month">Bulan Ini</button>
     </div>
 
     <div class="search-row">
@@ -305,21 +369,21 @@
   const chipUnpaidAmount = document.getElementById('chipUnpaidAmount');
   const chipTotal = document.getElementById('chipTotal');
 
+  function paxOf(s) { const n = parseInt(s.pax, 10); return n > 0 ? n : 1; }
   function amountFor(s) {
     const end = s.checkOutTime || Date.now();
     if (s.usageType === 'pc') return calcPcCost(end - s.checkInTime);
-    if (s.usageType === 'workspace' && WS_FIRST_HOUR_BY_PRICING[s.pricing] != null) return calcWsCost(end - s.checkInTime, WS_FIRST_HOUR_BY_PRICING[s.pricing]);
+    if (s.usageType === 'workspace' && WS_FIRST_HOUR_BY_PRICING[s.pricing] != null) return calcWsCost(end - s.checkInTime, WS_FIRST_HOUR_BY_PRICING[s.pricing]) * paxOf(s);
     return null; // old workspace sessions were free
   }
 
   function render() {
     let items = allSessions.slice();
 
+    items = items.filter(inRange);
     if (currentFilter === 'active') items = items.filter(s => s.status !== 'done');
     else if (currentFilter === 'unpaid') items = items.filter(s => s.status === 'done' && s.paid !== true);
     else if (currentFilter === 'paid') items = items.filter(s => s.status === 'done' && s.paid === true);
-    else if (currentFilter === 'today') items = items.filter(s => isToday(s.checkInTime));
-    else if (currentFilter === 'month') items = items.filter(s => isThisMonth(s.checkInTime));
 
     if (searchTerm) {
       const t = searchTerm.toLowerCase();
@@ -365,7 +429,7 @@
         <div class="session-top">
           <div>
             <span class="session-name">${esc(s.customerID || '-')}</span>
-            <span class="usage-badge ${badgeClass}">${badgeText}</span>
+            <span class="usage-badge ${badgeClass}">${badgeText}</span>${s.usageType === 'workspace' && paxOf(s) > 1 ? `<span class="pax-tag">${paxOf(s)} pax</span>` : ''}
             ${s.phone ? `<a class="session-phone" href="https://wa.me/6${esc(s.phone)}" target="_blank" rel="noopener">${esc(s.phone)}</a>` : ''}
           </div>
           ${statusHtml}
@@ -399,7 +463,79 @@
     chipUnpaid.textContent = unpaidSessions.length;
     chipUnpaidAmount.textContent = formatRM(unpaidTotal);
     chipTotal.textContent = allSessions.length;
+    renderRevenue();
   }
+
+  // ---------------- PENDAPATAN (ikut tarikh) ----------------
+  function dayKey(ts) { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function keyToLabel(k) { const [y, m, d] = k.split('-'); const dt = new Date(+y, +m - 1, +d); return dt.toLocaleDateString('ms-MY', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }); }
+  const revFrom = document.getElementById('revFrom'), revTo = document.getElementById('revTo'), revMonth = document.getElementById('revMonth');
+  let rangeFrom = null, rangeTo = null, rangeLabel = 'Hari ni';
+  function inRange(s) {
+    if (!s.checkInTime) return !rangeFrom && !rangeTo;
+    const k = dayKey(s.checkInTime);
+    return (!rangeFrom || k >= rangeFrom) && (!rangeTo || k <= rangeTo);
+  }
+  function setRange(from, to, label) {
+    rangeFrom = from || null; rangeTo = to || null; rangeLabel = label;
+    revFrom.value = from || ''; revTo.value = to || '';
+    revMonth.value = (from && to && from.slice(0, 7) === to.slice(0, 7) && from.endsWith('-01') && to === lastDayOf(from.slice(0, 7))) ? from.slice(0, 7) : '';
+    render();
+  }
+  function lastDayOf(ym) { const [y, m] = ym.split('-').map(Number); return dayKey(new Date(y, m, 0).getTime()); }
+  function presetRange(p) {
+    const now = new Date(), t = dayKey(now.getTime());
+    if (p === 'today') return [t, t, 'Hari ni'];
+    if (p === 'yesterday') { const y = dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime()); return [y, y, 'Semalam']; }
+    if (p === 'week') { const dow = (now.getDay() + 6) % 7; return [dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow).getTime()), t, 'Minggu ini']; }
+    if (p === 'month') { const ym = t.slice(0, 7); return [ym + '-01', lastDayOf(ym), 'Bulan ini']; }
+    if (p === 'lastmonth') { const d = new Date(now.getFullYear(), now.getMonth() - 1, 1); const ym = dayKey(d.getTime()).slice(0, 7); return [ym + '-01', lastDayOf(ym), 'Bulan lepas']; }
+    return [null, null, 'Semua tarikh'];
+  }
+  function markChip(p) { document.querySelectorAll('.rev-chip').forEach(c => c.classList.toggle('active', c.dataset.range === p)); }
+  document.querySelectorAll('.rev-chip').forEach(c => c.addEventListener('click', () => { markChip(c.dataset.range); const [f, t, l] = presetRange(c.dataset.range); setRange(f, t, l); }));
+  revMonth.addEventListener('change', () => {
+    if (!revMonth.value) return;
+    markChip(null);
+    const [y, m] = revMonth.value.split('-').map(Number);
+    setRange(revMonth.value + '-01', lastDayOf(revMonth.value), new Date(y, m - 1, 1).toLocaleDateString('ms-MY', { month: 'long', year: 'numeric' }));
+  });
+  function customRange() {
+    markChip(null);
+    let f = revFrom.value || null, t = revTo.value || null;
+    if (f && t && f > t) { const x = f; f = t; t = x; }
+    const lbl = f && t ? (f === t ? keyToLabel(f) : keyToLabel(f) + ' – ' + keyToLabel(t)) : f ? 'Dari ' + keyToLabel(f) : t ? 'Hingga ' + keyToLabel(t) : 'Semua tarikh';
+    setRange(f, t, lbl);
+  }
+  revFrom.addEventListener('change', customRange);
+  revTo.addEventListener('change', customRange);
+
+  function renderRevenue() {
+    const done = allSessions.filter(s => s.status === 'done' && inRange(s));
+    const byDay = {};
+    let tot = 0, paid = 0, paidN = 0, unpaid = 0, unpaidN = 0, ws = 0, pc = 0, pax = 0;
+    done.forEach(s => {
+      const a = amountFor(s) || 0, k = s.checkInTime ? dayKey(s.checkInTime) : '-';
+      const d = byDay[k] || (byDay[k] = { n: 0, pax: 0, ws: 0, pc: 0, tot: 0, paid: 0 });
+      const p = s.usageType === 'workspace' ? paxOf(s) : 1;
+      d.n++; d.pax += p; d.tot += a; pax += p; tot += a;
+      if (s.usageType === 'pc') { d.pc += a; pc += a; } else { d.ws += a; ws += a; }
+      if (s.paid === true) { d.paid += a; paid += a; paidN++; } else { unpaid += a; unpaidN++; }
+    });
+    document.getElementById('revTotal').textContent = formatRM(tot);
+    document.getElementById('revLabel').textContent = rangeLabel;
+    document.getElementById('revPaid').textContent = formatRM(paid);
+    document.getElementById('revPaidN').textContent = paidN + ' sesi';
+    document.getElementById('revUnpaid').textContent = formatRM(unpaid);
+    document.getElementById('revUnpaidN').textContent = unpaidN + ' sesi';
+    document.getElementById('revSessions').textContent = done.length + ' / ' + pax;
+    document.getElementById('revSplit').textContent = 'Workspace ' + formatRM(ws) + ' · PC ' + formatRM(pc);
+    const keys = Object.keys(byDay).sort().reverse();
+    document.getElementById('revBody').innerHTML = keys.length ? keys.map(k => { const d = byDay[k]; return `<tr><td>${k === '-' ? '-' : esc(keyToLabel(k))}</td><td>${d.n}</td><td>${d.pax}</td><td>${formatRM(d.ws)}</td><td>${formatRM(d.pc)}</td><td><b>${formatRM(d.tot)}</b></td><td>${formatRM(d.paid)}</td></tr>`; }).join('')
+      : '<tr><td colspan="7" style="text-align:center; color:#888; padding:14px;">Tiada sesi selesai dalam tempoh ini.</td></tr>';
+    document.getElementById('revFoot').innerHTML = keys.length > 1 ? `<tr><td>Jumlah (${keys.length} hari)</td><td>${done.length}</td><td>${pax}</td><td>${formatRM(ws)}</td><td>${formatRM(pc)}</td><td>${formatRM(tot)}</td><td>${formatRM(paid)}</td></tr>` : '';
+  }
+  { const [f, t] = presetRange('today'); rangeFrom = f; rangeTo = t; revFrom.value = f; revTo.value = t; }
 
   sessionList.addEventListener('click', (e) => {
     const payBtn = e.target.closest('.btn-pay-toggle');
